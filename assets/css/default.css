@@ -1,0 +1,67 @@
+.wgf-filepanel {}
+.wgf-filepanel-left {}
+.wgf-filepanel-right {}
+.wgf-filepanel-right-header {
+    padding:10px;
+    'border-bottom: 1px solid #cccccc;
+}
+.wgf-nofile {
+    margin:20px;
+}
+.wgf-fileinfo {
+    margin-left:20px;
+    font-size: 75%;
+}
+.wgf-folderaction a img {
+    height:22px;
+}
+.wgf-card {
+    margin:5px;
+}
+a.space-before {
+    margin-left:20px;
+}
+.wgf-preview-0 {
+    max-width:30px !important;
+}
+.wgf-preview-1 {
+    max-width:100px !important;
+}
+.wgf-preview-2 {
+    max-width:30px !important;
+}
+.wgf-preview-card-folder {
+    max-width:100px !important;
+    margin-top:20px;
+}
+.wgf-preview-card-0 {
+    max-width:30px !important;
+    margin-top:20px;
+}
+.wgf-preview-card-1 {
+    margin-top:20px;
+}
+.wgf-preview-card-2 {
+    max-width:30px !important;
+    margin-top:20px;
+}
+.wgf-card {
+    width: 14rem;
+}
+.wgf-error {
+    width:100%;
+    padding:20px;
+    color:#ff0000;
+    border: 1px solid #ff0000;
+    margin:20px 0;
+}
+.wgf-div-link {
+    display: inline;
+    color: #212529;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+.wgf-i {
+    color:#000000;
+    font-weight: bold !important;
+}
