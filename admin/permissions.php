@@ -29,7 +29,7 @@ require __DIR__ . '/header.php';
 
 // Template Index
 $templateMain = 'wgfilemanager_admin_permissions.tpl';
-$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('permissions.php'));
+$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('permissions.php'));
 
 $op      = Request::getCmd('op', 'global');
 $permDir = 'directory' === $helper->getConfig('permission_type');

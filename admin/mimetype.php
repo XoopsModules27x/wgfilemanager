@@ -45,10 +45,10 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgfilemanager_admin_mimetype.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('mimetype.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('mimetype.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_MIMETYPE, 'mimetype.php?op=new');
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LOAD_MIMETYPE, 'mimetype.php?op=load_default');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $mimetypeCount = $mimetypeHandler->getCountMimetype();
         $mimetypeAll = $mimetypeHandler->getAllMimetype($start, $limit);
         $GLOBALS['xoopsTpl']->assign('mimetype_count', $mimetypeCount);
@@ -73,9 +73,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgfilemanager_admin_mimetype.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('mimetype.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('mimetype.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_MIMETYPE, 'mimetype.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $mimetypeObj = $mimetypeHandler->create();
         $form = $mimetypeObj->getFormMimetype();
@@ -83,10 +83,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgfilemanager_admin_mimetype.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('mimetype.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('mimetype.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_MIMETYPE, 'mimetype.php', 'list');
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_MIMETYPE, 'mimetype.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $mimeIdSource = Request::getInt('id_source');
         // Get Form
@@ -126,10 +126,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgfilemanager_admin_mimetype.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('mimetype.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('mimetype.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_MIMETYPE, 'mimetype.php?op=new');
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_MIMETYPE, 'mimetype.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $mimetypeObj = $mimetypeHandler->get($mimeId);
         $mimetypeObj->start = $start;
@@ -139,7 +139,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgfilemanager_admin_mimetype.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('mimetype.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('mimetype.php'));
         $mimetypeObj = $mimetypeHandler->get($mimeId);
         $mimeExtension = $mimetypeObj->getVar('extension');
         if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
@@ -162,7 +162,7 @@ switch ($op) {
         break;
     case 'load_default':
         $templateMain = 'wgfilemanager_admin_mimetype.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('mimetype.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('mimetype.php'));
         if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('mimetype.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));

@@ -41,9 +41,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_DIRECTORY, 'directory.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $GLOBALS['xoopsTpl']->assign('wgfilemanager_url', \WGFILEMANAGER_URL);
         $GLOBALS['xoopsTpl']->assign('wgfilemanager_upload_url', \WGFILEMANAGER_UPLOAD_URL);
         $directoryCount = $directoryHandler->getCountDirectory();
@@ -88,9 +88,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_DIRECTORY, 'directory.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $directoryObj = $directoryHandler->create();
         $form = $directoryObj->getForm();
@@ -98,10 +98,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_DIRECTORY, 'directory.php', 'list');
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_DIRECTORY, 'directory.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $dirIdSource = Request::getInt('id_source');
         // Get Form
@@ -216,10 +216,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_DIRECTORY, 'directory.php?op=new');
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_DIRECTORY, 'directory.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $directoryObj = $directoryHandler->get($dirId);
         $directoryObj->start = $start;
@@ -229,7 +229,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $directoryObj = $directoryHandler->get($dirId);
         $dirName = $directoryObj->getVar('name');
         if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {

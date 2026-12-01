@@ -41,9 +41,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgfilemanager_admin_file.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('file.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('file.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_FILE, 'file.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $fileCount = $fileHandler->getCountFile();
         $fileAll = $fileHandler->getAllFile($start, $limit);
         $GLOBALS['xoopsTpl']->assign('file_count', $fileCount);
@@ -68,9 +68,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgfilemanager_admin_file.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('file.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('file.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_FILE, 'file.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $fileObj = $fileHandler->create();
         $form = $fileObj->getForm();
@@ -181,10 +181,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgfilemanager_admin_file.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('file.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('file.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_FILE, 'file.php?op=new');
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_FILE, 'file.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $fileObj = $fileHandler->get($fileId);
         $fileObj->start = $start;
@@ -194,7 +194,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgfilemanager_admin_file.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('file.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('file.php'));
         $fileObj = $fileHandler->get($fileId);
         $fileName = $fileObj->getVar('name');
         if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
