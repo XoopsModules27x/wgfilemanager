@@ -161,7 +161,7 @@ switch ($op) {
                 }
                 if ('directory' === $helper->getConfig('permission_type')) {
                     $newDirId = $directoryObj->getNewInsertedId();
-                    $permId = Request::hasVar('id', 'default') ? $dirId : $newDirId;
+                    $permId = Request::hasVar('id') ? $dirId : $newDirId;
                     $grouppermHandler = \xoops_getHandler('groupperm');
                     $mid = $GLOBALS['xoopsModule']->getVar('mid');
                     // Permission to view_directory

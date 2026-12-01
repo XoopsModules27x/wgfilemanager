@@ -138,7 +138,6 @@ require_once __DIR__ . '/admin.php';
 \define('_MD_WGFILEMANAGER_FORM_ACTION', 'Aktion');
 \define('_MD_WGFILEMANAGER_FORM_EDIT', 'Ändern');
 \define('_MD_WGFILEMANAGER_FORM_DELETE', 'Leeren');
-\define('_MD_WGFILEMANAGER_INVALID_PARAM', 'Ungültiger Parameter');
 \define('_MD_WGFILEMANAGER_FORM_UPLOAD_MULTIDOTS', 'Der Dateiname enthält mehrere Punkte. Dies kann zu Problemen beim Upload führen');
 // ---------------- Admin Permissions ----------------
 // Permissions

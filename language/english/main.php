@@ -138,7 +138,6 @@ require_once __DIR__ . '/admin.php';
 \define('_MD_WGFILEMANAGER_FORM_ACTION', 'Action');
 \define('_MD_WGFILEMANAGER_FORM_EDIT', 'Modification');
 \define('_MD_WGFILEMANAGER_FORM_DELETE', 'Clear');
-\define('_MD_WGFILEMANAGER_INVALID_PARAM', 'Invalid parameter');
 \define('_MD_WGFILEMANAGER_FORM_UPLOAD_MULTIDOTS', 'The file name contains multiple dots. This can cause problems during file upload');
 // ---------------- Admin Permissions ----------------
 // Permissions

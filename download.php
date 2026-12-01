@@ -45,7 +45,7 @@ $fileName = $fileObj->getVar('name');
 $fileMimetype = $fileObj->getVar('mimetype');
 $fileSize = $fileObj->getVar('size');
 $dirObj = $directoryHandler->get($fileObj->getVar('directory_id'));
-if (!\is_object($directoryObj)) {
+if (!\is_object($dirObj)) {
     \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
 }
 $file = \WGFILEMANAGER_REPO_PATH . $dirObj->getVar('fullpath') . '/' . $fileName;

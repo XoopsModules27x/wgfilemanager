@@ -106,18 +106,20 @@ trait FilesManagement
         }
 
         // Loop through the folder
-        $dir = \dir($source);
-        if (@\is_dir($dir)) {
-            while (false !== $entry = $dir->read()) {
-                // Skip pointers
-                if ('.' === $entry || '..' === $entry) {
-                    continue;
+        if (\is_dir($source)) {
+            $dir = \dir($source);
+            if (@\is_dir($dir)) {
+                while (false !== $entry = $dir->read()) {
+                    // Skip pointers
+                    if ('.' === $entry || '..' === $entry) {
+                        continue;
+                    }
+                    // Deep copy directories
+                    self::xcopy("$source/$entry", "$dest/$entry");
                 }
-                // Deep copy directories
-                self::xcopy("$source/$entry", "$dest/$entry");
+                // Clean up
+                $dir->close();
             }
-            // Clean up
-            $dir->close();
         }
 
         return true;

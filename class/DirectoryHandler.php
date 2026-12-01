@@ -28,10 +28,8 @@ defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 use Xmf\Request;
 use XoopsModules\Wgfilemanager;
-use Xoops\ModuleTools\Common\{
-    FilesManagement,
-    SysUtility
-};
+use XoopsModules\Wgfilemanager\Common\FilesManagement;
+use Xoops\ModuleTools\Common\SysUtility;
 
 /**
  * Class Object Handler Directory
