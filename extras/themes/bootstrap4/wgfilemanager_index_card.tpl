@@ -21,9 +21,9 @@
                         </div>
                         <div class="card-body">
                             <p class="wgf-fileinfo">
-                                <{$smarty.const._MA_WGFILEMANAGER_FILE_SIZE}>: <{$file.size_text}><br>
-                                <{$smarty.const._MA_WGFILEMANAGER_FILE_CTIME}>: <{$file.ctime_text}><br>
-                                <{$smarty.const._MA_WGFILEMANAGER_FILE_SUBMITTER}>: <{$file.submitter_text}>
+                                <{$smarty.const._MD_WGFILEMANAGER_FILE_SIZE}>: <{$file.size_text}><br>
+                                <{$smarty.const._MD_WGFILEMANAGER_FILE_CTIME}>: <{$file.ctime_text}><br>
+                                <{$smarty.const._MD_WGFILEMANAGER_FILE_SUBMITTER}>: <{$file.submitter_text}>
                             </p>
                         </div>
                         <div class="card-footer center wgf-fileaction">
@@ -32,7 +32,7 @@
                     </div>
                 <{/foreach}>
             <{else}>
-                <p class="wgf-nofile"><{$smarty.const._MA_WGFILEMANAGER_INDEX_NOFILES}></p>
+                <p class="wgf-nofile"><{$smarty.const._MD_WGFILEMANAGER_INDEX_NOFILES}></p>
             <{/if}>
 
         </div>

@@ -41,8 +41,8 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgfilemanager_admin_favorite.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('favorite.php'));
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('favorite.php'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $GLOBALS['xoopsTpl']->assign('wgfilemanager_url', \WGFILEMANAGER_URL);
         $GLOBALS['xoopsTpl']->assign('wgfilemanager_upload_url', \WGFILEMANAGER_UPLOAD_URL);
         $favoriteCount = $favoriteHandler->getCount();
@@ -67,7 +67,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgfilemanager_admin_favorite.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('favorite.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('favorite.php'));
         $favoriteObj = $favoriteHandler->get($favId);
         $dirName = $favoriteObj->getVar('name');
         if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {

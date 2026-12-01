@@ -41,9 +41,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_DIRECTORY, 'directory.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $GLOBALS['xoopsTpl']->assign('wgfilemanager_url', \WGFILEMANAGER_URL);
         $GLOBALS['xoopsTpl']->assign('wgfilemanager_upload_url', \WGFILEMANAGER_UPLOAD_URL);
         $directoryCount = $directoryHandler->getCountDirectory();
@@ -65,13 +65,13 @@ switch ($op) {
         } else {
             if (1 === Request::getInt('createbasic')) {
                 //creation of basic directory tried already once but failed
-                echo \_MA_WGFILEMANAGER_DIRECTORY_BASIC_FAILED;
+                echo \_MD_WGFILEMANAGER_DIRECTORY_BASIC_FAILED;
                 die;
             }
             //create basic directory
             $directoryObj = $directoryHandler->create();
             $directoryObj->setVar('parent_id', 0);
-            $directoryObj->setVar('name', \_MA_WGFILEMANAGER_DIRECTORY_BASICNAME);
+            $directoryObj->setVar('name', \_MD_WGFILEMANAGER_DIRECTORY_BASICNAME);
             $directoryObj->setVar('description', '');
             $directoryObj->setVar('fullpath', '/');
             $directoryObj->setVar('weight', 1);
@@ -88,9 +88,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_DIRECTORY, 'directory.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $directoryObj = $directoryHandler->create();
         $form = $directoryObj->getForm();
@@ -98,10 +98,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_DIRECTORY, 'directory.php', 'list');
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_DIRECTORY, 'directory.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $dirIdSource = Request::getInt('id_source');
         // Get Form
@@ -162,7 +162,7 @@ switch ($op) {
             $directoryObj->setVar('weight', $dirWeight);
             $form = $directoryObj->getForm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
-            $GLOBALS['xoopsTpl']->assign('error', \_MA_WGFILEMANAGER_DIRECTORY_ERROR_EXISTS);
+            $GLOBALS['xoopsTpl']->assign('error', \_MD_WGFILEMANAGER_DIRECTORY_ERROR_EXISTS);
         } else {
             // Set Vars
             $directoryObj->setVar('parent_id', $dirParentId);
@@ -216,10 +216,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_ADD_DIRECTORY, 'directory.php?op=new');
         $adminObject->addItemButton(\_AM_WGFILEMANAGER_LIST_DIRECTORY, 'directory.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $directoryObj = $directoryHandler->get($dirId);
         $directoryObj->start = $start;
@@ -229,7 +229,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgfilemanager_admin_directory.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('directory.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $directoryObj = $directoryHandler->get($dirId);
         $dirName = $directoryObj->getVar('name');
         if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
@@ -242,19 +242,19 @@ switch ($op) {
                     if ($directoryHandler->deleteSubDirData($dirId)) {
                         \redirect_header('directory.php', 3, \_AM_WGFILEMANAGER_FORM_DELETE_OK);
                     } else {
-                        \redirect_header('directory.php', 3, \_MA_WGFILEMANAGER_DIRECTORY_ERROR_DELETE_SUBDIRDATA);
+                        \redirect_header('directory.php', 3, \_MD_WGFILEMANAGER_DIRECTORY_ERROR_DELETE_SUBDIRDATA);
                     }
                 } else {
-                    \redirect_header('directory.php', 3, \_MA_WGFILEMANAGER_DIRECTORY_ERROR_DELETE);
+                    \redirect_header('directory.php', 3, \_MD_WGFILEMANAGER_DIRECTORY_ERROR_DELETE);
                 }
 
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $directoryObj->getHtmlErrors());
             }
         } else {
-            $confirmText = \sprintf(\_MA_WGFILEMANAGER_DIRECTORY_DELETE_SINGLE, $dirName);
+            $confirmText = \sprintf(\_MD_WGFILEMANAGER_DIRECTORY_DELETE_SINGLE, $dirName);
             if ($directoryHandler->dirIsParent($dirId)) {
-                $confirmText = \sprintf(\_MA_WGFILEMANAGER_DIRECTORY_DELETE_ISPARENT, $dirName);
+                $confirmText = \sprintf(\_MD_WGFILEMANAGER_DIRECTORY_DELETE_ISPARENT, $dirName);
             }
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $dirId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],

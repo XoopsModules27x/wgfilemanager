@@ -8,7 +8,7 @@
     <td class='center'><{$directory.count_subdirs|default:0}></td>
     <td class='center'><{$directory.count_files|default:0}></td>
     <td class=''>
-        <a class='btn btn-primary wgf-directory-list-btn' href='index.php?op=list&amp;dir_id=<{$directory.id|default:false}>' title='<{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_GOTO}>'><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_GOTO}></a>
+        <a class='btn btn-primary wgf-directory-list-btn' href='index.php?op=list&amp;dir_id=<{$directory.id|default:false}>' title='<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_GOTO}>'><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_GOTO}></a>
         <{if $permEdit|default:false}>
         <a class='btn btn-success wgf-directory-list-btn' href='directory.php?op=edit&amp;id=<{$directory.id|default:false}>' title='<{$smarty.const._EDIT}>'><{$smarty.const._EDIT}></a>
         <{/if}>

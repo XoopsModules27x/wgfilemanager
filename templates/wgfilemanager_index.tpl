@@ -36,7 +36,7 @@
         </div>
     </div>
 <{else}>
-    <div class="alert"><{$smarty.const._MA_WGFILEMANAGER_NO_PERM_DIRECTORY_VIEW}></div>
+    <div class="alert"><{$smarty.const._MD_WGFILEMANAGER_NO_PERM_DIRECTORY_VIEW}></div>
 <{/if}>
 <div class="clear"></div>
 

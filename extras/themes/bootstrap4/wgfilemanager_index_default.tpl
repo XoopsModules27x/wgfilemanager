@@ -7,11 +7,11 @@
                 <{if $file_list|default:false}>
                     <table class='table table-<{$table_type|default:'none'}>'>
                         <tr>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_FILE_NAME}></th>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_FILE_SIZE}></th>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_FILE_CTIME}></th>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_FILE_SUBMITTER}></th>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_ACTION}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_FILE_NAME}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_FILE_SIZE}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_FILE_CTIME}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_FILE_SUBMITTER}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_ACTION}></th>
                         </tr>
                         <!-- Start new link loop -->
                         <{foreach item=file from=$file_list|default:false name=file}>
@@ -42,7 +42,7 @@
                         <div class='pull-right'><{$pagenavFile}></div>
                     <{/if}>
                 <{else}>
-                    <p class="wgf-nofile"><{$smarty.const._MA_WGFILEMANAGER_INDEX_NOFILES}></p>
+                    <p class="wgf-nofile"><{$smarty.const._MD_WGFILEMANAGER_INDEX_NOFILES}></p>
                 <{/if}>
             </div>
         </div>

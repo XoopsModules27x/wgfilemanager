@@ -32,10 +32,10 @@
                 <{if $wgfindexstyle|default:'' == 'CARDBIG'}>
                     <div class="card-body">
                         <p class="">
-                            <{$smarty.const._MA_WGFILEMANAGER_COUNT_SUBDIRS}>: <{$dir.count_subdirs}><br>
-                            <{$smarty.const._MA_WGFILEMANAGER_COUNT_FILES}>: <{$dir.count_files}><br>
-                            <{$smarty.const._MA_WGFILEMANAGER_FILE_CTIME}>: <{$dir.ctime_text}><br>
-                            <{$smarty.const._MA_WGFILEMANAGER_FILE_SUBMITTER}>: <{$dir.submitter_text}>
+                            <{$smarty.const._MD_WGFILEMANAGER_COUNT_SUBDIRS}>: <{$dir.count_subdirs}><br>
+                            <{$smarty.const._MD_WGFILEMANAGER_COUNT_FILES}>: <{$dir.count_files}><br>
+                            <{$smarty.const._MD_WGFILEMANAGER_FILE_CTIME}>: <{$dir.ctime_text}><br>
+                            <{$smarty.const._MD_WGFILEMANAGER_FILE_SUBMITTER}>: <{$dir.submitter_text}>
                         </p>
                     </div>
                 <{/if}>
@@ -68,9 +68,9 @@
                 <{if $wgfindexstyle|default:'' == 'CARDBIG'}>
                     <div class="card-body">
                         <p class="">
-                            <{$smarty.const._MA_WGFILEMANAGER_FILE_SIZE}>: <{$file.size_text}><br>
-                            <{$smarty.const._MA_WGFILEMANAGER_FILE_CTIME}>: <{$file.ctime_text}><br>
-                            <{$smarty.const._MA_WGFILEMANAGER_FILE_SUBMITTER}>: <{$file.submitter_text}>
+                            <{$smarty.const._MD_WGFILEMANAGER_FILE_SIZE}>: <{$file.size_text}><br>
+                            <{$smarty.const._MD_WGFILEMANAGER_FILE_CTIME}>: <{$file.ctime_text}><br>
+                            <{$smarty.const._MD_WGFILEMANAGER_FILE_SUBMITTER}>: <{$file.submitter_text}>
                         </p>
                     </div>
                 <{/if}>
@@ -80,7 +80,7 @@
             </div>
         <{/foreach}>
     <{else}>
-        <p class="wgf-nofile"><{$smarty.const._MA_WGFILEMANAGER_INDEX_NOFILES}></p>
+        <p class="wgf-nofile"><{$smarty.const._MD_WGFILEMANAGER_INDEX_NOFILES}></p>
     <{/if}>
 
 </div>

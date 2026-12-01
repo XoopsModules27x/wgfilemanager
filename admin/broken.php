@@ -30,7 +30,7 @@ require __DIR__ . '/header.php';
 // Define Stylesheet
 $GLOBALS['xoTheme']->addStylesheet($style, null);
 $templateMain = 'wgfilemanager_admin_broken.tpl';
-$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('broken.php'));
+$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('broken.php'));
 
 // Check table file
 $start = Request::getInt('startFile');

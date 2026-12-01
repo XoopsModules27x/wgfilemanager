@@ -93,7 +93,7 @@ class Directory extends \XoopsObject
         }
         $isAdmin = \is_object($GLOBALS['xoopsUser']) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
         // Title
-        $title = $this->isNew() ? \_MA_WGFILEMANAGER_DIRECTORY_ADD : \_MA_WGFILEMANAGER_DIRECTORY_EDIT;
+        $title = $this->isNew() ? \_MD_WGFILEMANAGER_DIRECTORY_ADD : \_MD_WGFILEMANAGER_DIRECTORY_EDIT;
         // handler
         $directoryHandler = $helper->getHandler('Directory');
         // Get Theme Form
@@ -103,7 +103,7 @@ class Directory extends \XoopsObject
         // Form Table directory
         if ($this->getVar('id') > 1 || $this->isNew()) {
             $dirParentid = $this->getVar('parent_id');
-            $dirParent_idSelect = new \XoopsFormSelect(\_MA_WGFILEMANAGER_DIRECTORY_PARENT_ID, 'parent_id', $dirParentid);
+            $dirParent_idSelect = new \XoopsFormSelect(\_MD_WGFILEMANAGER_DIRECTORY_PARENT_ID, 'parent_id', $dirParentid);
             $dirListSelect = new \RecursiveIteratorIterator(new \RecursiveArrayIterator($directoryHandler->getDirListFormSelect(0)));
             foreach ($dirListSelect as $key => $value) {
                 $dirParent_idSelect->addOption($key, $value);
@@ -116,7 +116,7 @@ class Directory extends \XoopsObject
         }
         // Form Text dirName
         $dirName = $this->getVar('name');
-        $form->addElement(new \XoopsFormText(\_MA_WGFILEMANAGER_DIRECTORY_NAME, 'name', 50, 255, $dirName), true);
+        $form->addElement(new \XoopsFormText(\_MD_WGFILEMANAGER_DIRECTORY_NAME, 'name', 50, 255, $dirName), true);
         $form->addElement(new \XoopsFormHidden('name_old', $dirName));
         // Form Editor DhtmlTextArea dirDescription
         $dirDescription = $this->getVar('description', 'e');
@@ -133,12 +133,12 @@ class Directory extends \XoopsObject
         $editorConfigs['width'] = '100%';
         $editorConfigs['height'] = '400px';
         $editorConfigs['editor'] = $editor;
-        $form->addElement(new \XoopsFormEditor(\_MA_WGFILEMANAGER_DIRECTORY_DESCRIPTION, 'description', $editorConfigs));
+        $form->addElement(new \XoopsFormEditor(\_MD_WGFILEMANAGER_DIRECTORY_DESCRIPTION, 'description', $editorConfigs));
         // Form Text dirFullpath
         $dirFullpath = $this->getVar('fullpath');
         if ($isAdmin) {
-            $tbFullpath = new \XoopsFormLabel(\_MA_WGFILEMANAGER_DIRECTORY_FULLPATH, $dirFullpath);
-            $tbFullpath->setDescription(sprintf(\_MA_WGFILEMANAGER_DIRECTORY_FULLPATH_DESCR, WGFILEMANAGER_UPLOAD_PATH . '/repository'));
+            $tbFullpath = new \XoopsFormLabel(\_MD_WGFILEMANAGER_DIRECTORY_FULLPATH, $dirFullpath);
+            $tbFullpath->setDescription(sprintf(\_MD_WGFILEMANAGER_DIRECTORY_FULLPATH_DESCR, WGFILEMANAGER_UPLOAD_PATH . '/repository'));
             $form->addElement($tbFullpath);
             $form->addElement(new \XoopsFormHidden('fullpath', $dirFullpath));
             $form->addElement(new \XoopsFormHidden('fullpath_old', $dirFullpath));
@@ -149,17 +149,17 @@ class Directory extends \XoopsObject
         // Form Text dirWeight
         $dirWeight = $this->isNew() ? $directoryHandler->getCount() + 1 : $this->getVar('weight');
         //if ($isAdmin) {
-            //$form->addElement(new \XoopsFormText(\_MA_WGFILEMANAGER_DIRECTORY_WEIGHT, 'weight', 50, 255, $dirWeight), true);
+            //$form->addElement(new \XoopsFormText(\_MD_WGFILEMANAGER_DIRECTORY_WEIGHT, 'weight', 50, 255, $dirWeight), true);
         //} else {
             $form->addElement(new \XoopsFormHidden('weight', $dirWeight));
         //}
         // Form Text Date Select dirDate_created
         $dirDate_created = $this->isNew() ? \time() : $this->getVar('date_created');
-        $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGFILEMANAGER_DIRECTORY_DATE_CREATED, 'date_created', '', $dirDate_created));
+        $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGFILEMANAGER_DIRECTORY_DATE_CREATED, 'date_created', '', $dirDate_created));
         // Form Select User dirSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $dirSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGFILEMANAGER_DIRECTORY_SUBMITTER, 'submitter', false, $dirSubmitter));
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGFILEMANAGER_DIRECTORY_SUBMITTER, 'submitter', false, $dirSubmitter));
         // Permissions
         if ('directory' === $helper->getConfig('permission_type')) {
             $memberHandler = \xoops_getHandler('member');
@@ -167,46 +167,46 @@ class Directory extends \XoopsObject
             $grouppermHandler = \xoops_getHandler('groupperm');
             $fullList[] = \array_keys($groupList);
             if ($this->isNew()) {
-                //$groupsCanApproveCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_DIR_APPROVE, 'groups_approve_directory[]', $fullList);
-                $groupsCanSubmitDirCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_DIR_SUBMIT, 'groups_submit_directory[]', $fullList);
-                $groupsCanViewDirCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_DIR_VIEW, 'groups_view_directory[]', $fullList);
-                $groupsCanDownloadCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR, 'groups_download_directory[]', $fullList);
-                $groupsCanUploadCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR, 'groups_upload_directory[]', $fullList);
+                //$groupsCanApproveCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_DIR_APPROVE, 'groups_approve_directory[]', $fullList);
+                $groupsCanSubmitDirCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_DIR_SUBMIT, 'groups_submit_directory[]', $fullList);
+                $groupsCanViewDirCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_DIR_VIEW, 'groups_view_directory[]', $fullList);
+                $groupsCanDownloadCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR, 'groups_download_directory[]', $fullList);
+                $groupsCanUploadCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR, 'groups_upload_directory[]', $fullList);
             } else {
                 //$groupsIdsApprove = $grouppermHandler->getGroupIds('wgfilemanager_approve_directory', $this->getVar('id'), $GLOBALS['xoopsModule']->getVar('mid'));
                 //$groupsIdsApprove[] = \array_values($groupsIdsApprove);
-                //$groupsCanApproveCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_APPROVE, 'groups_approve_directory[]', $groupsIdsApprove);
+                //$groupsCanApproveCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_APPROVE, 'groups_approve_directory[]', $groupsIdsApprove);
                 $groupsIdsSubmit = $grouppermHandler->getGroupIds('wgfilemanager_submit_directory', $this->getVar('id'), $GLOBALS['xoopsModule']->getVar('mid'));
                 $groupsIdsSubmit[] = \array_values($groupsIdsSubmit);
-                $groupsCanSubmitDirCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_DIR_SUBMIT, 'groups_submit_directory[]', $groupsIdsSubmit);
+                $groupsCanSubmitDirCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_DIR_SUBMIT, 'groups_submit_directory[]', $groupsIdsSubmit);
                 $groupsIdsView = $grouppermHandler->getGroupIds('wgfilemanager_view_directory', $this->getVar('id'), $GLOBALS['xoopsModule']->getVar('mid'));
                 $groupsIdsView[] = \array_values($groupsIdsView);
-                $groupsCanViewDirCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_DIR_VIEW, 'groups_view_directory[]', $groupsIdsView);
+                $groupsCanViewDirCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_DIR_VIEW, 'groups_view_directory[]', $groupsIdsView);
                 $groupsIdsDownload = $grouppermHandler->getGroupIds('wgfilemanager_download_directory', $this->getVar('id'), $GLOBALS['xoopsModule']->getVar('mid'));
                 $groupsIdsDownload[] = \array_values($groupsIdsDownload);
-                $groupsCanDownloadCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR, 'groups_download_directory[]', $groupsIdsDownload);
+                $groupsCanDownloadCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR, 'groups_download_directory[]', $groupsIdsDownload);
                 $groupsIdsUpload = $grouppermHandler->getGroupIds('wgfilemanager_upload_directory', $this->getVar('id'), $GLOBALS['xoopsModule']->getVar('mid'));
                 $groupsIdsUpload[] = \array_values($groupsIdsUpload);
-                $groupsCanUploadCheckbox = new \XoopsFormCheckBox(\_MA_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR, 'groups_upload_directory[]', $groupsIdsUpload);
+                $groupsCanUploadCheckbox = new \XoopsFormCheckBox(\_MD_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR, 'groups_upload_directory[]', $groupsIdsUpload);
             }
             // To Approve
             //$groupsCanApproveCheckbox->addOptionArray($groupList);
             //$form->addElement($groupsCanApproveCheckbox);
             // To Submit
             $groupsCanSubmitDirCheckbox->addOptionArray($groupList);
-            $groupsCanSubmitDirCheckbox->setDescription(\_MA_WGFILEMANAGER_PERM_DIR_SUBMIT_DESC);
+            $groupsCanSubmitDirCheckbox->setDescription(\_MD_WGFILEMANAGER_PERM_DIR_SUBMIT_DESC);
             $form->addElement($groupsCanSubmitDirCheckbox);
             // To View
             $groupsCanViewDirCheckbox->addOptionArray($groupList);
-            $groupsCanViewDirCheckbox->setDescription(\_MA_WGFILEMANAGER_PERM_DIR_VIEW_DESC);
+            $groupsCanViewDirCheckbox->setDescription(\_MD_WGFILEMANAGER_PERM_DIR_VIEW_DESC);
             $form->addElement($groupsCanViewDirCheckbox);
             // To download
             $groupsCanDownloadCheckbox->addOptionArray($groupList);
-            $groupsCanDownloadCheckbox->setDescription(\_MA_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR_DESC);
+            $groupsCanDownloadCheckbox->setDescription(\_MD_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR_DESC);
             $form->addElement($groupsCanDownloadCheckbox);
             // To upload
             $groupsCanUploadCheckbox->addOptionArray($groupList);
-            $groupsCanUploadCheckbox->setDescription(\_MA_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR_DESC);
+            $groupsCanUploadCheckbox->setDescription(\_MD_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR_DESC);
             $form->addElement($groupsCanUploadCheckbox);
         }
         // To Save

@@ -44,7 +44,7 @@ switch ($op) {
         } else {
             xoops_cp_header();
             echo '<div style="margin:20px"></div>';
-            xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', \constant('CO_' . $moduleDirNameUpper . '_' . 'ADD_SAMPLEDATA_OK'), \constant('CO_' . $moduleDirNameUpper . '_' . 'CONFIRM'));
+            xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', \constant('_CO_WGFILEMANAGER_ADD_SAMPLEDATA_OK'), \constant('_CO_WGFILEMANAGER_CONFIRM'));
             xoops_cp_footer();
         }
         break;
@@ -93,7 +93,7 @@ function loadSampleData(): void
             $utility::rcopy($src, $dest);
         }
     }
-    \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'SAMPLEDATA_SUCCESS'));
+    \redirect_header('../admin/index.php', 1, \constant('_CO_WGFILEMANAGER_SAMPLEDATA_SUCCESS'));
 }
 
 function saveSampleData(): void
@@ -136,7 +136,7 @@ function saveSampleData(): void
             Utility::rcopy($src, $dest);
         }
     }
-    \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'SAVE_SAMPLEDATA_SUCCESS'));
+    \redirect_header('../admin/index.php', 1, \constant('_CO_WGFILEMANAGER_SAVE_SAMPLEDATA_SUCCESS'));
 }
 
 function exportSchema(): void
@@ -149,9 +149,9 @@ function exportSchema(): void
         //        $migrate = new Wgfilemanager\Migrate($moduleDirName);
         //        $migrate->saveCurrentSchema();
         //
-        //        \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_SUCCESS'));
+        //        \redirect_header('../admin/index.php', 1, \constant('_CO_WGFILEMANAGER_EXPORT_SCHEMA_SUCCESS'));
     } catch (\Exception $e) {
-        exit(\constant('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_ERROR'));
+        exit(\constant('_CO_WGFILEMANAGER_EXPORT_SCHEMA_ERROR'));
     }
 }
 

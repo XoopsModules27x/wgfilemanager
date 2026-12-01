@@ -264,7 +264,6 @@ require_once __DIR__ . '/include/xoops_version.inc.php';
 $iniPostMaxSize       = wgfilemanagerReturnBytes(\ini_get('post_max_size'));
 $iniUploadMaxFileSize = wgfilemanagerReturnBytes(\ini_get('upload_max_filesize'));
 $maxSize              = min($iniPostMaxSize, $iniUploadMaxFileSize);
-$increment = 1;
 if ($maxSize > 10000 * 1048576) {
     $increment = 500;
 }
@@ -288,9 +287,6 @@ if ($maxSize <= 100 * 1048576) {
 }
 if ($maxSize <= 50 * 1048576) {
     $increment = 1;
-}
-if ($maxSize <= 25 * 1048576) {
-    $increment = 0.5;
 }
 $optionMaxsize = [];
 $i = $increment;
@@ -422,8 +418,8 @@ $modversion['config'][] = [
 // Make Sample button visible?
 $modversion['config'][] = [
     'name'        => 'displaySampleButton',
-    'title'       => 'CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON',
-    'description' => 'CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON_DESC',
+    'title'       => '_CO_WGFILEMANAGER_SHOW_SAMPLE_BUTTON',
+    'description' => '_CO_WGFILEMANAGER_SHOW_SAMPLE_BUTTON_DESC',
     'formtype'    => 'yesno',
     'valuetype'   => 'int',
     'default'     => 1,

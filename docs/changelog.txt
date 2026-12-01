@@ -2,6 +2,7 @@
 1.0.3 RC1 [2026/12/01]
 ==============================================================
  - replaced Common classes by Xoops\ModuleTools\Common (goffy)
+ - updated lang files for new structure (goffy)
 
 ==============================================================
 1.0.2 [2025/03/02]

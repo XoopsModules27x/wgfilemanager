@@ -151,7 +151,7 @@ switch ($op) {
 
         // Breadcrumbs
         if ($dirId > 1) {
-            $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_INDEX, 'link' => 'index.php'];
+            $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_INDEX, 'link' => 'index.php'];
             $dirArray = $directoryHandler->getDirListBreadcrumb($dirId);
             $dirListBreadcrumb = array_reverse($dirArray, true);
             foreach ($dirListBreadcrumb as $key => $value) {
@@ -162,7 +162,7 @@ switch ($op) {
                 }
             }
         } else {
-            $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_INDEX];
+            $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_INDEX];
         }
 
         //get permissions
