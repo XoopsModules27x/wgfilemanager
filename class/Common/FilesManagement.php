@@ -148,25 +148,27 @@ trait FilesManagement
         // validate is a directory
         if ($dirInfo->isDir()) {
             $fileList = \array_diff(\scandir($src, \SCANDIR_SORT_NONE), ['..', '.']);
-            foreach ($fileList as $k => $v) {
-                $fileInfo = new \SplFileInfo("$src/$v");
-                if ($fileInfo->isDir()) {
-                    // recursively handle subdirectories
-                    if (!$success = self::deleteDirectory($fileInfo->getRealPath())) {
-                        break;
-                    }
+            foreach ($fileList as $entry) {
+                $fileInfo = new \SplFileInfo("$src/$entry");
+                $path = $fileInfo->getPathname();
+                if ($fileInfo->isLink()) {
+                    // Remove the link, including a dangling link, without following it.
+                    $success = \unlink($path);
+                } elseif ($fileInfo->isDir()) {
+                    $success = self::deleteDirectory($path);
+                } elseif ($fileInfo->isFile()) {
+                    $success = \unlink($path);
                 } else {
-                    // delete the file
-                    if (\is_file($fileInfo->getRealPath())) {
-                        if (!($success = \unlink($fileInfo->getRealPath()))) {
-                            break;
-                        }
-                    }
+                    $success = false;
+                }
+
+                if (!$success) {
+                    break;
                 }
             }
             // now delete this (sub)directory if all the files are gone
             if ($success) {
-                $success = \rmdir($dirInfo->getRealPath());
+                $success = \rmdir($dirInfo->getPathname());
             }
         } else {
             // input is not a valid directory
@@ -289,9 +291,13 @@ trait FilesManagement
         $iterator = new \DirectoryIterator($src);
         foreach ($iterator as $fObj) {
             if ($fObj->isFile()) {
-                \copy($fObj->getPathname(), "$dest/" . $fObj->getFilename());
+                if (!\copy($fObj->getPathname(), "$dest/" . $fObj->getFilename())) {
+                    return false;
+                }
             } elseif (!$fObj->isDot() && $fObj->isDir()) {
-                self::rcopy($fObj->getPathname(), "$dest/" . $fObj->getFilename());
+                if (!self::rcopy($fObj->getPathname(), "$dest/" . $fObj->getFilename())) {
+                    return false;
+                }
             }
         }
 
