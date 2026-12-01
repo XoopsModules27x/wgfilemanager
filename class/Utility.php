@@ -27,6 +27,7 @@ namespace XoopsModules\Wgfilemanager;
  */
 
 use XoopsModules\Wgfilemanager;
+use Xoops\ModuleTools\Common;
 
 /**
  * Class Utility

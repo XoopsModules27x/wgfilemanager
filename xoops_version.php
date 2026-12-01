@@ -32,10 +32,10 @@ include \XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . '/preloads/autoloader.
 // ------------------- Informations ------------------- //
 $modversion = [
     'name'                => \_MI_WGFILEMANAGER_NAME,
-    'version'             => '1.0.2',
+    'version'             => '1.0.3',
     'module_status'       => 'RC1',
-    'release'             => '03/02/2025', // mm/dd/yyyy
-    'release_date'        => '2025/03/02', // yyyy/mm/dd
+    'release'             => '12/01/2026', // mm/dd/yyyy
+    'release_date'        => '2026/12/01', // yyyy/mm/dd
     'description'         => \_MI_WGFILEMANAGER_DESC,
     'author'              => 'Goffy - Wedega',
     'author_mail'         => 'webmaster@wedega.com',
@@ -49,8 +49,8 @@ $modversion = [
     'release_file'        => \XOOPS_URL . '/modules/wgfilemanager/docs/release_info file',
     'manual'              => 'link to manual file',
     'manual_file'         => \XOOPS_URL . '/modules/wgfilemanager/docs/install.txt',
-    'min_php'             => '8.0',
-    'min_xoops'           => '2.5.11',
+    'min_php'             => '8.4',
+    'min_xoops'           => '2.7.4',
     'min_admin'           => '1.2',
     'min_db'              => ['mysql' => '5.6', 'mysqli' => '5.6'],
     'image'               => 'assets/images/logoModule.png',
@@ -110,7 +110,6 @@ $modversion['templates'] = [
     ['file' => 'wgfilemanager_modal.tpl', 'description' => ''],
     ['file' => 'wgfilemanager_print.tpl', 'description' => ''],
     ['file' => 'wgfilemanager_breadcrumbs.tpl', 'description' => ''],
-    ['file' => 'wgfilemanager_search.tpl', 'description' => ''],
     ['file' => 'wgfilemanager_footer.tpl', 'description' => ''],
 ];
 // ------------------- Mysql ------------------- //
