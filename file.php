@@ -26,7 +26,7 @@ use XoopsModules\Wgfilemanager;
 use XoopsModules\Wgfilemanager\Constants;
 use XoopsModules\Wgfilemanager\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgfilemanager_file.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -71,10 +71,10 @@ switch ($op) {
         if ($fileId > 0) {
             $fileObj = $fileHandler->get($fileId);
             if (!\is_object($fileObj)) {
-                \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_PARAMS);
+                \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
             }
         } else {
-            \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_PARAMS);
+            \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $GLOBALS['xoopsTpl']->assign('fileShow', true);
         $GLOBALS['xoopsTpl']->assign('showBtnBack', true);
@@ -132,6 +132,9 @@ switch ($op) {
         }
         if ($fileId > 0) {
             $fileObj = $fileHandler->get($fileId);
+            if (!\is_object($fileObj)) {
+                \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+            }
         } else {
             $fileObj = $fileHandler->create();
         }
@@ -154,6 +157,7 @@ switch ($op) {
         if (0 == $fileId) {
             //upload new file
             require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
+            $xoops_upload_file = Request::getVar('xoops_upload_file', null, 'POST', 'none', Request::MASK_ALLOW_RAW | Request::MASK_NO_TRIM);
             $filename     = $_FILES['fil_name']['name'];
             $fileMimetype = $_FILES['fil_name']['type'];
             $fileSize     = $_FILES['fil_name']['size'];
@@ -166,17 +170,16 @@ switch ($op) {
 
             //check for new files, whether file already exists
             if (file_exists($repoPath . $fileNewName . $extension)) {
-                \redirect_header('file.php?op=' . $redirOp . '&amp;file_id=' . $fileId . '&amp;dir_id=' . $directoryId, 5, \_MD_WGFILEMANAGER_FILE_ERROR_EXISTS);
+                \redirect_header('file.php?op=' . $redirOp . '&file_id=' . $fileId . '&dir_id=' . $directoryId, 5, \_MD_WGFILEMANAGER_FILE_ERROR_EXISTS);
             }
             $allowedMimeTypes = $mimetypeHandler->getMimetypeArray();
             $uploader = new \XoopsMediaUploader($repoPath, $allowedMimeTypes, $helper->getConfig('maxsize_file'), null, null);
-            if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
+            if ($uploader->fetchMedia($xoops_upload_file[0])) {
                 if (Constants::FILE_HANDLENAME_UNIQUE === $fileHandlename) {
                     $uploader->setPrefix($fileNewName . '_');
                 } else {
                     $uploader->setTargetFileName($fileNewName . $extension);
                 }
-                $uploader->fetchMedia($_POST['xoops_upload_file'][0]);
                 if ($uploader->upload()) {
                     $fileObj->setVar('name', $uploader->getSavedFileName());
                 } else {
@@ -188,7 +191,7 @@ switch ($op) {
                 }
             }
             if ('' !== $uploaderErrors) {
-                \redirect_header('file.php?op=' . $redirOp . '&amp;file_id=' . $fileId . '&amp;dir_id=' . $directoryId, 5, $uploaderErrors);
+                \redirect_header('file.php?op=' . $redirOp . '&file_id=' . $fileId . '&dir_id=' . $directoryId, 5, $uploaderErrors);
             }
         } else {
             //handle existing
@@ -226,13 +229,16 @@ switch ($op) {
             $newFileId = $fileId > 0 ? $fileId : $fileObj->getNewInsertedId();
             unset($fileObj);
             $fileObj = $fileHandler->get($newFileId);
+            if (!\is_object($fileObj)) {
+                \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+            }
             $fileSaved = $repoPath . $fileObj->getVar('name');
             $fileObj->setVar('mimetype', \mime_content_type($fileSaved));
             $fileObj->setVar('mtime', \filemtime($fileSaved));
             $fileObj->setVar('ctime', \filectime($fileSaved));
             $fileObj->setVar('size', \filesize($fileSaved));
             $fileHandler->insert($fileObj);
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit . '&amp;dir_id=' . $dirId, 2, \_AM_WGFILEMANAGER_FORM_OK);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $dirId, 2, \_AM_WGFILEMANAGER_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $fileObj->getHtmlErrors());
@@ -266,6 +272,9 @@ switch ($op) {
         }
         // Get Form
         $fileObj = $fileHandler->get($fileId);
+        if (!\is_object($fileObj)) {
+            \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $fileObj->start = $start;
         $fileObj->limit = $limit;
         $form = $fileObj->getForm();
@@ -282,14 +291,19 @@ switch ($op) {
             \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $fileObj = $fileHandler->get($fileId);
+        if (!\is_object($fileObj)) {
+            \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $file = $fileObj->getValuesFile();
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('index.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             $filePath = $file['real_path'];
             if ($fileHandler->delete($fileObj)) {
-                \unlink($filePath);
+                if (\is_file($filePath)) {
+                    \unlink($filePath);
+                }
                 //get param list
                 $params = '?op=list';
                 $params .= '&amp;dir_id=' . $fileObj->getVar('directory_id');
@@ -316,8 +330,11 @@ switch ($op) {
             \redirect_header('file.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $fileObj = $fileHandler->get($fileId);
+        if (!\is_object($fileObj)) {
+            \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $fileName = $fileObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('file.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -358,9 +375,9 @@ switch ($op) {
         $favoriteObj->setVar('date_created', \time());
         $favoriteObj->setVar('submitter', $userUid);
         if ($favoriteHandler->insert($favoriteObj)) {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
     case 'favorite_unpin':
@@ -377,10 +394,13 @@ switch ($op) {
             \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $favoriteObj = $favoriteHandler->get($favoriteId);
+        if (!\is_object($favoriteObj)) {
+            \redirect_header('favorite.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         if ($favoriteHandler->delete($favoriteObj, true)) {
-           \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+           \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
 }
@@ -391,4 +411,4 @@ unset($keywords);
 
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGFILEMANAGER_URL.'/file.php');
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

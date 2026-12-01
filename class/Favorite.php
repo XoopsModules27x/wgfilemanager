@@ -83,19 +83,15 @@ class Favorite extends \XoopsObject
         $ret = $this->getValues($keys, $format, $maxDepth);
         $directoryHandler = $helper->getHandler('Directory');
         $directoryObj = $directoryHandler->get($this->getVar('directory_id'));
-        $ret['dir_name'] = '';
+        $ret['dir_name'] = 'error get dir name';
         if (\is_object($directoryObj)) {
             $ret['dir_name'] = $directoryObj->getVar('name');
-        } else {
-            $ret['dir_name'] = 'error get dir name';
         }
         $fileHandler = $helper->getHandler('File');
         $fileObj = $fileHandler->get($this->getVar('file_id'));
-        $ret['file_name'] = '';
+        $ret['file_name'] = 'error get file name';
         if (\is_object($fileObj)) {
             $ret['file_name'] = $fileObj->getVar('name');
-        } else {
-            $ret['file_name'] = 'error get file name';
         }
         $ret['date_created_text'] = \formatTimestamp($this->getVar('date_created'), 's');
         $ret['submitter_text']    = \XoopsUser::getUnameFromId($this->getVar('submitter'));

@@ -26,7 +26,7 @@ use XoopsModules\Wgfilemanager;
 use XoopsModules\Wgfilemanager\Constants;
 use XoopsModules\Wgfilemanager\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $dirId = Request::getInt('id');
@@ -80,7 +80,7 @@ switch ($op) {
             $directoryObj->setVar('submitter', $uidCurrent);
             // Insert Data
             if ($directoryHandler->insert($directoryObj)) {
-                \redirect_header('directory.php?op=list&amp;createbasic=1', 0);
+                \redirect_header('directory.php?op=list&createbasic=1', 0);
             } else {
                 throw new \Exception('Error saving basic directory');
             }
@@ -106,6 +106,9 @@ switch ($op) {
         $dirIdSource = Request::getInt('id_source');
         // Get Form
         $directoryObjSource = $directoryHandler->get($dirIdSource);
+        if (!\is_object($directoryObjSource)) {
+            \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $directoryObj = $directoryObjSource->xoopsClone();
         $form = $directoryObj->getForm();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
@@ -117,6 +120,9 @@ switch ($op) {
         }
         if ($dirId > 0) {
             $directoryObj = $directoryHandler->get($dirId);
+            if (!\is_object($directoryObj)) {
+                \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+            }
         } else {
             $directoryObj = $directoryHandler->create();
         }
@@ -183,33 +189,33 @@ switch ($op) {
                     $directoryHandler->createDirectory($dirFullPath);
                 }
                 $newDirId = $directoryObj->getNewInsertedId();
-                $permId = isset($_REQUEST['id']) ? $dirId : $newDirId;
+                $permId = Request::hasVar('id') ? $dirId : $newDirId;
                 $grouppermHandler = \xoops_getHandler('groupperm');
                 $mid = $GLOBALS['xoopsModule']->getVar('mid');
                 if ('directory' === $helper->getConfig('permission_type')) {
                     // Permission to view_directory
                     $grouppermHandler->deleteByModule($mid, 'wgfilemanager_view_directory', $permId);
-                    if (isset($_POST['groups_view_directory'])) {
-                        foreach ($_POST['groups_view_directory'] as $onegroupId) {
+                    if (Request::hasVar('groups_view_directory', 'POST')) {
+                        foreach (Request::getArray('groups_view_directory', [], 'POST') as $onegroupId) {
                             $grouppermHandler->addRight('wgfilemanager_view_directory', $permId, $onegroupId, $mid);
                         }
                     }
                     // Permission to submit_directory
                     $grouppermHandler->deleteByModule($mid, 'wgfilemanager_submit_directory', $permId);
-                    if (isset($_POST['groups_submit_directory'])) {
-                        foreach ($_POST['groups_submit_directory'] as $onegroupId) {
+                    if (Request::hasVar('groups_submit_directory', 'POST')) {
+                        foreach (Request::getArray('groups_submit_directory', [], 'POST') as $onegroupId) {
                             $grouppermHandler->addRight('wgfilemanager_submit_directory', $permId, $onegroupId, $mid);
                         }
                     }
                     // Permission to approve_directory
                     $grouppermHandler->deleteByModule($mid, 'wgfilemanager_approve_directory', $permId);
-                    if (isset($_POST['groups_approve_directory'])) {
-                        foreach ($_POST['groups_approve_directory'] as $onegroupId) {
+                    if (Request::hasVar('groups_approve_directory', 'POST')) {
+                        foreach (Request::getArray('groups_approve_directory', [], 'POST') as $onegroupId) {
                             $grouppermHandler->addRight('wgfilemanager_approve_directory', $permId, $onegroupId, $mid);
                         }
                     }
                 }
-                \redirect_header('directory.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+                \redirect_header('directory.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
             }
             $GLOBALS['xoopsTpl']->assign('error', $directoryObj->getHtmlErrors());
         }
@@ -222,6 +228,9 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $directoryObj = $directoryHandler->get($dirId);
+        if (!\is_object($directoryObj)) {
+            \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $directoryObj->start = $start;
         $directoryObj->limit = $limit;
         $form = $directoryObj->getForm();
@@ -231,8 +240,11 @@ switch ($op) {
         $templateMain = 'wgfilemanager_admin_directory.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('directory.php'));
         $directoryObj = $directoryHandler->get($dirId);
+        if (!\is_object($directoryObj)) {
+            \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $dirName = $directoryObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('directory.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -265,4 +277,4 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

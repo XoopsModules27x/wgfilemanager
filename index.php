@@ -25,7 +25,7 @@ use Xmf\Request;
 use XoopsModules\Wgfilemanager;
 use XoopsModules\Wgfilemanager\Constants;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $dirId = Request::getInt('dir_id', 1);
@@ -77,10 +77,10 @@ switch ($op) {
         // cookie style
         $cookieIndexstyle = Request::getString($cookieStyle, 'none', 'COOKIE');
         if ('none' === $cookieIndexstyle) {
-            $cookieIndexstyle = (string)Constants::COOKIE_STYLE_DEFAULT;
+            $cookieIndexstyle = Constants::COOKIE_STYLE_DEFAULT;
             xoops_setcookie($cookieStyle, $cookieIndexstyle, time() + 60 * 60 * 24 * 30);
         } else {
-            $cookieIndexstyle = $_COOKIE[$cookieStyle];
+            $cookieIndexstyle = Request::getVar($cookieStyle, null, 'COOKIE', 'none', Request::MASK_ALLOW_RAW | Request::MASK_NO_TRIM);
         }
         $GLOBALS['xoopsTpl']->assign('wgfindexstyle', $cookieIndexstyle);
         $GLOBALS['xoopsTpl']->assign('styledefault', Constants::COOKIE_STYLE_DEFAULT);
@@ -94,7 +94,7 @@ switch ($op) {
             $cookieIndexPreview = (string)Constants::COOKIE_NOPREVIEW;
             xoops_setcookie($cookiePreview, $cookieIndexPreview, time() + 60 * 60 * 24 * 30);
         } else {
-            $cookieIndexPreview = $_COOKIE[$cookiePreview];
+            $cookieIndexPreview = Request::getVar($cookiePreview, null, 'COOKIE', 'none', Request::MASK_ALLOW_RAW | Request::MASK_NO_TRIM);
         }
         $GLOBALS['xoopsTpl']->assign('wgfindexpreview', (int)$cookieIndexPreview);
         $GLOBALS['xoopsTpl']->assign('previewshow', Constants::COOKIE_PREVIEW);
@@ -106,7 +106,7 @@ switch ($op) {
             $cookieIndexSort = (string)Constants::COOKIE_SORT_NAME_ASC;
             xoops_setcookie($cookieSorting, $cookieIndexSort, time() + 60 * 60 * 24 * 30);
         } else {
-            $cookieIndexSort = $_COOKIE[$cookieSorting];
+            $cookieIndexSort = Request::getVar($cookieSorting, null, 'COOKIE', 'none', Request::MASK_ALLOW_RAW | Request::MASK_NO_TRIM);
         }
         $GLOBALS['xoopsTpl']->assign('wgfindexsort', $cookieIndexSort);
         $GLOBALS['xoopsTpl']->assign('sortnameasc', Constants::COOKIE_SORT_NAME_ASC);
@@ -279,4 +279,4 @@ switch ($op) {
 wgfilemanagerMetaKeywords($helper->getConfig('keywords') . ', ' . \implode(',', $keywords));
 unset($keywords);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

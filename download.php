@@ -26,13 +26,16 @@ use XoopsModules\Wgfilemanager;
 use XoopsModules\Wgfilemanager\Constants;
 use XoopsModules\Wgfilemanager\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 $op     = Request::getString('op', 'list');
 $fileId = Request::getInt('file_id');
 
 // get download vars
 $fileObj = $fileHandler->get($fileId);
+if (!\is_object($fileObj)) {
+    \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+}
 // check permissions
 $permDownload = $permissionsHandler->getPermDownloadFileFromDir($fileObj->getVar('directory_id'));
 if (!$permDownload) {
@@ -42,6 +45,9 @@ $fileName = $fileObj->getVar('name');
 $fileMimetype = $fileObj->getVar('mimetype');
 $fileSize = $fileObj->getVar('size');
 $dirObj = $directoryHandler->get($fileObj->getVar('directory_id'));
+if (!\is_object($dirObj)) {
+    \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+}
 $file = \WGFILEMANAGER_REPO_PATH . $dirObj->getVar('fullpath') . '/' . $fileName;
 if (!\file_exists($file)) {
     \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_FILE_ERROR_DONOTEXIST);

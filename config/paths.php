@@ -1,4 +1,8 @@
 <?php declare(strict_types=1);
+/**
+ * @copyright   XOOPS Project (https://xoops.org)
+ * @license     GPL-2.0-or-later (https://www.gnu.org/licenses/gpl-2.0.html)
+ */
 
 $moduleDirName      = \basename(\dirname(__DIR__));
 //$moduleDirNameUpper = \mb_strtoupper($moduleDirName);

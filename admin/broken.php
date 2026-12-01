@@ -25,7 +25,7 @@ use Xmf\Request;
 use XoopsModules\Wgfilemanager;
 use XoopsModules\Wgfilemanager\Constants;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 // Define Stylesheet
 $GLOBALS['xoTheme']->addStylesheet($style, null);
@@ -64,4 +64,4 @@ if ($fileCount > 0) {
 }
 unset($crFile);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

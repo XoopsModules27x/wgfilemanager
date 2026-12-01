@@ -75,19 +75,10 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
         } else {
             $my_group_ids = $memberHandler->getGroupsByUser($currentuid);
         }
-        switch ($constantPerm) {
-            //case Constants::PERM_GLOBAL_APPROVE:
-            case Constants::PERM_GLOBAL_SUBMIT:
-            case Constants::PERM_GLOBAL_VIEW:
-            case Constants::PERM_GLOBAL_DOWNLOAD:
-            //case Constants::PERM_GLOBAL_UPLOAD:
-                $permName = 'wgfilemanager_global';
-                break;
-            case 0:
-            default:
-                $permName = '';
-                break;
-        }
+        $permName = match ($constantPerm) {
+            Constants::PERM_GLOBAL_SUBMIT, Constants::PERM_GLOBAL_VIEW, Constants::PERM_GLOBAL_DOWNLOAD => 'wgfilemanager_global',
+            default => '',
+        };
         return $grouppermHandler->checkRight($permName, $constantPerm, $my_group_ids, $mid);
 
     }
@@ -146,6 +137,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      * @private function getPermGlobal
      * returns right for given perm
      * @param $constantPerm
+     * @param $dirId
      * @return bool
      */
     private function getPermDirectory($constantPerm, $dirId)
@@ -169,25 +161,13 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
         } else {
             $my_group_ids = $memberHandler->getGroupsByUser($currentuid);
         }
-        switch ($constantPerm) {
-            //case Constants::PERM_DIRECTORY_APPROVE:
-            case Constants::PERM_DIRECTORY_SUBMIT:
-                $permName = 'wgfilemanager_submit_directory';
-                break;
-            case Constants::PERM_DIRECTORY_VIEW:
-                $permName = 'wgfilemanager_view_directory';
-                break;
-            case Constants::PERM_FILE_DOWNLOAD_FROM_DIR:
-                $permName = 'wgfilemanager_download_directory';
-                break;
-            case Constants::PERM_FILE_UPLOAD_TO_DIR:
-                $permName = 'wgfilemanager_upload_directory';
-                break;
-            case 0:
-            default:
-                $permName = '';
-                break;
-        }
+        $permName = match ($constantPerm) {
+            Constants::PERM_DIRECTORY_SUBMIT => 'wgfilemanager_submit_directory',
+            Constants::PERM_DIRECTORY_VIEW => 'wgfilemanager_view_directory',
+            Constants::PERM_FILE_DOWNLOAD_FROM_DIR => 'wgfilemanager_download_directory',
+            Constants::PERM_FILE_UPLOAD_TO_DIR => 'wgfilemanager_upload_directory',
+            default => '',
+        };
 
         return $grouppermHandler->checkRight($permName, $dirId, $my_group_ids, $mid);
 

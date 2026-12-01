@@ -26,7 +26,7 @@ use XoopsModules\Wgfilemanager;
 use XoopsModules\Wgfilemanager\Constants;
 use XoopsModules\Wgfilemanager\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgfilemanager_directory.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -91,6 +91,9 @@ switch ($op) {
         }
         if ($dirId > 0) {
             $directoryObj = $directoryHandler->get($dirId);
+            if (!\is_object($directoryObj)) {
+                \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+            }
         } else {
             $directoryObj = $directoryHandler->create();
         }
@@ -158,33 +161,33 @@ switch ($op) {
                 }
                 if ('directory' === $helper->getConfig('permission_type')) {
                     $newDirId = $directoryObj->getNewInsertedId();
-                    $permId = isset($_REQUEST['id']) ? $dirId : $newDirId;
+                    $permId = Request::hasVar('id') ? $dirId : $newDirId;
                     $grouppermHandler = \xoops_getHandler('groupperm');
                     $mid = $GLOBALS['xoopsModule']->getVar('mid');
                     // Permission to view_directory
                     $grouppermHandler->deleteByModule($mid, 'wgfilemanager_view_directory', $permId);
-                    if (isset($_POST['groups_view_directory'])) {
-                        foreach ($_POST['groups_view_directory'] as $onegroupId) {
+                    if (Request::hasVar('groups_view_directory', 'POST')) {
+                        foreach (Request::getArray('groups_view_directory', [], 'POST') as $onegroupId) {
                             $grouppermHandler->addRight('wgfilemanager_view_directory', $permId, $onegroupId, $mid);
                         }
                     }
                     // Permission to submit_directory
                     $grouppermHandler->deleteByModule($mid, 'wgfilemanager_submit_directory', $permId);
-                    if (isset($_POST['groups_submit_directory'])) {
-                        foreach ($_POST['groups_submit_directory'] as $onegroupId) {
+                    if (Request::hasVar('groups_submit_directory', 'POST')) {
+                        foreach (Request::getArray('groups_submit_directory', [], 'POST') as $onegroupId) {
                             $grouppermHandler->addRight('wgfilemanager_submit_directory', $permId, $onegroupId, $mid);
                         }
                     }
                     // Permission to approve_directory
                     $grouppermHandler->deleteByModule($mid, 'wgfilemanager_approve_directory', $permId);
-                    if (isset($_POST['groups_approve_directory'])) {
-                        foreach ($_POST['groups_approve_directory'] as $onegroupId) {
+                    if (Request::hasVar('groups_approve_directory', 'POST')) {
+                        foreach (Request::getArray('groups_approve_directory', [], 'POST') as $onegroupId) {
                             $grouppermHandler->addRight('wgfilemanager_approve_directory', $permId, $onegroupId, $mid);
                         }
                     }
                 }
                 $directoryHandler->setDirWeight($dirParentId);
-                \redirect_header('directory.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+                \redirect_header('directory.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
             }
             $GLOBALS['xoopsTpl']->assign('error', $directoryObj->getHtmlErrors());
         }
@@ -215,6 +218,9 @@ switch ($op) {
         }
         // Get Form
         $directoryObj = $directoryHandler->get($dirId);
+        if (!\is_object($directoryObj)) {
+            \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $directoryObj->start = $start;
         $directoryObj->limit = $limit;
         $form = $directoryObj->getForm();
@@ -235,6 +241,9 @@ switch ($op) {
         }
         // Get Form
         $directoryObjSource = $directoryHandler->get($dirIdSource);
+        if (!\is_object($directoryObjSource)) {
+            \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $directoryObj = $directoryObjSource->xoopsClone();
         $form = $directoryObj->getForm();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
@@ -251,8 +260,11 @@ switch ($op) {
             \redirect_header('directory.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $directoryObj = $directoryHandler->get($dirId);
+        if (!\is_object($directoryObj)) {
+            \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $dirName = $directoryObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('directory.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -306,9 +318,9 @@ switch ($op) {
         $favoriteObj->setVar('date_created', \time());
         $favoriteObj->setVar('submitter', $userUid);
         if ($favoriteHandler->insert($favoriteObj)) {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
     case 'favorite_unpin':
@@ -325,10 +337,13 @@ switch ($op) {
             \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $favoriteObj = $favoriteHandler->get($favoriteId);
+        if (!\is_object($favoriteObj)) {
+            \redirect_header('index.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         if ($favoriteHandler->delete($favoriteObj, true)) {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
 /*    case 'order':
@@ -343,6 +358,9 @@ switch ($op) {
         foreach (\array_keys($aorder) as $key) {
             $dirParentId    = (int)$aorder[$key];
             $directoryObj   = $directoryHandler->get($key);
+            if (!\is_object($directoryObj)) {
+                \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+            }
             $dirName        = $directoryObj->getVar('name');
             $dirParentIdOld = $directoryObj->getVar('parent_id');
             // check whether folder is moved to other parent
@@ -376,6 +394,9 @@ switch ($op) {
             foreach (\array_keys($aorder) as $key) {
                 $dirParentId  = (int)$aorder[$key];
                 $directoryObj = $directoryHandler->get($key);
+                if (!\is_object($directoryObj)) {
+                    \redirect_header('directory.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+                }
                 $dirName      = $directoryObj->getVar('name');
                 $directoryObj->setVar('parent_id', $dirParentId);
                 if ($moveDirId > 0 && $moveDirId == $key) {
@@ -399,5 +420,5 @@ unset($keywords);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGFILEMANAGER_URL.'/directory.php');
 $GLOBALS['xoopsTpl']->assign('wgfilemanager_upload_url', \WGFILEMANAGER_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';
 

@@ -24,6 +24,8 @@ namespace XoopsModules\Wgfilemanager;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /**
  * Interface  Constants
  */

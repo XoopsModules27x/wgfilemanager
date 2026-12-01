@@ -34,7 +34,7 @@ require_once __DIR__ . '/admin.php';
 \define('_MD_WGFILEMANAGER_INDEX_STYLEGROUPED', 'Zeige als gruppierte Ansicht');
 \define('_MD_WGFILEMANAGER_INDEX_STYLECARD', 'Zeige als Cards');
 \define('_MD_WGFILEMANAGER_INDEX_STYLECARDBIG', 'Zeige als große Cards');
-\define('_MD_WGFILEMANAGER_INVALID_PARAMS', 'Ungültiger Parameter');
+\define('_MD_WGFILEMANAGER_INVALID_PARAM', 'Ungültiger Parameter');
 \define('_MD_WGFILEMANAGER_FAVORITE', 'Favoriten');
 \define('_MD_WGFILEMANAGER_FAVORITE_PIN', 'In Favoriten anzeigen');
 \define('_MD_WGFILEMANAGER_FAVORITE_UNPIN', 'Aus Favoriten enfernen');
@@ -138,7 +138,6 @@ require_once __DIR__ . '/admin.php';
 \define('_MD_WGFILEMANAGER_FORM_ACTION', 'Aktion');
 \define('_MD_WGFILEMANAGER_FORM_EDIT', 'Ändern');
 \define('_MD_WGFILEMANAGER_FORM_DELETE', 'Leeren');
-\define('_MD_WGFILEMANAGER_INVALID_PARAM', 'Ungültiger Parameter');
 \define('_MD_WGFILEMANAGER_FORM_UPLOAD_MULTIDOTS', 'Der Dateiname enthält mehrere Punkte. Dies kann zu Problemen beim Upload führen');
 // ---------------- Admin Permissions ----------------
 // Permissions
