@@ -141,8 +141,8 @@ if ($currdirname == $moduleDirName) {
 // Directory list
 $modversion['blocks'][] = [
     'file'        => 'dirfav_list.php',
-    'name'        => '\_MI_WGFILEMANAGER_DIRFAV_BLOCK_LIST',
-    'description' => '\_MI_WGFILEMANAGER_DIRFAV_BLOCK_LIST_DESC',
+    'name'        => \_MI_WGFILEMANAGER_DIRFAV_BLOCK_LIST,
+    'description' => \_MI_WGFILEMANAGER_DIRFAV_BLOCK_LIST_DESC,
     'show_func'   => 'b_wgfilemanager_dirfavlist_show',
     'edit_func'   => 'b_wgfilemanager_dirfavlist_edit',
     'template'    => 'wgfilemanager_block_dirfavlist.tpl',
@@ -150,8 +150,8 @@ $modversion['blocks'][] = [
 ];
 $modversion['blocks'][] = [
     'file'        => 'dirfav_list.php',
-    'name'        => '\_MI_WGFILEMANAGER_DIRFAV_BLOCK_LIST_COLLAPSABLE',
-    'description' => '\_MI_WGFILEMANAGER_DIRFAV_BLOCK_LIST_COLLAPSABLE_DESC',
+    'name'        => \_MI_WGFILEMANAGER_DIRFAV_BLOCK_LIST_COLLAPSABLE,
+    'description' => \_MI_WGFILEMANAGER_DIRFAV_BLOCK_LIST_COLLAPSABLE_DESC,
     'show_func'   => 'b_wgfilemanager_dirfavlist_show',
     'edit_func'   => 'b_wgfilemanager_dirfavlist_edit',
     'template'    => 'wgfilemanager_block_dirfavlist.tpl',
@@ -160,8 +160,8 @@ $modversion['blocks'][] = [
 // Directory last
 $modversion['blocks'][] = [
     'file'        => 'directory.php',
-    'name'        => '\_MI_WGFILEMANAGER_DIRECTORY_BLOCK_LAST',
-    'description' => '\_MI_WGFILEMANAGER_DIRECTORY_BLOCK_LAST_DESC',
+    'name'        => \_MI_WGFILEMANAGER_DIRECTORY_BLOCK_LAST,
+    'description' => \_MI_WGFILEMANAGER_DIRECTORY_BLOCK_LAST_DESC,
     'show_func'   => 'b_wgfilemanager_directory_show',
     'edit_func'   => 'b_wgfilemanager_directory_edit',
     'template'    => 'wgfilemanager_block_directory.tpl',
@@ -170,8 +170,8 @@ $modversion['blocks'][] = [
 // Directory new
 $modversion['blocks'][] = [
     'file'        => 'directory.php',
-    'name'        => '\_MI_WGFILEMANAGER_DIRECTORY_BLOCK_NEW',
-    'description' => '\_MI_WGFILEMANAGER_DIRECTORY_BLOCK_NEW_DESC',
+    'name'        => \_MI_WGFILEMANAGER_DIRECTORY_BLOCK_NEW,
+    'description' => \_MI_WGFILEMANAGER_DIRECTORY_BLOCK_NEW_DESC,
     'show_func'   => 'b_wgfilemanager_directory_show',
     'edit_func'   => 'b_wgfilemanager_directory_edit',
     'template'    => 'wgfilemanager_block_directory.tpl',
@@ -180,8 +180,8 @@ $modversion['blocks'][] = [
 // File last
 $modversion['blocks'][] = [
     'file'        => 'file.php',
-    'name'        => '\_MI_WGFILEMANAGER_FILE_BLOCK_LAST',
-    'description' => '\_MI_WGFILEMANAGER_FILE_BLOCK_LAST_DESC',
+    'name'        => \_MI_WGFILEMANAGER_FILE_BLOCK_LAST,
+    'description' => \_MI_WGFILEMANAGER_FILE_BLOCK_LAST_DESC,
     'show_func'   => 'b_wgfilemanager_file_show',
     'edit_func'   => 'b_wgfilemanager_file_edit',
     'template'    => 'wgfilemanager_block_file.tpl',
@@ -190,8 +190,8 @@ $modversion['blocks'][] = [
 // File new
 $modversion['blocks'][] = [
     'file'        => 'file.php',
-    'name'        => '\_MI_WGFILEMANAGER_FILE_BLOCK_NEW',
-    'description' => '\_MI_WGFILEMANAGER_FILE_BLOCK_NEW_DESC',
+    'name'        => \_MI_WGFILEMANAGER_FILE_BLOCK_NEW,
+    'description' => \_MI_WGFILEMANAGER_FILE_BLOCK_NEW_DESC,
     'show_func'   => 'b_wgfilemanager_file_show',
     'edit_func'   => 'b_wgfilemanager_file_edit',
     'template'    => 'wgfilemanager_block_file.tpl',
@@ -264,7 +264,6 @@ require_once __DIR__ . '/include/xoops_version.inc.php';
 $iniPostMaxSize       = wgfilemanagerReturnBytes(\ini_get('post_max_size'));
 $iniUploadMaxFileSize = wgfilemanagerReturnBytes(\ini_get('upload_max_filesize'));
 $maxSize              = min($iniPostMaxSize, $iniUploadMaxFileSize);
-$increment = 1;
 if ($maxSize > 10000 * 1048576) {
     $increment = 500;
 }
@@ -286,7 +285,9 @@ if ($maxSize <= 500 * 1048576) {
 if ($maxSize <= 100 * 1048576) {
     $increment = 2;
 }
-
+if ($maxSize <= 50 * 1048576) {
+    $increment = 1;
+}
 $optionMaxsize = [];
 $i = $increment;
 while ($i * 1048576 <= $maxSize) {
