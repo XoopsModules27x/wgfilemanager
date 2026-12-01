@@ -112,7 +112,7 @@ switch ($op) {
             }
             //check for new files, whether file already exists
             if (Constants::FILE_HANDLENAME_ORIGINAL === $fileHandlename && file_exists($repoPath . $fileNewName . $extension)) {
-                \redirect_header('file.php?op=list', 5, \_MA_WGFILEMANAGER_FILE_ERROR_EXISTS);
+                \redirect_header('file.php?op=list', 5, \_MD_WGFILEMANAGER_FILE_ERROR_EXISTS);
             }
             $allowedMimeTypes = $mimetypeHandler->getMimetypeArray();
             $uploader = new \XoopsMediaUploader($repoPath, $allowedMimeTypes, $helper->getConfig('maxsize_file'), null, null);

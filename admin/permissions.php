@@ -39,54 +39,54 @@ require_once \XOOPS_ROOT_PATH . '/class/xoopsform/grouppermform.php';
 $permTableForm = new \XoopsSimpleForm('', 'fselperm', 'permissions.php', 'post');
 $formSelect = new \XoopsFormSelect('', 'op', $op);
 $formSelect->setExtra('onchange="document.fselperm.submit()"');
-$formSelect->addOption('global', \_MA_WGFILEMANAGER_PERM_GLOBAL);
+$formSelect->addOption('global', \_MD_WGFILEMANAGER_PERM_GLOBAL);
 if ($permDir) {
-    //$formSelect->addOption('approve_directory', \_MA_WGFILEMANAGER_PERM_APPROVE . ' ' . _MA_WGFILEMANAGER_DIRECTORY);
-    $formSelect->addOption('submit_directory', \_MA_WGFILEMANAGER_PERM_DIR_SUBMIT);
-    $formSelect->addOption('view_directory', \_MA_WGFILEMANAGER_PERM_DIR_VIEW);
-    $formSelect->addOption('upload_directory', \_MA_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR);
-    $formSelect->addOption('download_directory', \_MA_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR);
+    //$formSelect->addOption('approve_directory', \_MD_WGFILEMANAGER_PERM_APPROVE . ' ' . _MD_WGFILEMANAGER_DIRECTORY);
+    $formSelect->addOption('submit_directory', \_MD_WGFILEMANAGER_PERM_DIR_SUBMIT);
+    $formSelect->addOption('view_directory', \_MD_WGFILEMANAGER_PERM_DIR_VIEW);
+    $formSelect->addOption('upload_directory', \_MD_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR);
+    $formSelect->addOption('download_directory', \_MD_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR);
 }
 $permTableForm->addElement($formSelect);
 $permTableForm->display();
 switch ($op) {
     case 'global':
     default:
-        $formTitle = \_MA_WGFILEMANAGER_PERM_GLOBAL;
+        $formTitle = \_MD_WGFILEMANAGER_PERM_GLOBAL;
         $permName = 'wgfilemanager_global';
-        $permDesc = \_MA_WGFILEMANAGER_PERM_GLOBAL_DESC;
-        $globalPerms = [Constants::PERM_GLOBAL_SUBMIT => \_MA_WGFILEMANAGER_PERM_GLOBAL_SUBMIT,
-                        Constants::PERM_GLOBAL_VIEW => \_MA_WGFILEMANAGER_PERM_GLOBAL_VIEW,
-                        Constants::PERM_GLOBAL_DOWNLOAD => \_MA_WGFILEMANAGER_PERM_GLOBAL_DOWNLOAD];
+        $permDesc = \_MD_WGFILEMANAGER_PERM_GLOBAL_DESC;
+        $globalPerms = [Constants::PERM_GLOBAL_SUBMIT => \_MD_WGFILEMANAGER_PERM_GLOBAL_SUBMIT,
+                        Constants::PERM_GLOBAL_VIEW => \_MD_WGFILEMANAGER_PERM_GLOBAL_VIEW,
+                        Constants::PERM_GLOBAL_DOWNLOAD => \_MD_WGFILEMANAGER_PERM_GLOBAL_DOWNLOAD];
         break;
     /*case 'approve_directory':
-        $formTitle = \_MA_WGFILEMANAGER_PERM_APPROVE;
+        $formTitle = \_MD_WGFILEMANAGER_PERM_APPROVE;
         $permName = 'wgfilemanager_approve_directory';
-        $permDesc = \_MA_WGFILEMANAGER_PERM_APPROVE_DESC . ' ' . _MA_WGFILEMANAGER_DIRECTORY;
+        $permDesc = \_MD_WGFILEMANAGER_PERM_APPROVE_DESC . ' ' . _MD_WGFILEMANAGER_DIRECTORY;
         $handler = $helper->getHandler('directory');
         break;*/
     case 'submit_directory':
-        $formTitle = \_MA_WGFILEMANAGER_PERM_DIR_SUBMIT;
+        $formTitle = \_MD_WGFILEMANAGER_PERM_DIR_SUBMIT;
         $permName = 'wgfilemanager_submit_directory';
-        $permDesc = \_MA_WGFILEMANAGER_PERM_DIR_SUBMIT_DESC;
+        $permDesc = \_MD_WGFILEMANAGER_PERM_DIR_SUBMIT_DESC;
         $handler = $helper->getHandler('directory');
         break;
     case 'view_directory':
-        $formTitle = \_MA_WGFILEMANAGER_PERM_DIR_VIEW;
+        $formTitle = \_MD_WGFILEMANAGER_PERM_DIR_VIEW;
         $permName = 'wgfilemanager_view_directory';
-        $permDesc = \_MA_WGFILEMANAGER_PERM_DIR_VIEW_DESC;
+        $permDesc = \_MD_WGFILEMANAGER_PERM_DIR_VIEW_DESC;
         $handler = $helper->getHandler('directory');
         break;
     case 'upload_directory':
-        $formTitle = \_MA_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR;
+        $formTitle = \_MD_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR;
         $permName = 'wgfilemanager_upload_directory';
-        $permDesc = \_MA_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR_DESC;
+        $permDesc = \_MD_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR_DESC;
         $handler = $helper->getHandler('directory');
         break;
     case 'download_directory':
-        $formTitle = \_MA_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR;
+        $formTitle = \_MD_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR;
         $permName = 'wgfilemanager_download_directory';
-        $permDesc = \_MA_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR_DESC;
+        $permDesc = \_MD_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR_DESC;
         $handler = $helper->getHandler('directory');
         break;
 }
@@ -113,7 +113,7 @@ if ('approve_directory' === $op || 'submit_directory' === $op || 'view_directory
 }
 unset($permform);
 if (true !== $permFound) {
-    \redirect_header('permissions.php', 3, \_MA_WGFILEMANAGER_NO_PERMISSIONS_SET);
+    \redirect_header('permissions.php', 3, \_MD_WGFILEMANAGER_NO_PERMISSIONS_SET);
     exit();
 }
 

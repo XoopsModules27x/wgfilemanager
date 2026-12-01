@@ -7,11 +7,11 @@
                 <{if $indexDirlist|default:false || $indexFilelist|default:false}>
                     <table class='table table-<{$table_type|default:'none'}>'>
                         <tr>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_FILE_NAME}></th>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_FILE_SIZE}></th>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_FILE_CTIME}></th>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_FILE_SUBMITTER}></th>
-                            <th class=''><{$smarty.const._MA_WGFILEMANAGER_ACTION}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_FILE_NAME}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_FILE_SIZE}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_FILE_CTIME}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_FILE_SUBMITTER}></th>
+                            <th class=''><{$smarty.const._MD_WGFILEMANAGER_ACTION}></th>
                         </tr>
                         <!-- Start dir loop -->
                         <{foreach item=dir from=$indexDirlist|default:false name=dir}>
@@ -26,8 +26,8 @@
                                 <{/if}>
                             </td>
                             <td class='wgf-default-list'>
-                                <{$smarty.const._MA_WGFILEMANAGER_COUNT_SUBDIRS}>: <{$dir.count_subdirs}><br>
-                                <{$smarty.const._MA_WGFILEMANAGER_COUNT_FILES}>: <{$dir.count_files}><br>
+                                <{$smarty.const._MD_WGFILEMANAGER_COUNT_SUBDIRS}>: <{$dir.count_subdirs}><br>
+                                <{$smarty.const._MD_WGFILEMANAGER_COUNT_FILES}>: <{$dir.count_files}><br>
                             </td>
                             <td class='wgf-default-list'><{$dir.ctime_text}></td>
                             <td class='wgf-default-list'><{$dir.submitter_text}></td>
@@ -65,7 +65,7 @@
                         <div class='pull-right'><{$pagenavFile}></div>
                     <{/if}>
                 <{else}>
-                    <p class="wgf-nofile"><{$smarty.const._MA_WGFILEMANAGER_INDEX_NOFILES}></p>
+                    <p class="wgf-nofile"><{$smarty.const._MD_WGFILEMANAGER_INDEX_NOFILES}></p>
                 <{/if}>
             </div>
         </div>

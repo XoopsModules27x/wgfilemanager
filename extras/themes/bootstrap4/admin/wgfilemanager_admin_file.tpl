@@ -5,19 +5,19 @@
     <table class='table table-bordered'>
         <thead>
             <tr class='head'>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_ID}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_DIRECTORY_ID}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_NAME}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_DESCRIPTION}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_MIMETYPE}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_MTIME}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_CTIME}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_SIZE}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_IP}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_STATUS}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_DATE_CREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_FILE_SUBMITTER}></th>
-                <th class="center width5"><{$smarty.const._MA_WGFILEMANAGER_FORM_ACTION}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_DIRECTORY_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_NAME}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_DESCRIPTION}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_MIMETYPE}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_MTIME}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_CTIME}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_SIZE}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_IP}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_STATUS}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_DATE_CREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE_SUBMITTER}></th>
+                <th class="center width5"><{$smarty.const._MD_WGFILEMANAGER_FORM_ACTION}></th>
             </tr>
         </thead>
         <{if $file_count|default:''}>

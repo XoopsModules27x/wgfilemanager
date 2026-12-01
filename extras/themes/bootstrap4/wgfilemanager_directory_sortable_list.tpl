@@ -9,10 +9,10 @@
                         <span>
                         <span data-id="<{$directory.id|default:0}>" class="itemTitle"><{$directory.name|default:false}></span>
                         <span class="pull-right">
-                            <a class='btn btn-outline-primary' href='index.php?op=list&amp;dir_id=<{$directory.id|default:0}>' title='<{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_GOTO}>'><img src="<{$wgfilemanager_icon_bi_url}>folder2-open.svg" alt="<{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_GOTO}>" ></a>
+                            <a class='btn btn-outline-primary' href='index.php?op=list&amp;dir_id=<{$directory.id|default:0}>' title='<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_GOTO}>'><img src="<{$wgfilemanager_icon_bi_url}>folder2-open.svg" alt="<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_GOTO}>" ></a>
                             <{if $permEdit|default:false}>
                                 <a class='btn btn-outline-success' href='directory.php?op=edit&amp;id=<{$directory.id|default:0}>' title='<{$smarty.const._EDIT}>'><img src="<{$wgfilemanager_icon_bi_url}>pencil-square.svg" alt="<{$smarty.const._EDIT}>" ></a>
-                                <a class='btn btn-outline-success' href='directory.php?op=new&amp;parent_id=<{$directory.id|default:0}>' title='<{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_ADD}>'><img src="<{$wgfilemanager_icon_bi_url}>folder-plus.svg" alt="<{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_ADD}>" ></a>
+                                <a class='btn btn-outline-success' href='directory.php?op=new&amp;parent_id=<{$directory.id|default:0}>' title='<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_ADD}>'><img src="<{$wgfilemanager_icon_bi_url}>folder-plus.svg" alt="<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_ADD}>" ></a>
                             <{/if}>
                             <{if $directory.id|default:0 > 1 && $permEdit|default:false}>
                                 <a class='btn btn-outline-danger' href='directory.php?op=delete&amp;id=<{$directory.id|default:0}>' title='<{$smarty.const._DELETE}>'><img src="<{$wgfilemanager_icon_bi_url}>trash.svg" alt="<{$smarty.const._DELETE}>" ></a>

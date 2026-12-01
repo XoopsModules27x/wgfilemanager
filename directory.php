@@ -49,7 +49,7 @@ $GLOBALS['xoopsTpl']->assign('wgfilemanager_url', \WGFILEMANAGER_URL);
 // Keywords
 $keywords = [];
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_INDEX, 'link' => 'index.php'];
+$xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_INDEX, 'link' => 'index.php'];
 // Permissions
 $permCreate   = $permissionsHandler->getPermSubmitDirectory($parentId);
 $permEdit     = $permissionsHandler->getPermSubmitDirectory($dirId);
@@ -62,7 +62,7 @@ switch ($op) {
     case 'list':
     default:
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_DIRECTORY_LIST];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_DIRECTORY_LIST];
         $dirList = $directoryHandler->getDirList(0, $dirId);
         $GLOBALS['xoopsTpl']->assign('directoryCount', \count($dirList));
         $GLOBALS['xoopsTpl']->assign('directory_list', $dirList);
@@ -136,7 +136,7 @@ switch ($op) {
             $directoryObj->setVar('weight', $dirWeight);
             $form = $directoryObj->getForm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
-            $GLOBALS['xoopsTpl']->assign('error', \_MA_WGFILEMANAGER_DIRECTORY_ERROR_EXISTS);
+            $GLOBALS['xoopsTpl']->assign('error', \_MD_WGFILEMANAGER_DIRECTORY_ERROR_EXISTS);
         } else {
             // Set Vars
             $directoryObj->setVar('parent_id', $dirParentId);
@@ -191,7 +191,7 @@ switch ($op) {
         break;
     case 'new':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_DIRECTORY_ADD];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_DIRECTORY_ADD];
         // Check permissions
         if (!$permissionsHandler->getPermGlobalSubmit()) {
             \redirect_header('directory.php?op=list', 3, \_NOPERM);
@@ -204,14 +204,14 @@ switch ($op) {
         break;
     case 'edit':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_DIRECTORY_EDIT];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_DIRECTORY_EDIT];
         // Check permissions
         if (!$permissionsHandler->getPermGlobalSubmit()) {
             \redirect_header('directory.php?op=list', 3, \_NOPERM);
         }
         // Check params
         if (0 === $dirId) {
-            \redirect_header('directory.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('directory.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         // Get Form
         $directoryObj = $directoryHandler->get($dirId);
@@ -222,7 +222,7 @@ switch ($op) {
         break;
     case 'clone':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_DIRECTORY_CLONE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_DIRECTORY_CLONE];
         // Check permissions
         if (!$permissionsHandler->getPermGlobalSubmit()) {
             \redirect_header('directory.php?op=list', 3, \_NOPERM);
@@ -231,7 +231,7 @@ switch ($op) {
         $dirIdSource = Request::getInt('id_source');
         // Check params
         if (0 === $dirIdSource) {
-            \redirect_header('directory.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('directory.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         // Get Form
         $directoryObjSource = $directoryHandler->get($dirIdSource);
@@ -241,14 +241,14 @@ switch ($op) {
         break;
     case 'delete':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_DIRECTORY_DELETE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_DIRECTORY_DELETE];
         // Check permissions
         if (!$permissionsHandler->getPermGlobalSubmit()) {
             \redirect_header('directory.php?op=list', 3, \_NOPERM);
         }
         // Check params
         if (0 === $dirId) {
-            \redirect_header('directory.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('directory.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $directoryObj = $directoryHandler->get($dirId);
         $dirName = $directoryObj->getVar('name');
@@ -262,19 +262,19 @@ switch ($op) {
                     if ($directoryHandler->deleteSubDirData($dirId)) {
                         \redirect_header('directory.php', 3, \_AM_WGFILEMANAGER_FORM_DELETE_OK);
                     } else {
-                        \redirect_header('directory.php', 3, \_MA_WGFILEMANAGER_DIRECTORY_ERROR_DELETE_SUBDIRDATA);
+                        \redirect_header('directory.php', 3, \_MD_WGFILEMANAGER_DIRECTORY_ERROR_DELETE_SUBDIRDATA);
                     }
                 } else {
-                    \redirect_header('directory.php', 3, \_MA_WGFILEMANAGER_DIRECTORY_ERROR_DELETE);
+                    \redirect_header('directory.php', 3, \_MD_WGFILEMANAGER_DIRECTORY_ERROR_DELETE);
                 }
 
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $directoryObj->getHtmlErrors());
             }
         } else {
-            $confirmText = \sprintf(\_MA_WGFILEMANAGER_DIRECTORY_DELETE_SINGLE, $dirName);
+            $confirmText = \sprintf(\_MD_WGFILEMANAGER_DIRECTORY_DELETE_SINGLE, $dirName);
             if ($directoryHandler->dirIsParent($dirId)) {
-                $confirmText .= \sprintf(\_MA_WGFILEMANAGER_DIRECTORY_DELETE_ISPARENT, $dirName);
+                $confirmText .= \sprintf(\_MD_WGFILEMANAGER_DIRECTORY_DELETE_ISPARENT, $dirName);
             }
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $dirId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
@@ -291,7 +291,7 @@ switch ($op) {
         }
         // Check params
         if (0 === $dirId) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         //get current user
         $userUid = 0;
@@ -299,7 +299,7 @@ switch ($op) {
             $userUid = $GLOBALS['xoopsUser']->uid();
         }
         if (0 === $userUid) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $favoriteObj = $favoriteHandler->create();
         $favoriteObj->setVar('directory_id', $dirId);
@@ -308,7 +308,7 @@ switch ($op) {
         if ($favoriteHandler->insert($favoriteObj)) {
             \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
     case 'favorite_unpin':
@@ -318,17 +318,17 @@ switch ($op) {
         }
         // Check params
         if (0 === $dirId) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $favoriteId = Request::getInt('favorite_id');
         if (0 === $favoriteId) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $favoriteObj = $favoriteHandler->get($favoriteId);
         if ($favoriteHandler->delete($favoriteObj, true)) {
             \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
 /*    case 'order':
@@ -369,7 +369,7 @@ switch ($op) {
             $xoopsLogger = XoopsLogger::getInstance();
             $xoopsLogger->activated = false;
             header('Content-Type: application/json');
-            echo json_encode(['status'=>'error','message'=>\_MA_WGFILEMANAGER_DIRECTORY_ERROR_EXISTS_JS]);
+            echo json_encode(['status'=>'error','message'=>\_MD_WGFILEMANAGER_DIRECTORY_ERROR_EXISTS_JS]);
             die;
         } else {
             // if no troubles save data and move folder if necessary

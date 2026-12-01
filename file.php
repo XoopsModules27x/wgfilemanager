@@ -50,7 +50,7 @@ $GLOBALS['xoopsTpl']->assign('wgfilemanager_upload_url', \WGFILEMANAGER_UPLOAD_U
 // Keywords
 $keywords = [];
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_INDEX, 'link' => 'index.php'];
+$xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_INDEX, 'link' => 'index.php'];
 if ($dirId > 1) {
     $dirArray = $directoryHandler->getDirListBreadcrumb($dirId);
     $dirListBreadcrumb = array_reverse($dirArray, true);
@@ -67,14 +67,14 @@ $urlParams = '&amp;dir_id=' . $dirId . '&amp;limit=' . $limit;
 switch ($op) {
     case 'show':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_FILE_DETAILS];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_FILE_DETAILS];
         if ($fileId > 0) {
             $fileObj = $fileHandler->get($fileId);
             if (!\is_object($fileObj)) {
-                \redirect_header('file.php', 3, \_MA_WGFILEMANAGER_INVALID_PARAMS);
+                \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_PARAMS);
             }
         } else {
-            \redirect_header('file.php', 3, \_MA_WGFILEMANAGER_INVALID_PARAMS);
+            \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_PARAMS);
         }
         $GLOBALS['xoopsTpl']->assign('fileShow', true);
         $GLOBALS['xoopsTpl']->assign('showBtnBack', true);
@@ -166,7 +166,7 @@ switch ($op) {
 
             //check for new files, whether file already exists
             if (file_exists($repoPath . $fileNewName . $extension)) {
-                \redirect_header('file.php?op=' . $redirOp . '&amp;file_id=' . $fileId . '&amp;dir_id=' . $directoryId, 5, \_MA_WGFILEMANAGER_FILE_ERROR_EXISTS);
+                \redirect_header('file.php?op=' . $redirOp . '&amp;file_id=' . $fileId . '&amp;dir_id=' . $directoryId, 5, \_MD_WGFILEMANAGER_FILE_ERROR_EXISTS);
             }
             $allowedMimeTypes = $mimetypeHandler->getMimetypeArray();
             $uploader = new \XoopsMediaUploader($repoPath, $allowedMimeTypes, $helper->getConfig('maxsize_file'), null, null);
@@ -244,7 +244,7 @@ switch ($op) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
         }
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_FILE_ADD];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_FILE_ADD];
         // Form Create
         $fileObj = $fileHandler->create();
         $fileObj->start = $start;
@@ -259,10 +259,10 @@ switch ($op) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
         }
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_FILE_EDIT];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_FILE_EDIT];
         // Check params
         if (0 == $fileId) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         // Get Form
         $fileObj = $fileHandler->get($fileId);
@@ -276,10 +276,10 @@ switch ($op) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
         }
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_FILE_DELETE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_FILE_DELETE];
         // Check params
         if (0 == $fileId) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $fileObj = $fileHandler->get($fileId);
         $file = $fileObj->getValuesFile();
@@ -295,7 +295,7 @@ switch ($op) {
                 $params .= '&amp;dir_id=' . $fileObj->getVar('directory_id');
                 $params .= '&amp;start=' . $start;
                 $params .= '&amp;limit=' . $limit;
-                \redirect_header('index.php' . $params, 3, \_MA_WGFILEMANAGER_FORM_DELETE_OK);
+                \redirect_header('index.php' . $params, 3, \_MD_WGFILEMANAGER_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $fileObj->getHtmlErrors());
             }
@@ -303,17 +303,17 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $fileId, 'start' => $start, 'limit' => $limit, 'dir_id' => $dirId, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGFILEMANAGER_FORM_SURE_DELETE, $file['name']));
+                \sprintf(\_MD_WGFILEMANAGER_FORM_SURE_DELETE, $file['name']));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
         break;
     case 'broken':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGFILEMANAGER_BROKEN];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_BROKEN];
         // Check params
         if (0 == $fileId) {
-            \redirect_header('file.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('file.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $fileObj = $fileHandler->get($fileId);
         $fileName = $fileObj->getVar('name');
@@ -323,7 +323,7 @@ switch ($op) {
             }
             $fileObj->setVar('status', Constants::STATUS_BROKEN);
             if ($fileHandler->insert($fileObj)) {
-                \redirect_header('index.php?op=list' . $urlParams, 2, \_MA_WGFILEMANAGER_FORM_OK);
+                \redirect_header('index.php?op=list' . $urlParams, 2, \_MD_WGFILEMANAGER_FORM_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $fileObj->getHtmlErrors());
             }
@@ -331,7 +331,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $fileId, 'start' => $start, 'limit' => $limit, 'op' => 'broken'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGFILEMANAGER_FORM_SURE_BROKEN, $fileName));
+                \sprintf(\_MD_WGFILEMANAGER_FORM_SURE_BROKEN, $fileName));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -343,7 +343,7 @@ switch ($op) {
         }
         // Check params
         if (0 === $fileId) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         //get current user
         $userUid = 0;
@@ -351,7 +351,7 @@ switch ($op) {
             $userUid = $GLOBALS['xoopsUser']->uid();
         }
         if (0 === $userUid) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $favoriteObj = $favoriteHandler->create();
         $favoriteObj->setVar('file_id', $fileId);
@@ -360,7 +360,7 @@ switch ($op) {
         if ($favoriteHandler->insert($favoriteObj)) {
             \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
     case 'favorite_unpin':
@@ -370,17 +370,17 @@ switch ($op) {
         }
         // Check params
         if (0 === $fileId) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $favoriteId = Request::getInt('favorite_id');
         if (0 === $favoriteId) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
         $favoriteObj = $favoriteHandler->get($favoriteId);
         if ($favoriteHandler->delete($favoriteObj, true)) {
            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
 }

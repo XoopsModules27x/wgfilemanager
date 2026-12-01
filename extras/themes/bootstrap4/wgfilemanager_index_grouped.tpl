@@ -9,8 +9,8 @@
                             <{if $wgfindexpreview|default:false}>
                                 <th class=''>&nbsp;</th>
                             <{/if}>
-                            <th class='left'><{$smarty.const._MA_WGFILEMANAGER_FILE_NAME}></th>
-                            <th class='right'><{$smarty.const._MA_WGFILEMANAGER_ACTION}></th>
+                            <th class='left'><{$smarty.const._MD_WGFILEMANAGER_FILE_NAME}></th>
+                            <th class='right'><{$smarty.const._MD_WGFILEMANAGER_ACTION}></th>
                         </tr>
                         <!-- Start new link loop -->
                         <{foreach item=file from=$file_list|default:false name=file}>
@@ -32,9 +32,9 @@
                                         <p class="wgf-fileinfo"><{$file.description_short}></p>
                                     <{/if}>
                                     <p class="wgf-fileinfo">
-                                        <{$smarty.const._MA_WGFILEMANAGER_FILE_SIZE}>: <{$file.size_text}><br>
-                                        <{$smarty.const._MA_WGFILEMANAGER_FILE_CTIME}>: <{$file.ctime_text}><br>
-                                        <{$smarty.const._MA_WGFILEMANAGER_FILE_SUBMITTER}>: <{$file.submitter_text}>
+                                        <{$smarty.const._MD_WGFILEMANAGER_FILE_SIZE}>: <{$file.size_text}><br>
+                                        <{$smarty.const._MD_WGFILEMANAGER_FILE_CTIME}>: <{$file.ctime_text}><br>
+                                        <{$smarty.const._MD_WGFILEMANAGER_FILE_SUBMITTER}>: <{$file.submitter_text}>
                                     </p>
                                 </td>
                                 <td class='wgf-grouped-list right wgf-fileaction'>
@@ -47,7 +47,7 @@
                         <div class='pull-right'><{$pagenavFile}></div>
                     <{/if}>
                 <{else}>
-                    <p class="wgf-nofile"><{$smarty.const._MA_WGFILEMANAGER_INDEX_NOFILES}></p>
+                    <p class="wgf-nofile"><{$smarty.const._MD_WGFILEMANAGER_INDEX_NOFILES}></p>
                 <{/if}>
             </div>
         </div>

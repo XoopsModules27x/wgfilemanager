@@ -9,17 +9,17 @@
     <table class='table table-bordered'>
         <thead>
             <tr class='head'>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_ID}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_PARENT_ID}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_NAME}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_DESCRIPTION}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_FULLPATH}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_WEIGHT}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_COUNT_SUBDIRS}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_COUNT_FILES}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_DATE_CREATED}></th>
-                <th class="center"><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_SUBMITTER}></th>
-                <th class="center width5"><{$smarty.const._MA_WGFILEMANAGER_FORM_ACTION}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_PARENT_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_NAME}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_DESCRIPTION}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_FULLPATH}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_WEIGHT}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_COUNT_SUBDIRS}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_COUNT_FILES}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_DATE_CREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_SUBMITTER}></th>
+                <th class="center width5"><{$smarty.const._MD_WGFILEMANAGER_FORM_ACTION}></th>
             </tr>
         </thead>
         <{if $directory_count|default:''}>
@@ -37,7 +37,7 @@
                     <{if $directory.count_files|default:0 >= 0}>
                     <{$directory.count_files|default:0}>
                     <{else}>
-                    <span style="color:red;font-weight:700"><{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_ERROR_DONOTEXIST}></span>
+                    <span style="color:red;font-weight:700"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_ERROR_DONOTEXIST}></span>
                     <{/if}>
                 </td>
                 <td class='center'><{$directory.date_created_text|default:false}></td>

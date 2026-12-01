@@ -99,7 +99,7 @@ class File extends \XoopsObject
         }
         $isAdmin = \is_object($GLOBALS['xoopsUser']) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
         // Title
-        $title = $this->isNew() ? \_MA_WGFILEMANAGER_FILE_ADD : \_MA_WGFILEMANAGER_FILE_EDIT;
+        $title = $this->isNew() ? \_MD_WGFILEMANAGER_FILE_ADD : \_MD_WGFILEMANAGER_FILE_EDIT;
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
         $form = new \XoopsThemeForm($title, 'form', $action, 'post', true);
@@ -108,7 +108,7 @@ class File extends \XoopsObject
         // Form Table directory
         $directoryId = (int)$this->getVar('directory_id');
         $directoryHandler = $helper->getHandler('Directory');
-        $fileDirectory_idSelect = new \XoopsFormSelect(\_MA_WGFILEMANAGER_FILE_DIRECTORY_ID, 'directory_id', $directoryId);
+        $fileDirectory_idSelect = new \XoopsFormSelect(\_MD_WGFILEMANAGER_FILE_DIRECTORY_ID, 'directory_id', $directoryId);
         $dirListSelect = new \RecursiveIteratorIterator(new \RecursiveArrayIterator($directoryHandler->getDirListFormSelect(0)));
         foreach ($dirListSelect as $key => $value) {
             $fileDirectory_idSelect->addOption($key, $value);
@@ -119,18 +119,18 @@ class File extends \XoopsObject
         $fileName = $this->isNew() ? '' : $this->getVar('name');
         if ($this->isNew()) {
             if ($permissionsHandler->getPermUploadFileToDir($directoryId)) {
-                $fileUploadTray = new \XoopsFormElementTray(\_MA_WGFILEMANAGER_FILE_NAME, '<br>');
+                $fileUploadTray = new \XoopsFormElementTray(\_MD_WGFILEMANAGER_FILE_NAME, '<br>');
                 //$fileDirectory = '/uploads/wgfilemanager/files/file';
-                //$fileUploadTray->addElement(new \XoopsFormLabel(\sprintf(\_MA_WGFILEMANAGER_FILE_NAME_UPLOADS, ".$fileDirectory/"), $fileName));
+                //$fileUploadTray->addElement(new \XoopsFormLabel(\sprintf(\_MD_WGFILEMANAGER_FILE_NAME_UPLOADS, ".$fileDirectory/"), $fileName));
                 $maxsize = $helper->getConfig('maxsize_file');
                 $fileUploadTray->addElement(new \XoopsFormFile('', 'fil_name', $maxsize));
-                $fileUploadTray->addElement(new \XoopsFormLabel(\_MA_WGFILEMANAGER_FORM_UPLOAD_SIZE, ($maxsize / 1048576) . ' ' . \_MA_WGFILEMANAGER_FORM_UPLOAD_SIZE_MB));
+                $fileUploadTray->addElement(new \XoopsFormLabel(\_MD_WGFILEMANAGER_FORM_UPLOAD_SIZE, ($maxsize / 1048576) . ' ' . \_MD_WGFILEMANAGER_FORM_UPLOAD_SIZE_MB));
                 $form->addElement($fileUploadTray, true);
             } else {
                 $form->addElement(new \XoopsFormHidden('fil_name', $fileName));
             }
         } else {
-            $form->addElement(new \XoopsFormText(\_MA_WGFILEMANAGER_FILE_NAME, 'fil_name', 100, 150, $fileName));
+            $form->addElement(new \XoopsFormText(\_MD_WGFILEMANAGER_FILE_NAME, 'fil_name', 100, 150, $fileName));
             $form->addElement(new \XoopsFormHidden('fil_name_old', $fileName));
         }
         // Form Editor DhtmlTextArea fileDescription
@@ -147,41 +147,41 @@ class File extends \XoopsObject
         $editorConfigs['width'] = '100%';
         $editorConfigs['height'] = '400px';
         $editorConfigs['editor'] = $editor;
-        $form->addElement(new \XoopsFormEditor(\_MA_WGFILEMANAGER_FILE_DESCRIPTION, 'description', $editorConfigs));
+        $form->addElement(new \XoopsFormEditor(\_MD_WGFILEMANAGER_FILE_DESCRIPTION, 'description', $editorConfigs));
         // Form Text fileType
         $fileType = $this->isNew() ? '' : $this->getVar('mimetype');
         if (!$this->isNew()) {
-            $form->addElement(new \XoopsFormLabel(\_MA_WGFILEMANAGER_FILE_MIMETYPE, $fileType));
+            $form->addElement(new \XoopsFormLabel(\_MD_WGFILEMANAGER_FILE_MIMETYPE, $fileType));
         }
         //$form->addElement(new \XoopsFormHidden('mimetype', $fileType));
         // Form Text Date file modification date
         $fileSize = $this->isNew() ? \time() : $this->getVar('size');
         if (!$this->isNew()) {
-            $form->addElement(new \XoopsFormLabel(\_MA_WGFILEMANAGER_FILE_SIZE, $fileHandler->FileSizeConvert($fileSize)));
+            $form->addElement(new \XoopsFormLabel(\_MD_WGFILEMANAGER_FILE_SIZE, $fileHandler->FileSizeConvert($fileSize)));
         }
         // Form Text Date file modification date
         $fileMtime = $this->isNew() ? \time() : $this->getVar('mtime');
         if (!$this->isNew()) {
-            $form->addElement(new \XoopsFormLabel(\_MA_WGFILEMANAGER_FILE_MTIME, \formatTimestamp($fileMtime, 's')));
+            $form->addElement(new \XoopsFormLabel(\_MD_WGFILEMANAGER_FILE_MTIME, \formatTimestamp($fileMtime, 's')));
         }
         // Form Text Date file creation date
         $fileCtime = $this->isNew() ? \time() : $this->getVar('ctime');
         if (!$this->isNew()) {
-            $form->addElement(new \XoopsFormLabel(\_MA_WGFILEMANAGER_FILE_CTIME, \formatTimestamp($fileCtime, 's')));
+            $form->addElement(new \XoopsFormLabel(\_MD_WGFILEMANAGER_FILE_CTIME, \formatTimestamp($fileCtime, 's')));
         }
         //$form->addElement(new \XoopsFormHidden('mtime', $fileMtime));
-        //$form->addElement(new \XoopsFormTextDateSelect(\_MA_WGFILEMANAGER_FILE_MTIME, 'mtime', '', $fileMtime));
+        //$form->addElement(new \XoopsFormTextDateSelect(\_MD_WGFILEMANAGER_FILE_MTIME, 'mtime', '', $fileMtime));
         // Form Text IP fileIp
         $fileIp = $_SERVER['REMOTE_ADDR'];
         if ($isAdmin) {
-            $form->addElement(new \XoopsFormText(\_MA_WGFILEMANAGER_FILE_IP, 'ip', 20, 150, $fileIp));
+            $form->addElement(new \XoopsFormText(\_MD_WGFILEMANAGER_FILE_IP, 'ip', 20, 150, $fileIp));
         } else {
             $form->addElement(new \XoopsFormHidden('ip', $fileIp));
         }
         // Form Select Status fileStatus
         $fileStatus = $this->isNew() ? Constants::STATUS_SUBMITTED : $this->getVar('status');
         if ($isAdmin) {
-            $fileStatusSelect = new \XoopsFormSelect(\_MA_WGFILEMANAGER_FILE_STATUS, 'status', $fileStatus);
+            $fileStatusSelect = new \XoopsFormSelect(\_MD_WGFILEMANAGER_FILE_STATUS, 'status', $fileStatus);
             $fileStatusSelect->addOption(Constants::STATUS_NONE, \_AM_WGFILEMANAGER_STATUS_NONE);
             //$fileStatusSelect->addOption(Constants::STATUS_OFFLINE, \_AM_WGFILEMANAGER_STATUS_OFFLINE);
             $fileStatusSelect->addOption(Constants::STATUS_SUBMITTED, \_AM_WGFILEMANAGER_STATUS_SUBMITTED);
@@ -195,18 +195,18 @@ class File extends \XoopsObject
         // Form Text Date Select fileDate_created
         $fileDate_created = $this->isNew() ? \time() : $this->getVar('date_created');
         if ($isAdmin) {
-            $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGFILEMANAGER_FILE_DATE_CREATED, 'date_created', '', $fileDate_created));
+            $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGFILEMANAGER_FILE_DATE_CREATED, 'date_created', '', $fileDate_created));
         } elseif (!$this->isNew()) {
-            $form->addElement(new \XoopsFormLabel(\_MA_WGFILEMANAGER_FILE_DATE_CREATED, \formatTimestamp($fileDate_created, 's')));
+            $form->addElement(new \XoopsFormLabel(\_MD_WGFILEMANAGER_FILE_DATE_CREATED, \formatTimestamp($fileDate_created, 's')));
         }
 
         // Form Select User fileSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $fileSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
         if ($isAdmin) {
-            $form->addElement(new \XoopsFormSelectUser(\_MA_WGFILEMANAGER_FILE_SUBMITTER, 'submitter', false, $fileSubmitter));
+            $form->addElement(new \XoopsFormSelectUser(\_MD_WGFILEMANAGER_FILE_SUBMITTER, 'submitter', false, $fileSubmitter));
         } else {
-            $form->addElement(new \XoopsFormLabel(\_MA_WGFILEMANAGER_FILE_SUBMITTER, \XoopsUser::getUnameFromId($fileSubmitter)));
+            $form->addElement(new \XoopsFormLabel(\_MD_WGFILEMANAGER_FILE_SUBMITTER, \XoopsUser::getUnameFromId($fileSubmitter)));
             $form->addElement(new \XoopsFormHidden('submitter', $fileSubmitter));
         }
         // To Save
@@ -234,7 +234,7 @@ class File extends \XoopsObject
         $editorMaxchar    = $helper->getConfig('editor_maxchar');
         $ret              = $this->getValues($keys, $format, $maxDepth);
         $fileName         = $this->getVar('name');
-        $ret['dir_name']  = \_MA_WGFILEMANAGER_DIRECTORY_HOME;
+        $ret['dir_name']  = \_MD_WGFILEMANAGER_DIRECTORY_HOME;
         $ret['real_url']  = \WGFILEMANAGER_REPO_URL . '/' . $fileName;
         //$ret['real_path'] = \WGFILEMANAGER_REPO_PATH . '/' . $fileName;
         $directoryObj = $directoryHandler->get($this->getVar('directory_id'));

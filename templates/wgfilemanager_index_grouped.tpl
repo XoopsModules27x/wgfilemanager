@@ -9,8 +9,8 @@
                             <{if $wgfindexpreview|default:false}>
                                 <th class=''>&nbsp;</th>
                             <{/if}>
-                            <th class='left'><{$smarty.const._MA_WGFILEMANAGER_FILE_NAME}></th>
-                            <th class='right'><{$smarty.const._MA_WGFILEMANAGER_ACTION}></th>
+                            <th class='left'><{$smarty.const._MD_WGFILEMANAGER_FILE_NAME}></th>
+                            <th class='right'><{$smarty.const._MD_WGFILEMANAGER_ACTION}></th>
                         </tr>
                         <!-- Start dir loop -->
                         <{foreach item=dir from=$indexDirlist|default:false name=dir}>
@@ -26,10 +26,10 @@
                                         <p class="wgf-fileinfo"><{$dir.description_text}></p>
                                     <{/if}>
                                     <p class="wgf-fileinfo">
-                                        <{$smarty.const._MA_WGFILEMANAGER_COUNT_SUBDIRS}>: <{$dir.count_subdirs}><br>
-                                        <{$smarty.const._MA_WGFILEMANAGER_COUNT_FILES}>: <{$dir.count_files}><br>
-                                        <{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_DATE_CREATED}>: <{$dir.date_created_text}><br>
-                                        <{$smarty.const._MA_WGFILEMANAGER_DIRECTORY_SUBMITTER}>: <{$dir.submitter_text}>
+                                        <{$smarty.const._MD_WGFILEMANAGER_COUNT_SUBDIRS}>: <{$dir.count_subdirs}><br>
+                                        <{$smarty.const._MD_WGFILEMANAGER_COUNT_FILES}>: <{$dir.count_files}><br>
+                                        <{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_DATE_CREATED}>: <{$dir.date_created_text}><br>
+                                        <{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_SUBMITTER}>: <{$dir.submitter_text}>
                                     </p>
 
                                 </td>
@@ -58,10 +58,10 @@
                                         <p class="wgf-fileinfo"><{$file.description_short}></p>
                                     <{/if}>
                                     <p class="wgf-fileinfo">
-                                        <{$smarty.const._MA_WGFILEMANAGER_FILE_SIZE}>: <{$file.size_text}><br>
-                                        <{$smarty.const._MA_WGFILEMANAGER_FILE_CTIME}>: <{$file.ctime_text}><br>
-                                        <{$smarty.const._MA_WGFILEMANAGER_FILE_DATE_CREATED}>: <{$file.date_created_text}><br>
-                                        <{$smarty.const._MA_WGFILEMANAGER_FILE_SUBMITTER}>: <{$file.submitter_text}>
+                                        <{$smarty.const._MD_WGFILEMANAGER_FILE_SIZE}>: <{$file.size_text}><br>
+                                        <{$smarty.const._MD_WGFILEMANAGER_FILE_CTIME}>: <{$file.ctime_text}><br>
+                                        <{$smarty.const._MD_WGFILEMANAGER_FILE_DATE_CREATED}>: <{$file.date_created_text}><br>
+                                        <{$smarty.const._MD_WGFILEMANAGER_FILE_SUBMITTER}>: <{$file.submitter_text}>
                                     </p>
                                 </td>
                                 <td class='wgf-grouped-list right wgf-fileaction'>
@@ -74,7 +74,7 @@
                         <div class='pull-right'><{$pagenavFile}></div>
                     <{/if}>
                 <{else}>
-                    <p class="wgf-nofile"><{$smarty.const._MA_WGFILEMANAGER_INDEX_NOFILES}></p>
+                    <p class="wgf-nofile"><{$smarty.const._MD_WGFILEMANAGER_INDEX_NOFILES}></p>
                 <{/if}>
             </div>
         </div>

@@ -5,7 +5,7 @@
 <{/if}>
 <br>
 <{if $xoops_isadmin|default:''}>
-    <div class='text-center bold'><a href='<{$admin|default:false}>'><{$smarty.const._MA_WGFILEMANAGER_ADMIN}></a></div>
+    <div class='text-center bold'><a href='<{$admin|default:false}>'><{$smarty.const._MD_WGFILEMANAGER_ADMIN}></a></div>
 <{/if}>
 
 <{if $comment_mode|default:''}>
