@@ -338,7 +338,7 @@ switch ($op) {
         }
         $favoriteObj = $favoriteHandler->get($favoriteId);
         if (!\is_object($favoriteObj)) {
-            \redirect_header('favorite.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+            \redirect_header('index.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
         }
         if ($favoriteHandler->delete($favoriteObj, true)) {
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);

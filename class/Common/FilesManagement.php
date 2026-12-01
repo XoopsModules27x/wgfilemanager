@@ -108,7 +108,7 @@ trait FilesManagement
         // Loop through the folder
         if (\is_dir($source)) {
             $dir = \dir($source);
-            if (@\is_dir($dir)) {
+            if (false !== $dir) {
                 while (false !== $entry = $dir->read()) {
                     // Skip pointers
                     if ('.' === $entry || '..' === $entry) {
