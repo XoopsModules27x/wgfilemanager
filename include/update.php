@@ -19,10 +19,10 @@
  * @license         GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
  */
 
-use XoopsModules\Wgfilemanager\Common\ {
+use XoopsModules\Wgfilemanager\Common\MigrateHelper;
+use Xoops\ModuleTools\Common\ {
     Configurator,
-    Migrate,
-    MigrateHelper
+    Migrate
 };
 
 /**
@@ -35,6 +35,7 @@ function xoops_module_update_wgfilemanager($module, $prev_version = null)
 {
     $ret = null;
 
+    $helper        = XoopsModules\Wgfilemanager\Helper::getInstance();
     $moduleDirName = $module->dirname();
 
     $ret = wgfilemanager_check_db($module);
@@ -43,7 +44,7 @@ function xoops_module_update_wgfilemanager($module, $prev_version = null)
     require_once __DIR__ . '/install.php';
     $ret = xoops_module_install_wgfilemanager($module);
     // update DB corresponding to sql/mysql.sql
-    $configurator = new Configurator();
+    $configurator = new Configurator($helper->path());
     $migrate = new Migrate($configurator);
 
     $fileSql = \XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . '/sql/mysql.sql';

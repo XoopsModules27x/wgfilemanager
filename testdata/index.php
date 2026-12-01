@@ -19,10 +19,8 @@ use Xmf\Module\Helper;
 use Xmf\Request;
 use Xmf\Yaml;
 use XoopsModules\Wgfilemanager;
-use XoopsModules\Wgfilemanager\{
-    Common,
-    Utility
-};
+use XoopsModules\Wgfilemanager\Utility;
+use Xoops\ModuleTools\Common;
 
 require_once dirname(__DIR__, 3) . '/include/cp_header.php';
 require \dirname(__DIR__) . '/preloads/autoloader.php';
@@ -45,6 +43,7 @@ switch ($op) {
             loadSampleData();
         } else {
             xoops_cp_header();
+            echo '<div style="margin:20px"></div>';
             xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', \constant('CO_' . $moduleDirNameUpper . '_' . 'ADD_SAMPLEDATA_OK'), \constant('CO_' . $moduleDirNameUpper . '_' . 'CONFIRM'));
             xoops_cp_footer();
         }
@@ -59,11 +58,12 @@ function loadSampleData(): void
 {
     global $xoopsConfig;
 
+    $helper             = Wgfilemanager\Helper::getInstance();
     $moduleDirName      = \basename(\dirname(__DIR__));
     $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     $utility      = new Wgfilemanager\Utility();
-    $configurator = new Common\Configurator();
+    $configurator = new Common\Configurator($helper->path());
 
     $tables = Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
 
@@ -100,7 +100,8 @@ function saveSampleData(): void
 {
     global $xoopsConfig;
 
-    $configurator = new Common\Configurator();
+    $helper             = Wgfilemanager\Helper::getInstance();
+    $configurator = new Common\Configurator($helper->path());
 
     $moduleDirName      = \basename(\dirname(__DIR__));
     $moduleDirNameUpper = \mb_strtoupper($moduleDirName);

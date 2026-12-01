@@ -18,7 +18,7 @@
  */
 
 use XoopsModules\Wgfilemanager;
-use XoopsModules\Wgfilemanager\Common;
+use Xoops\ModuleTools\Common;
 
 /**
  * @param \XoopsModule $module
@@ -49,7 +49,7 @@ function xoops_module_install_wgfilemanager(\XoopsModule $module)
 
     $helper       = Wgfilemanager\Helper::getInstance();
     $utility      = new Wgfilemanager\Utility();
-    $configurator = new Common\Configurator();
+    $configurator = new Common\Configurator($helper->path());
 
     // Load language files
     $helper->loadLanguage('admin');

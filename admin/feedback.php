@@ -25,7 +25,7 @@ require __DIR__ . '/header.php';
 
 $adminObject = \Xmf\Module\Admin::getInstance();
 
-$feedback = new \XoopsModules\Wgfilemanager\Common\ModuleFeedback();
+$feedback = new \Xoops\ModuleTools\Common\ModuleFeedback();
 
 // It recovered the value of argument op in URL$
 $op                 = Request::getString('op', 'list');

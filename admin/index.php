@@ -22,9 +22,9 @@ declare(strict_types=1);
  */
 
 use XoopsModules\Wgfilemanager\{
-    Common,
     Constants
 };
+use Xoops\ModuleTools\Common;
 
 require_once \dirname(__DIR__) . '/preloads/autoloader.php';
 require __DIR__ . '/header.php';
@@ -51,7 +51,7 @@ if ((bool)$helper->getConfig('use_broken')) {
 
 
 // Upload Folders
-$configurator = new Common\Configurator();
+$configurator = new Common\Configurator($helper->path());
 if ($configurator->uploadFolders && \is_array($configurator->uploadFolders)) {
     foreach (\array_keys($configurator->uploadFolders) as $i) {
         $folder[] = $configurator->uploadFolders[$i];
