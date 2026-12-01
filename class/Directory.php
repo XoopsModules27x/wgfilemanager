@@ -140,12 +140,9 @@ class Directory extends \XoopsObject
             $tbFullpath = new \XoopsFormLabel(\_MD_WGFILEMANAGER_DIRECTORY_FULLPATH, $dirFullpath);
             $tbFullpath->setDescription(sprintf(\_MD_WGFILEMANAGER_DIRECTORY_FULLPATH_DESCR, WGFILEMANAGER_UPLOAD_PATH . '/repository'));
             $form->addElement($tbFullpath);
-            $form->addElement(new \XoopsFormHidden('fullpath', $dirFullpath));
-            $form->addElement(new \XoopsFormHidden('fullpath_old', $dirFullpath));
-        } else {
-            $form->addElement(new \XoopsFormHidden('fullpath', $dirFullpath));
-            $form->addElement(new \XoopsFormHidden('fullpath_old', $dirFullpath));
         }
+        $form->addElement(new \XoopsFormHidden('fullpath', $dirFullpath));
+        $form->addElement(new \XoopsFormHidden('fullpath_old', $dirFullpath));
         // Form Text dirWeight
         $dirWeight = $this->isNew() ? $directoryHandler->getCount() + 1 : $this->getVar('weight');
         //if ($isAdmin) {

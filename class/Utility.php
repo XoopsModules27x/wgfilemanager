@@ -26,6 +26,8 @@ namespace XoopsModules\Wgfilemanager;
  * @since        
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgfilemanager;
 use Xoops\ModuleTools\Common;
 
@@ -221,17 +223,15 @@ var hasSelected = false; var selectBox = myform.item[A][amount];for (i = 0; i < 
             5 => '</form>',
         ];
         for ($key = 0; $key <= 4; ++$key) {
-            switch ($key) {
-                case 2:
-                    $donationform[$key] = \sprintf(
-                        $donationform[$key],
-                        $GLOBALS['xoopsConfig']['sitename'] . ' - ' . ('' != $GLOBALS['xoopsUser']->getVar('name') ? $GLOBALS['xoopsUser']->getVar('name') . ' [' . $GLOBALS['xoopsUser']->getVar('uname') . ']' : $GLOBALS['xoopsUser']->getVar('uname')),
-                        $GLOBALS['xoopsUser']->getVar('email'),
-                        XOOPS_LICENSE_KEY,
-                        \mb_strtoupper($GLOBALS['xoopsModule']->getVar('dirname')),
-                        \mb_strtoupper($GLOBALS['xoopsModule']->getVar('dirname')) . ' ' . $GLOBALS['xoopsModule']->getVar('name')
-                    );
-                    break;
+            if ($key == 2) {
+                $donationform[$key] = \sprintf(
+                    $donationform[$key],
+                    $GLOBALS['xoopsConfig']['sitename'] . ' - ' . ('' != $GLOBALS['xoopsUser']->getVar('name') ? $GLOBALS['xoopsUser']->getVar('name') . ' [' . $GLOBALS['xoopsUser']->getVar('uname') . ']' : $GLOBALS['xoopsUser']->getVar('uname')),
+                    $GLOBALS['xoopsUser']->getVar('email'),
+                    XOOPS_LICENSE_KEY,
+                    \mb_strtoupper($GLOBALS['xoopsModule']->getVar('dirname')),
+                    \mb_strtoupper($GLOBALS['xoopsModule']->getVar('dirname')) . ' ' . $GLOBALS['xoopsModule']->getVar('name')
+                );
             }
         }
         $aboutRes = '';
@@ -260,18 +260,11 @@ var hasSelected = false; var selectBox = myform.item[A][amount];for (i = 0; i < 
      */
     public static function returnBytes($val)
     {
-        switch (\mb_substr($val, -1)) {
-            case 'K':
-            case 'k':
-                return (int)$val * 1024;
-            case 'M':
-            case 'm':
-                return (int)$val * 1048576;
-            case 'G':
-            case 'g':
-                return (int)$val * 1073741824;
-            default:
-                return $val;
-        }
+        return match (\mb_substr($val, -1)) {
+            'K', 'k' => (int)$val * 1024,
+            'M', 'm' => (int)$val * 1048576,
+            'G', 'g' => (int)$val * 1073741824,
+            default => $val,
+        };
     }
 }

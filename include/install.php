@@ -17,6 +17,8 @@
  * @author         Wedega - Email:<webmaster@wedega.com> - Website:<https://wedega.com> XOOPS Project (www.xoops.org) $
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgfilemanager;
 use Xoops\ModuleTools\Common;
 
@@ -57,7 +59,7 @@ function xoops_module_install_wgfilemanager(\XoopsModule $module)
     $helper->loadLanguage('common');
 
     //  ---  CREATE FOLDERS ---------------
-    if ($configurator->uploadFolders && \is_array($configurator->uploadFolders)) {
+    if ($configurator->uploadFolders) {
         foreach (\array_keys($configurator->uploadFolders) as $i) {
             $utility::createFolder($configurator->uploadFolders[$i]);
             chmod($configurator->uploadFolders[$i], 0777);
@@ -65,7 +67,7 @@ function xoops_module_install_wgfilemanager(\XoopsModule $module)
     }
 
     //  ---  COPY blank.gif FILES ---------------
-    if ($configurator->copyBlankFiles && \is_array($configurator->copyBlankFiles)) {
+    if ($configurator->copyBlankFiles) {
         $file = \dirname(__DIR__) . '/assets/images/blank.gif';
         foreach (\array_keys($configurator->copyBlankFiles) as $i) {
             $dest = $configurator->copyBlankFiles[$i] . '/blank.gif';

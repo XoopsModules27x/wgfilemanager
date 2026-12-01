@@ -27,7 +27,7 @@ use XoopsModules\Wgfilemanager\{
 use Xoops\ModuleTools\Common;
 
 require_once \dirname(__DIR__) . '/preloads/autoloader.php';
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 // Template Index
 $templateMain = 'wgfilemanager_admin_index.tpl';
@@ -52,7 +52,7 @@ if ((bool)$helper->getConfig('use_broken')) {
 
 // Upload Folders
 $configurator = new Common\Configurator($helper->path());
-if ($configurator->uploadFolders && \is_array($configurator->uploadFolders)) {
+if ($configurator->uploadFolders) {
     foreach (\array_keys($configurator->uploadFolders) as $i) {
         $folder[] = $configurator->uploadFolders[$i];
     }
@@ -69,11 +69,11 @@ $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('index
 if ($helper->getConfig('displaySampleButton')) {
     \xoops_loadLanguage('admin/modulesadmin', 'system');
     require_once \dirname(__DIR__) . '/testdata/index.php';
-    $adminObject->addItemButton(\constant('_CO_WGFILEMANAGER_ADD_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=load', 'add');
-    $adminObject->addItemButton(\constant('_CO_WGFILEMANAGER_SAVE_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=save', 'add');
+    $adminObject->addItemButton(\constant('_CO_WGFILEMANAGER_ADD_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=load');
+    $adminObject->addItemButton(\constant('_CO_WGFILEMANAGER_SAVE_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=save');
 //    $adminObject->addItemButton(\constant('_CO_WGFILEMANAGER_EXPORT_SCHEMA'), '__DIR__ . /../../testdata/index.php?op=exportschema', 'add');
     $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
 }
 $GLOBALS['xoopsTpl']->assign('index', $adminObject->renderIndex());
 // End Test Data
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

@@ -9,7 +9,7 @@
                 <th class="center"><{$smarty.const._MD_WGFILEMANAGER_DIRECTORY}></th>
                 <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FILE}></th>
                 <th class="center"><{$smarty.const._AM_WGFILEMANAGER_FAVORITE_DATE_CREATED}></th>
-                <th class="center"><{$smarty.const._MD_WGFILEMANAGER_FAVORITE_SUBMITTER}></th>
+                <th class="center"><{$smarty.const._AM_WGFILEMANAGER_FAVORITE_SUBMITTER}></th>
                 <th class="center width5"><{$smarty.const._MD_WGFILEMANAGER_FORM_ACTION}></th>
             </tr>
         </thead>
@@ -20,11 +20,12 @@
                 <td class='center'><{$favorite.id|default:false}></td>
                 <td class='center'>
                     <{if $favorite.directory_id|default:0 > 0}>
-                        (<{$favorite.directory_id|default:0}>) <{$favorite.dir_name|default:false}></td>
+                        (<{$favorite.directory_id|default:0}>) <{$favorite.dir_name|default:false}>
                     <{/if}>
+                </td>
                 <td class='center'>
                     <{if $favorite.file_id|default:0 > 0}>
-                        (<{$favorite.file_id|default:0}>) <{$favorite.file_name|default:false}></td>
+                        (<{$favorite.file_id|default:0}>) <{$favorite.file_name|default:false}>
                     <{/if}>
                 </td>
                 <td class='center'><{$favorite.date_created_text|default:false}></td>

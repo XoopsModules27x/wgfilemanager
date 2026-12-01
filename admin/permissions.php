@@ -25,7 +25,7 @@ use Xmf\Request;
 use XoopsModules\Wgfilemanager;
 use XoopsModules\Wgfilemanager\Constants;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 // Template Index
 $templateMain = 'wgfilemanager_admin_permissions.tpl';
@@ -117,4 +117,4 @@ if (true !== $permFound) {
     exit();
 }
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

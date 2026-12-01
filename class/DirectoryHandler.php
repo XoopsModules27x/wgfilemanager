@@ -24,13 +24,14 @@ namespace XoopsModules\Wgfilemanager;
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use Xmf\Request;
 use XoopsModules\Wgfilemanager;
-use XoopsModules\Wgfilemanager\Common\{
+use Xoops\ModuleTools\Common\{
     FilesManagement,
     SysUtility
 };
-
 
 /**
  * Class Object Handler Directory
@@ -182,7 +183,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * Create directory from given path
      *
      * @param string $path
-     * @return boolean
      */
     public function createDirectory($path) {
 
@@ -294,10 +294,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         $crSubDir->add(new \Criteria('parent_id', $dirId));
         if ($this->getCount($crSubDir) > 0) {
             $directoryAll = $this->getAll($crSubDir);
-            foreach (\array_keys($directoryAll) as $i) {
-                if (!$this->deleteSubDirData($i)) {
-                    return false;
-                }
+            if (array_any(\array_keys($directoryAll), fn($i) => !$this->deleteSubDirData($i))) {
+                return false;
             }
         }
         $directoryObj = $this->get($dirId);

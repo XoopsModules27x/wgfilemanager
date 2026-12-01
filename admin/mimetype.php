@@ -30,7 +30,7 @@ use XoopsModules\Wgfilemanager\Common;
 use Xmf\Database\TableLoad;
 use Xmf\Yaml;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op     = Request::getCmd('op', 'list');
 $mimeId = Request::getInt('id');
@@ -91,6 +91,9 @@ switch ($op) {
         $mimeIdSource = Request::getInt('id_source');
         // Get Form
         $mimetypeObjSource = $mimetypeHandler->get($mimeIdSource);
+        if (!\is_object($mimetypeObjSource)) {
+            \redirect_header('mimetype.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $mimetypeObj = $mimetypeObjSource->xoopsClone();
         $form = $mimetypeObj->getFormMimetype();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
@@ -102,6 +105,9 @@ switch ($op) {
         }
         if ($mimeId > 0) {
             $mimetypeObj = $mimetypeHandler->get($mimeId);
+            if (!\is_object($mimetypeObj)) {
+                \redirect_header('mimetype.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+            }
         } else {
             $mimetypeObj = $mimetypeHandler->create();
         }
@@ -117,7 +123,7 @@ switch ($op) {
         $mimetypeObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($mimetypeHandler->insert($mimetypeObj)) {
-                \redirect_header('mimetype.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+                \redirect_header('mimetype.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $mimetypeObj->getHtmlErrors());
@@ -132,6 +138,9 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $mimetypeObj = $mimetypeHandler->get($mimeId);
+        if (!\is_object($mimetypeObj)) {
+            \redirect_header('mimetype.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $mimetypeObj->start = $start;
         $mimetypeObj->limit = $limit;
         $form = $mimetypeObj->getFormMimetype();
@@ -141,8 +150,11 @@ switch ($op) {
         $templateMain = 'wgfilemanager_admin_mimetype.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('mimetype.php'));
         $mimetypeObj = $mimetypeHandler->get($mimeId);
+        if (!\is_object($mimetypeObj)) {
+            \redirect_header('mimetype.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $mimeExtension = $mimetypeObj->getVar('extension');
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('mimetype.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -163,7 +175,7 @@ switch ($op) {
     case 'load_default':
         $templateMain = 'wgfilemanager_admin_mimetype.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('mimetype.php'));
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('mimetype.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -184,4 +196,4 @@ switch ($op) {
         break;
 }
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

@@ -103,4 +103,4 @@ require_once __DIR__ . '/main.php';
 // ---------------- End ----------------
 \define('_AM_WGFILEMANAGER_FAVORITE_ID', 'ID');
 \define('_AM_WGFILEMANAGER_FAVORITE_DATE_CREATED', 'Datum erstellt');
-\define('_MD_WGFILEMANAGER_FAVORITE_SUBMITTER', 'Einsender');
+\define('_AM_WGFILEMANAGER_FAVORITE_SUBMITTER', 'Einsender');

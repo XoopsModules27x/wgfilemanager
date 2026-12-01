@@ -26,7 +26,7 @@ use XoopsModules\Wgfilemanager;
 use XoopsModules\Wgfilemanager\Constants;
 use XoopsModules\Wgfilemanager\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op     = Request::getCmd('op', 'list');
 $fileId = Request::getInt('id');
@@ -83,6 +83,9 @@ switch ($op) {
         }
         if ($fileId > 0) {
             $fileObj = $fileHandler->get($fileId);
+            if (!\is_object($fileObj)) {
+                \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+            }
         } else {
             $fileObj = $fileHandler->create();
         }
@@ -102,6 +105,7 @@ switch ($op) {
         if (0 == $fileId) {
             //upload new file
             require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
+            $xoops_upload_file = Request::getVar('xoops_upload_file', null, 'POST', 'none', Request::MASK_ALLOW_RAW | Request::MASK_NO_TRIM);
             $filename     = $_FILES['fil_name']['name'];
             $fileMimetype = $_FILES['fil_name']['type'];
             $fileSize     = $_FILES['fil_name']['size'];
@@ -116,11 +120,10 @@ switch ($op) {
             }
             $allowedMimeTypes = $mimetypeHandler->getMimetypeArray();
             $uploader = new \XoopsMediaUploader($repoPath, $allowedMimeTypes, $helper->getConfig('maxsize_file'), null, null);
-            if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
+            if ($uploader->fetchMedia($xoops_upload_file[0])) {
                 if (Constants::FILE_HANDLENAME_UNIQUE === $fileHandlename) {
                     $uploader->setPrefix($fileNewName . '_');
                 }
-                $uploader->fetchMedia($_POST['xoops_upload_file'][0]);
                 if ($uploader->upload()) {
                     $fileObj->setVar('name', $uploader->getSavedFileName());
                 } else {
@@ -166,13 +169,16 @@ switch ($op) {
             $newFileId = $fileId > 0 ? $fileId : $fileObj->getNewInsertedId();
             unset($fileObj);
             $fileObj = $fileHandler->get($newFileId);
+            if (!\is_object($fileObj)) {
+                \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+            }
             $fileSaved = $repoPath . $fileObj->getVar('name');
             $fileObj->setVar('mimetype', \mime_content_type($fileSaved));
             $fileObj->setVar('mtime', \filemtime($fileSaved));
             $fileObj->setVar('ctime', \filectime($fileSaved));
             $fileObj->setVar('size', \filesize($fileSaved));
             $fileHandler->insert($fileObj);
-            \redirect_header('file.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+            \redirect_header('file.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $fileObj->getHtmlErrors());
@@ -187,6 +193,9 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $fileObj = $fileHandler->get($fileId);
+        if (!\is_object($fileObj)) {
+            \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $fileObj->start = $start;
         $fileObj->limit = $limit;
         $form = $fileObj->getForm();
@@ -196,8 +205,11 @@ switch ($op) {
         $templateMain = 'wgfilemanager_admin_file.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('file.php'));
         $fileObj = $fileHandler->get($fileId);
+        if (!\is_object($fileObj)) {
+            \redirect_header('file.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $fileName = $fileObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('file.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -216,4 +228,4 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

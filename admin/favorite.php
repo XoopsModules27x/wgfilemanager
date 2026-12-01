@@ -26,7 +26,7 @@ use XoopsModules\Wgfilemanager;
 use XoopsModules\Wgfilemanager\Constants;
 use XoopsModules\Wgfilemanager\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $favId = Request::getInt('id');
@@ -69,8 +69,11 @@ switch ($op) {
         $templateMain = 'wgfilemanager_admin_favorite.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('favorite.php'));
         $favoriteObj = $favoriteHandler->get($favId);
+        if (!\is_object($favoriteObj)) {
+            \redirect_header('favorite.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
+        }
         $dirName = $favoriteObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 == $_REQUEST['ok']) {
+        if (1 == Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('favorite.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -91,4 +94,4 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

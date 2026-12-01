@@ -159,15 +159,11 @@ class Mimetype extends \XoopsObject
      */
     private function getCategoryMimetype($category)
     {
-        switch ($category) {
-            case Constants::MIMETYPE_CAT_PDF:
-                return \_AM_WGFILEMANAGER_MIMETYPE_CAT_PDF;
-            case Constants::MIMETYPE_CAT_IMAGE:
-                return \_AM_WGFILEMANAGER_MIMETYPE_CAT_IMAGE;
-            case 0:
-            default:
-                return \_AM_WGFILEMANAGER_MIMETYPE_CAT_NONE;
-        }
+        return match ($category) {
+            Constants::MIMETYPE_CAT_PDF => \_AM_WGFILEMANAGER_MIMETYPE_CAT_PDF,
+            Constants::MIMETYPE_CAT_IMAGE => \_AM_WGFILEMANAGER_MIMETYPE_CAT_IMAGE,
+            default => \_AM_WGFILEMANAGER_MIMETYPE_CAT_NONE,
+        };
     }
     /**
      * Returns an array representation of the object

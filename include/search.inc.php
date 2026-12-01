@@ -23,6 +23,8 @@ declare(strict_types=1);
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgfilemanager;
 
 
@@ -153,7 +155,6 @@ function wgfilemanager_search($queryarray, $andor, $limit, $offset, $userid)
         ];
     }
     unset($crKeywords);
-    unset($crKeyword);
     unset($crUser);
     unset($crSearch);
 

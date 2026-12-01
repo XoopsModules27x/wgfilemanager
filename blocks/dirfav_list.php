@@ -54,7 +54,7 @@ function b_wgfilemanager_dirfavlist_show($options)
 
     $block = [];
 
-    $dirId = Request::getInt('dir_id', 0);
+    $dirId = Request::getInt('dir_id');
     if ((!empty($xoopsModule))) {
         $moduleDirName = \basename(\dirname(__DIR__));
 /*        echo "<br>xoopsModule:".$moduleDirName. " " . $xoopsModule->getByDirname($moduleDirName)->getVar('mid');
@@ -69,10 +69,8 @@ function b_wgfilemanager_dirfavlist_show($options)
         switch ($typeList) {
             case 1:
                 $collapseFav = true;
-                $collapseDir = false;
                 break;
             case 2:
-                $collapseFav = false;
                 $collapseDir = true;
                 break;
             case 0:
