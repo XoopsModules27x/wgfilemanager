@@ -58,6 +58,8 @@ $GLOBALS['xoopsTpl']->assign('permEdit', $permEdit);
 
 $GLOBALS['xoopsTpl']->assign('showItem', $dirId > 0);
 
+$GLOBALS['xoopsTpl']->assign('securityToken', $GLOBALS['xoopsSecurity']->createToken());
+
 switch ($op) {
     case 'list':
     default:
@@ -306,6 +308,10 @@ switch ($op) {
         }
         break;
     case 'favorite_pin':
+        // check security token
+        if (!$GLOBALS['xoopsSecurity']->check()) {
+            \redirect_header('index.php?op=list', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
+        }
         //check perms
         if (!$permissionsHandler->getPermGlobalSubmit()) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
@@ -331,12 +337,16 @@ switch ($op) {
             $favoriteHandler->resetFavoriteListCache();
             $directoryHandler->resetFavDirListCache();
             
-            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $parentId, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $parentId, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
     case 'favorite_unpin':
+        // check security token
+        if (!$GLOBALS['xoopsSecurity']->check()) {
+            \redirect_header('index.php?op=list', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
+        }
         //check perms
         if (!$permissionsHandler->getPermGlobalSubmit()) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
@@ -358,9 +368,9 @@ switch ($op) {
             $favoriteHandler->resetFavoriteListCache();
             $directoryHandler->resetFavDirListCache();
             
-            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $parentId, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $parentId, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
 /*    case 'order':

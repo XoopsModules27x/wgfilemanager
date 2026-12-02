@@ -6,7 +6,7 @@
         </ol>
         <p class="center">
             <a class="btn btn-outline-primary" href="directory.php" title="<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_REFRESH}>"><img src="<{$wgfilemanager_icon_bi_url}>arrow-repeat.svg" alt="<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_REFRESH}>" ></a>
-            <a class="btn btn-outline-success" href="directory.php?op=new&amp;parent_id=0" title="<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_ADD}>"><img src="<{$wgfilemanager_icon_bi_url}>folder-plus.svg" alt="<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_ADD}>" ></a>
+            <a class="btn btn-outline-success" href="directory.php?op=new&parent_id=0" title="<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_ADD}>"><img src="<{$wgfilemanager_icon_bi_url}>folder-plus.svg" alt="<{$smarty.const._MD_WGFILEMANAGER_DIRECTORY_ADD}>" ></a>
         </p>
     </div>
 </div>

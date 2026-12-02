@@ -91,7 +91,7 @@ function wgfilemanager_search($queryarray, $andor, $limit, $offset, $userid)
     foreach (\array_keys($fileAll) as $i) {
         $ret[] = [
             'image'  => 'assets/icons/16/file.png',
-            'link'   => 'file.php?op=show&amp;file_id=' . $fileAll[$i]->getVar('id') . '&amp;dir_id=' . $fileAll[$i]->getVar('directory_id'),
+            'link'   => 'file.php?op=show&file_id=' . $fileAll[$i]->getVar('id') . '&dir_id=' . $fileAll[$i]->getVar('directory_id'),
             'title'  => $fileAll[$i]->getVar('name'),
             'time'   => $fileAll[$i]->getVar('date_created')
         ];
@@ -149,7 +149,7 @@ function wgfilemanager_search($queryarray, $andor, $limit, $offset, $userid)
     foreach (\array_keys($directoryAll) as $i) {
         $ret[] = [
             'image'  => 'assets/icons/16/folder.png',
-            'link'   => 'directory.php?op=list&amp;dir_id=' . $directoryAll[$i]->getVar('id'),
+            'link'   => 'directory.php?op=list&dir_id=' . $directoryAll[$i]->getVar('id'),
             'title'  => $directoryAll[$i]->getVar('name'),
             'time'   => $directoryAll[$i]->getVar('date_created')
         ];

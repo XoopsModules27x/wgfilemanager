@@ -60,14 +60,16 @@ $iconSet = $helper->getConfig('iconset');
 // Keywords
 $keywords = [];
 //get param list
-$params = '&amp;dir_id=' . $dirId;
-$params .= '&amp;start=' . $start;
-$params .= '&amp;limit=' . $limit;
+$params = '&dir_id=' . $dirId;
+$params .= '&start=' . $start;
+$params .= '&limit=' . $limit;
 $GLOBALS['xoopsTpl']->assign('params', $params);
 
 $cookieStyle   = $GLOBALS['xoopsConfig']['usercookie'] . '_wgf_indexstyle';
 $cookiePreview = $GLOBALS['xoopsConfig']['usercookie'] . '_wgf_indexpreview';
 $cookieSorting = $GLOBALS['xoopsConfig']['usercookie'] . '_wgf_indexsort';
+
+$GLOBALS['xoopsTpl']->assign('securityToken', $GLOBALS['xoopsSecurity']->createToken());
 
 switch ($op) {
     case 'list':
@@ -241,7 +243,7 @@ switch ($op) {
         // Display Navigation
         if ($fileCount > $limit) {
             require_once \XOOPS_ROOT_PATH . '/class/pagenav.php';
-            $pagenav = new \XoopsPageNav($fileCount, $limit, $start, 'start', 'op=list&amp;limit=' . $limit . '&amp;dir_id=' . $dirId);
+            $pagenav = new \XoopsPageNav($fileCount, $limit, $start, 'start', 'op=list&limit=' . $limit . '&dir_id=' . $dirId);
             $GLOBALS['xoopsTpl']->assign('pagenavFile', $pagenav->renderNav());
         }
 

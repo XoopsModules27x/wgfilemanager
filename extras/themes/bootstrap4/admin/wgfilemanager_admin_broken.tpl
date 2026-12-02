@@ -17,8 +17,8 @@
                 <td class='center'><{$file.table|default:false}></td>
                 <td class='center'><{$file.main|default:false}></td>
                 <td class='center width5'>
-                    <a href='file.php?op=edit&amp;<{$file.key|default:false}>=<{$file.keyval|default:false}>' title='<{$smarty.const._EDIT}>'><img src="<{xoModuleIcons16 'edit.png'}>" alt='file' ></a>
-                    <a href='file.php?op=delete&amp;<{$file.key|default:false}>=<{$file.keyval|default:false}>' title='<{$smarty.const._DELETE}>'><img src="<{xoModuleIcons16 'delete.png'}>" alt='file' ></a>
+                    <a href='file.php?op=edit&<{$file.key|default:false}>=<{$file.keyval|default:false}>' title='<{$smarty.const._EDIT}>'><img src="<{xoModuleIcons16 'edit.png'}>" alt='file' ></a>
+                    <a href='file.php?op=delete&<{$file.key|default:false}>=<{$file.keyval|default:false}>' title='<{$smarty.const._DELETE}>'><img src="<{xoModuleIcons16 'delete.png'}>" alt='file' ></a>
                 </td>
             </tr>
             <{/foreach}>
