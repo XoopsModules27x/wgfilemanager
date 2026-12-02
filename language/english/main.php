@@ -166,4 +166,6 @@ require_once __DIR__ . '/admin.php';
 \define('_MD_WGFILEMANAGER_NO_PERM_DOWNLOAD', 'No permission to download');
 // Admin link
 \define('_MD_WGFILEMANAGER_ADMIN', 'Admin');
-// ---------------- End ----------------
+// 1.0.3
+\define('_MD_WGFILEMANAGER_INVALID_DIRID', 'Invalid directory id');
+\define('_MD_WGFILEMANAGER_INVALID_FILEID', 'Invalid file id');

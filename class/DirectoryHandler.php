@@ -36,6 +36,13 @@ use Xoops\ModuleTools\Common\SysUtility;
  */
 class DirectoryHandler extends \XoopsPersistableObjectHandler
 {
+    /** @var array|null */
+    private static ?array $directoryListCache = null;
+
+    /** @var array|null */
+    private static ?array $favDirListCache = null;
+
+
     /**
      * Constructor
      *
@@ -156,10 +163,14 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     public function getFullPathRecursive($parent_id) {
         $path = '';
         if ($parent_id > 1) {
-            $directoryObj = $this->get($parent_id);
-            $path .= mb_strtolower($directoryObj->getVar('name'));
-            if ($directoryObj->getVar('parent_id') > 1) {
-                $path .= '/' . $this->getFullPathRecursive($directoryObj->getVar('parent_id'));
+            $directoryList = $this->getDirectoryList();
+            if (isset($directoryList[$parent_id])) {
+                $path .= mb_strtolower($directoryList[$dirId]->getVar('name'));
+                if ($directoryList[$dirId]->getVar('parent_id') > 1) {
+                    $path .= '/' . $this->getFullPathRecursive($directoryList[$dirId]->getVar('parent_id'));
+                }
+            } else {
+                $path .= \_MD_WGFILEMANAGER_INVALID_DIRID;
             }
         }
         return $path;
@@ -426,8 +437,10 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     public function getDirListBreadcrumb($dirId) {
 
         $result = [];
+
+        $directoryList = $this->getDirectoryList();
         do {
-            $dirObj = $this->get($dirId);
+            $dirObj = $directoryList[$dirId];
             if (\is_object($dirObj)) {
                 if ($dirId > 1) {
                     $result[$dirId] = $dirObj->getVar('name');
@@ -474,6 +487,11 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @return array
      */
     public function getFavDirList($lengthName = 0) {
+
+        if (self::$favDirListCache !== null) {
+            return self::$favDirListCache;
+        }
+
         $result = [];
         if (0 === $lengthName) {
             $lengthName = 1000;
@@ -501,7 +519,18 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
                 }
             }
         }
+        self::$favDirListCache = $result;
+
         return $result;
+    }
+
+    /**
+     * Reset cache
+     *
+     */
+    public function resetFavDirListCache(): void
+    {
+        self::$favDirListCache = null;
     }
 
     /**
@@ -533,6 +562,34 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
 
         return true;
 
+    }
+
+    /**
+     * Get list of directories (cached)
+     *
+     * @return array
+     */
+    public function getDirectoryList(): array
+    {
+
+
+        if (self::$directoryListCache !== null) {
+            return self::$directoryListCache;
+        }
+
+        $directoryList = $this->getAll();
+        self::$directoryListCache = $directoryList;
+
+        return $directoryList;
+    }
+
+    /**
+     * Reset cache
+     *
+     */
+    public function resetDirectoryListCache(): void
+    {
+        self::$directoryListCache = null;
     }
 
 }

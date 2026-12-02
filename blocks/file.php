@@ -82,9 +82,12 @@ function b_wgfilemanager_file_show($options)
              */
             $block[$i]['id'] = $fileAll[$i]->getVar('id');
             $block[$i]['dir_name'] = \_MB_WGFILEMANAGER_DIRECTORY_HOME;
-            $directoryObj = $directoryHandler->get($fileAll[$i]->getVar('directory_id'));
-            if (\is_object($directoryObj) && '' !== $directoryObj->getVar('name')) {
-                $block[$i]['dir_name'] = $directoryObj->getVar('name');
+            $directoryList = $directoryHandler->getDirectoryList();
+            $dirId         = $fileAll[$i]->getVar('directory_id');
+            if (isset($directoryList[$dirId])) {
+                $block[$i]['dir_name'] = $directoryList[$dirId]->getVar('name');
+            } else {
+                $block[$i]['dir_name'] = \_MD_WGFILEMANAGER_INVALID_DIRID;
             }
             $block[$i]['name'] = $fileAll[$i]->getVar('name');
         }

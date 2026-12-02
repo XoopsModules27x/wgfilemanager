@@ -36,6 +36,9 @@ use XoopsModules\Wgfilemanager;
  */
 class FavoriteHandler extends \XoopsPersistableObjectHandler
 {
+    /** @var array|null */
+    private static ?array $favoriteListCache = null;
+
     /**
      * Constructor
      *
@@ -114,5 +117,31 @@ class FavoriteHandler extends \XoopsPersistableObjectHandler
         $crFavorite->setSort($sort);
         $crFavorite->setOrder($order);
         return $crFavorite;
+    }
+
+    /**
+     * Get list of favorites (cached)
+     *
+     * @return array
+     */
+    public function getFavoriteList(): array
+    {
+        if (self::$favoriteListCache !== null) {
+            return self::$favoriteListCache;
+        }
+
+        $favoriteList = $this->getAll();
+        self::$favoriteListCache = $favoriteList;
+
+        return $favoriteList;
+    }
+
+    /**
+     * Reset cache
+     *
+     */
+    public function resetFavoriteListCache(): void
+    {
+        self::$favoriteListCache = null;
     }
 }

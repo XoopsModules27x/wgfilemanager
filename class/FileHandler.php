@@ -27,7 +27,7 @@ namespace XoopsModules\Wgfilemanager;
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 use XoopsModules\Wgfilemanager;
-use XoopsModules\Wgfilemanager\Common\SysUtility;
+use Xoops\ModuleTools\Common\SysUtility;
 
 
 /**
@@ -35,6 +35,9 @@ use XoopsModules\Wgfilemanager\Common\SysUtility;
  */
 class FileHandler extends \XoopsPersistableObjectHandler
 {
+    /** @var array|null */
+    private static ?array $fileListCache = null;
+
     /**
      * Constructor
      *
@@ -349,4 +352,29 @@ class FileHandler extends \XoopsPersistableObjectHandler
         return $result;
     }
 
+    /**
+     * Get list of files (cached)
+     *
+     * @return array
+     */
+    public function getFileListCached(): array
+    {
+        if (self::$fileListCache !== null) {
+            return self::$fileListCache;
+        }
+
+        $fileList = $this->getAll();
+        self::$fileListCache = $fileList;
+
+        return $fileList;
+    }
+
+    /**
+     * Reset cache
+     *
+     */
+    public function resetFileListCache(): void
+    {
+        self::$fileListCache = null;
+    }
 }

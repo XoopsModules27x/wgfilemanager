@@ -138,6 +138,9 @@ switch ($op) {
         } else {
             $fileObj = $fileHandler->create();
         }
+        // reset cached file list
+        $fileHandler->resetFileListCache();
+        
         $fileHandlename = (int)$helper->getConfig('file_handlename');
         // Set Vars
         $directoryId    = Request::getInt('directory_id');
@@ -301,6 +304,9 @@ switch ($op) {
             }
             $filePath = $file['real_path'];
             if ($fileHandler->delete($fileObj)) {
+                // reset cached file list
+                $fileHandler->resetFileListCache();
+                // delete file
                 if (\is_file($filePath)) {
                     \unlink($filePath);
                 }
@@ -375,6 +381,7 @@ switch ($op) {
         $favoriteObj->setVar('date_created', \time());
         $favoriteObj->setVar('submitter', $userUid);
         if ($favoriteHandler->insert($favoriteObj)) {
+            $favoriteHandler->resetFavoriteListCache();
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
@@ -398,6 +405,7 @@ switch ($op) {
             \redirect_header('favorite.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
         }
         if ($favoriteHandler->delete($favoriteObj, true)) {
+            $favoriteHandler->resetFavoriteListCache();
            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);

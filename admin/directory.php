@@ -68,6 +68,10 @@ switch ($op) {
                 echo \_MD_WGFILEMANAGER_DIRECTORY_BASIC_FAILED;
                 die;
             }
+            
+            // reset cached directory list
+            $directoryHandler->resetDirectoryList();
+            $directoryHandler->resetFavDirListCache();
             //create basic directory
             $directoryObj = $directoryHandler->create();
             $directoryObj->setVar('parent_id', 0);
@@ -126,6 +130,10 @@ switch ($op) {
         } else {
             $directoryObj = $directoryHandler->create();
         }
+        // reset cached directory list in any case
+        $directoryHandler->resetDirectoryListCache();
+        $directoryHandler->resetFavDirListCache();
+        // get form data
         $dirParentId    = Request::getInt('parent_id');
         $dirParentIdOld = Request::getInt('parent_id_old');
         $dirName        = Request::getString('name');
@@ -250,6 +258,10 @@ switch ($op) {
             }
             $dirFullPath = $directoryObj->getVar('fullpath');
             if ($directoryHandler->delete($directoryObj)) {
+                // reset cached directory list in any case
+                $directoryHandler->resetDirectoryListCache();
+                $directoryHandler->resetFavDirListCache();
+
                 if ($directoryHandler->deleteDirectory($dirFullPath)) {
                     if ($directoryHandler->deleteSubDirData($dirId)) {
                         \redirect_header('directory.php', 3, \_AM_WGFILEMANAGER_FORM_DELETE_OK);
