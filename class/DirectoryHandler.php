@@ -157,14 +157,14 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     /**
      * Get full path of given parent directory
      *
-     * @param int $parent_id
+     * @param int $dirId
      * @return string
      */
-    public function getFullPathRecursive($parent_id) {
+    public function getFullPathRecursive($dirId) {
         $path = '';
-        if ($parent_id > 1) {
+        if ($dirId > 1) {
             $directoryList = $this->getDirectoryList();
-            if (isset($directoryList[$parent_id])) {
+            if (isset($directoryList[$dirId])) {
                 $path .= mb_strtolower($directoryList[$dirId]->getVar('name'));
                 if ($directoryList[$dirId]->getVar('parent_id') > 1) {
                     $path .= '/' . $this->getFullPathRecursive($directoryList[$dirId]->getVar('parent_id'));
@@ -440,7 +440,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
 
         $directoryList = $this->getDirectoryList();
         do {
-            $dirObj = $directoryList[$dirId];
+            $dirObj = $directoryList[$dirId] ?? null;
             if (\is_object($dirObj)) {
                 if ($dirId > 1) {
                     $result[$dirId] = $dirObj->getVar('name');

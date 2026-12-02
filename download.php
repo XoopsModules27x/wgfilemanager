@@ -32,32 +32,24 @@ $op     = Request::getString('op', 'list');
 $fileId = Request::getInt('file_id');
 
 // get download vars
-// get file
-$fileHandler = $helper->getHandler('File');
-$fileList    = $fileHandler->getFileListCached();
-if (!isset($fileList[$fileId])) {
+$fileObj = $fileHandler->get($fileId);
+if (!is_object($fileObj)) {
     \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_FILEID);
 }
-
 // check permissions
-$permDownload = $permissionsHandler->getPermDownloadFileFromDir($fileList[$fileId]->getVar('directory_id'));
+$permDownload = $permissionsHandler->getPermDownloadFileFromDir($fileObj->getVar('directory_id'));
 if (!$permDownload) {
     \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_NO_PERM_DOWNLOAD);
 }
-$fileName     = $fileList[$fileId]->getVar('name');
-$fileMimetype = $fileList[$fileId]->getVar('mimetype');
-$fileSize     = $fileList[$fileId]->getVar('size');
-
-// get directory
-$directoryHandler = $helper->getHandler('Directory');
-$directoryList    = $directoryHandler->getDirectoryList();
-$dirId            = $fileList[$fileId]->getVar('directory_id');
-if (!isset($directoryList[$dirId])) {
+$fileName = $fileObj->getVar('name');
+$fileMimetype = $fileObj->getVar('mimetype');
+$fileSize = $fileObj->getVar('size');
+$dirObj = $directoryHandler->get($fileObj->getVar('directory_id'));
+if (!is_object($dirObj)) {
     \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_DIRID);
 }
 
-// get full filename with path
-$file = \WGFILEMANAGER_REPO_PATH . $directoryList[$dirId]->getVar('fullpath') . '/' . $fileName;
+$file = \WGFILEMANAGER_REPO_PATH . $dirObj->getVar('fullpath') . '/' . $fileName;
 if (!\file_exists($file)) {
     \redirect_header('index.php?op=list', 3, \_MD_WGFILEMANAGER_FILE_ERROR_DONOTEXIST);
 }

@@ -87,7 +87,7 @@ function b_wgfilemanager_file_show($options)
             if (isset($directoryList[$dirId])) {
                 $block[$i]['dir_name'] = $directoryList[$dirId]->getVar('name');
             } else {
-                $block[$i]['dir_name'] = \_MD_WGFILEMANAGER_INVALID_DIRID;
+                $block[$i]['dir_name'] = \_MB_WGFILEMANAGER_INVALID_DIRID;
             }
             $block[$i]['name'] = $fileAll[$i]->getVar('name');
         }
