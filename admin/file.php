@@ -89,6 +89,8 @@ switch ($op) {
         } else {
             $fileObj = $fileHandler->create();
         }
+        // reset cached file list
+        $fileHandler->resetFileListCache();
         $fileHandlename = (int)$helper->getConfig('file_handlename');
         // Set Vars
         $directoryId    = Request::getInt('directory_id');
@@ -214,6 +216,8 @@ switch ($op) {
                 \redirect_header('file.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($fileHandler->delete($fileObj)) {
+                // reset cached file list
+                $fileHandler->resetFileListCache();
                 \redirect_header('file.php', 3, \_AM_WGFILEMANAGER_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $fileObj->getHtmlErrors());

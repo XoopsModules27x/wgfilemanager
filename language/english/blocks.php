@@ -39,3 +39,5 @@ require_once __DIR__ . '/main.php';
 \define('_MB_WGFILEMANAGER_DIRFAV_COL_TYPE_0', 'Beide Listen aufklappbar');
 \define('_MB_WGFILEMANAGER_DIRFAV_COL_TYPE_1', 'Nur Favoritenliste aufklappbar');
 \define('_MB_WGFILEMANAGER_DIRFAV_COL_TYPE_2', 'Nur Verzeichnisliste aufklappbar');
+// 1.0.3
+\define('_MB_WGFILEMANAGER_INVALID_DIRID', 'Invalid directory id');

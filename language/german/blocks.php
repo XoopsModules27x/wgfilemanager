@@ -39,3 +39,5 @@ require_once __DIR__ . '/main.php';
 \define('_MB_WGFILEMANAGER_DIRFAV_COL_TYPE_0', 'Both lists collapsable');
 \define('_MB_WGFILEMANAGER_DIRFAV_COL_TYPE_1', 'Only favorite list collapsable');
 \define('_MB_WGFILEMANAGER_DIRFAV_COL_TYPE_2', 'Only directory list collapsable');
+// 1.0.3
+\define('_MB_WGFILEMANAGER_INVALID_DIRID', 'Ungültige Verzeichnis-Id');

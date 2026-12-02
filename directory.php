@@ -97,6 +97,11 @@ switch ($op) {
         } else {
             $directoryObj = $directoryHandler->create();
         }
+        // reset cached directory list in any case
+        $directoryHandler->resetDirectoryListCache();
+        $directoryHandler->resetFavDirListCache();
+        
+        // get form data
         $dirParentId    = Request::getInt('parent_id');
         $dirParentIdOld = Request::getInt('parent_id_old');
         $dirName        = Request::getString('name');
@@ -270,6 +275,10 @@ switch ($op) {
             }
             $dirFullPath = $directoryObj->getVar('fullpath');
             if ($directoryHandler->delete($directoryObj)) {
+                // reset cached directory list
+                $directoryHandler->resetDirectoryListCache();
+                $directoryHandler->resetFavDirListCache();
+
                 if ($directoryHandler->deleteDirectory($dirFullPath)) {
                     if ($directoryHandler->deleteSubDirData($dirId)) {
                         \redirect_header('directory.php', 3, \_AM_WGFILEMANAGER_FORM_DELETE_OK);
@@ -318,6 +327,10 @@ switch ($op) {
         $favoriteObj->setVar('date_created', \time());
         $favoriteObj->setVar('submitter', $userUid);
         if ($favoriteHandler->insert($favoriteObj)) {
+            //reset cached favorite list
+            $favoriteHandler->resetFavoriteListCache();
+            $directoryHandler->resetFavDirListCache();
+            
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
@@ -341,6 +354,10 @@ switch ($op) {
             \redirect_header('index.php', 3, _MD_WGFILEMANAGER_INVALID_PARAM);
         }
         if ($favoriteHandler->delete($favoriteObj, true)) {
+            //reset cached favorite list
+            $favoriteHandler->resetFavoriteListCache();
+            $directoryHandler->resetFavDirListCache();
+            
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);

@@ -234,15 +234,16 @@ class File extends \XoopsObject
         $editorMaxchar    = $helper->getConfig('editor_maxchar');
         $ret              = $this->getValues($keys, $format, $maxDepth);
         $fileName         = $this->getVar('name');
-        $ret['dir_name']  = \_MD_WGFILEMANAGER_DIRECTORY_HOME;
         $ret['real_url']  = \WGFILEMANAGER_REPO_URL . '/' . $fileName;
-        //$ret['real_path'] = \WGFILEMANAGER_REPO_PATH . '/' . $fileName;
-        $directoryObj = $directoryHandler->get($this->getVar('directory_id'));
-        if (\is_object($directoryObj) && '' !== $directoryObj->getVar('name')) {
-            $ret['dir_name']     = $directoryObj->getVar('name');
-            $ret['dir_fullpath'] = $directoryObj->getVar('fullpath');
-            $ret['real_url']     = \WGFILEMANAGER_REPO_URL . $directoryObj->getVar('fullpath') . '/' . $fileName;
-            $ret['real_path']    = \WGFILEMANAGER_REPO_PATH . $directoryObj->getVar('fullpath') . '/' . $fileName;
+        $directoryList    = $directoryHandler->getDirectoryList();
+        $dirId            = $this->getVar('directory_id');
+        if (isset($directoryList[$dirId])) {
+            $ret['dir_name']     = $directoryList[$dirId]->getVar('name');
+            $ret['dir_fullpath'] = $directoryList[$dirId]->getVar('fullpath');
+            $ret['real_url']     = \WGFILEMANAGER_REPO_URL . $directoryList[$dirId]->getVar('fullpath') . '/' . $fileName;
+            $ret['real_path']    = \WGFILEMANAGER_REPO_PATH . $directoryList[$dirId]->getVar('fullpath') . '/' . $fileName;
+        } else {
+            $ret['dir_name']     = \_MD_WGFILEMANAGER_INVALID_DIRID;
         }
         //get current user
         $userUid = 0;

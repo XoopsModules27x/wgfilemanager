@@ -228,11 +228,12 @@ class Directory extends \XoopsObject
         $ret = $this->getValues($keys, $format, $maxDepth);
         $editorMaxchar = $helper->getConfig('editor_maxchar');
         $directoryHandler = $helper->getHandler('Directory');
-        $directoryObj = $directoryHandler->get($this->getVar('parent_id'));
-        if (\is_object($directoryObj)) {
-            $ret['parent_text'] = $directoryObj->getVar('name');
+        $directoryList = $directoryHandler->getDirectoryList();
+        $dirId         = $this->getVar('parent_id');
+        if (isset($directoryList[$dirId])) {
+            $ret['parent_text'] = $directoryList[$dirId]->getVar('name');
         } else {
-            $ret['parent_text'] = 'error get parent name';
+            $ret['parent_text'] = \_MD_WGFILEMANAGER_INVALID_DIRID;
         }
         //get current user
         $userUid = 0;

@@ -81,20 +81,28 @@ class Favorite extends \XoopsObject
         $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
 
         $ret = $this->getValues($keys, $format, $maxDepth);
+        // get directory
         $directoryHandler = $helper->getHandler('Directory');
-        $directoryObj = $directoryHandler->get($this->getVar('directory_id'));
-        $ret['dir_name'] = 'error get dir name';
-        if (\is_object($directoryObj)) {
-            $ret['dir_name'] = $directoryObj->getVar('name');
+        $directoryList    = $directoryHandler->getDirectoryList();
+        $dirId            = $this->getVar('directory_id');
+        if (isset($directoryList[$dirId])) {
+            $ret['dir_name'] = $directoryList[$dirId]->getVar('name');
+        } else {
+            $ret['dir_name'] = \_MD_WGFILEMANAGER_INVALID_DIRID;
         }
+        // get file
         $fileHandler = $helper->getHandler('File');
-        $fileObj = $fileHandler->get($this->getVar('file_id'));
-        $ret['file_name'] = 'error get file name';
-        if (\is_object($fileObj)) {
-            $ret['file_name'] = $fileObj->getVar('name');
+        $fileList    = $fileHandler->getFileListCached();
+        $fileId      = $this->getVar('file_id');
+        if (isset($fileList[$fileId])) {
+            $ret['file_name'] = $fileList[$fileId]->getVar('name');
+        } else {
+            $ret['file_name'] = \_MD_WGFILEMANAGER_INVALID_FILEID;
         }
+        
         $ret['date_created_text'] = \formatTimestamp($this->getVar('date_created'), 's');
         $ret['submitter_text']    = \XoopsUser::getUnameFromId($this->getVar('submitter'));
+        
         return $ret;
     }
 }

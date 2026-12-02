@@ -106,5 +106,5 @@ require_once __DIR__ . '/common.php';
 \define('_MI_WGFILEMANAGER_SHOW_BREADCRUMBS_DESC', 'Eine Brotkrumen-Navigation zeigt den aktuellen Seitenstand innerhalb der Websitestruktur');
 \define('_MI_WGFILEMANAGER_SHOW_COPYRIGHT', 'Copyright anzeigen');
 \define('_MI_WGFILEMANAGER_SHOW_COPYRIGHT_DESC', 'Sie können das Copyright bei der wgSimpleAcc-Ansicht entfernen, jedoch wird ersucht, an einer beliebigen Stelle einen Backlink auf www.wedega.com anzubringen');
-\define('_MI_WGFILEMANAGER_MAINTAINEDBY', 'Unterstützt dur');
+\define('_MI_WGFILEMANAGER_MAINTAINEDBY', 'Unterstützt durch');
 \define('_MI_WGFILEMANAGER_MAINTAINEDBY_DESC', 'Url zur Support Seite oder Community');

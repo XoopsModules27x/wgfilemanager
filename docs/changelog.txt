@@ -4,6 +4,7 @@
  - replaced Common classes by Xoops\ModuleTools\Common (goffy)
  - updated lang files for new structure (goffy)
  - guard obj->get (goffy)
+ - reduced number of queries (goffy)
 
 ==============================================================
 1.0.2 [2025/03/02]
