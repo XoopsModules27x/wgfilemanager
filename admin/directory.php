@@ -62,32 +62,6 @@ switch ($op) {
                 $pagenav = new \XoopsPageNav($directoryCount, $limit, $start, 'start', 'op=list&limit=' . $limit);
                 $GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav());
             }
-        } else {
-            if (1 === Request::getInt('createbasic')) {
-                //creation of basic directory tried already once but failed
-                echo \_MD_WGFILEMANAGER_DIRECTORY_BASIC_FAILED;
-                die;
-            }
-            
-            // reset cached directory list
-            $directoryHandler->resetDirectoryList();
-            $directoryHandler->resetFavDirListCache();
-            //create basic directory
-            $directoryObj = $directoryHandler->create();
-            $directoryObj->setVar('parent_id', 0);
-            $directoryObj->setVar('name', \_MD_WGFILEMANAGER_DIRECTORY_BASICNAME);
-            $directoryObj->setVar('description', '');
-            $directoryObj->setVar('fullpath', '/');
-            $directoryObj->setVar('weight', 1);
-            $directoryObj->setVar('date_created', time());
-            $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
-            $directoryObj->setVar('submitter', $uidCurrent);
-            // Insert Data
-            if ($directoryHandler->insert($directoryObj)) {
-                \redirect_header('directory.php?op=list&createbasic=1', 0);
-            } else {
-                throw new \Exception('Error saving basic directory');
-            }
         }
         break;
     case 'new':

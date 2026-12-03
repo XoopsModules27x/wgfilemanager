@@ -49,6 +49,9 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('file_count', $fileCount);
         $GLOBALS['xoopsTpl']->assign('wgfilemanager_url', \WGFILEMANAGER_URL);
         $GLOBALS['xoopsTpl']->assign('wgfilemanager_upload_url', \WGFILEMANAGER_UPLOAD_URL);
+        $GLOBALS['xoopsTpl']->assign('status_offline', Constants::STATUS_OFFLINE);
+        $GLOBALS['xoopsTpl']->assign('status_submitted', Constants::STATUS_SUBMITTED);
+        $GLOBALS['xoopsTpl']->assign('status_broken', Constants::STATUS_BROKEN);
         // Table view file
         if ($fileCount > 0) {
             foreach (\array_keys($fileAll) as $i) {

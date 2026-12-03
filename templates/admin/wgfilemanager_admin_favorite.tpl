@@ -30,8 +30,8 @@
                 </td>
                 <td class='center'><{$favorite.date_created_text|default:false}></td>
                 <td class='center'><{$favorite.submitter_text|default:false}></td>
-                <td class="center  width5">
-                    <a href="favorite.php?op=delete&id=<{$favorite.id|default:false}>" title="<{$smarty.const._DELETE}>"><img src="<{xoModuleIcons16 'delete.png'}>" alt="<{$smarty.const._DELETE}> favorite" ></a>
+                <td class="center xo-buttons width5">
+                    <a href="favorite.php?op=delete&id=<{$favorite.id|default:false}>" title="<{$smarty.const._DELETE}>"><i class="fa fa-trash"></i></a>
                 </td>
             </tr>
             <{/foreach}>

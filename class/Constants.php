@@ -40,7 +40,7 @@ interface Constants
 
     // Constants for status
     public const STATUS_NONE      = 0;
-    //public const STATUS_OFFLINE   = 1;
+    public const STATUS_OFFLINE   = 1;
     public const STATUS_SUBMITTED = 2;
     public const STATUS_APPROVED  = 3;
     public const STATUS_BROKEN    = 4;

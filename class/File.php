@@ -182,8 +182,8 @@ class File extends \XoopsObject
         $fileStatus = $this->isNew() ? Constants::STATUS_SUBMITTED : $this->getVar('status');
         if ($isAdmin) {
             $fileStatusSelect = new \XoopsFormSelect(\_MD_WGFILEMANAGER_FILE_STATUS, 'status', $fileStatus);
-            $fileStatusSelect->addOption(Constants::STATUS_NONE, \_AM_WGFILEMANAGER_STATUS_NONE);
-            //$fileStatusSelect->addOption(Constants::STATUS_OFFLINE, \_AM_WGFILEMANAGER_STATUS_OFFLINE);
+            //$fileStatusSelect->addOption(Constants::STATUS_NONE, \_AM_WGFILEMANAGER_STATUS_NONE);
+            $fileStatusSelect->addOption(Constants::STATUS_OFFLINE, \_AM_WGFILEMANAGER_STATUS_OFFLINE);
             $fileStatusSelect->addOption(Constants::STATUS_SUBMITTED, \_AM_WGFILEMANAGER_STATUS_SUBMITTED);
             //$fileStatusSelect->addOption(Constants::STATUS_APPROVED, \_AM_WGFILEMANAGER_STATUS_APPROVED);
             $fileStatusSelect->addOption(Constants::STATUS_BROKEN, \_AM_WGFILEMANAGER_STATUS_BROKEN);
@@ -255,8 +255,13 @@ class File extends \XoopsObject
             $favoriteHandler = $helper->getHandler('Favorite');
             $crFavorite = new \CriteriaCompo();
             $crFavorite->add(new \Criteria('file_id', $this->getVar('id')));
+            // get count in total
+            $favCount = $favoriteHandler->getCount($crFavorite);
+            $ret['favorite_count'] = $favCount;
+            // get count for current user
             $crFavorite->add(new \Criteria('submitter', $userUid));
-            if ($favoriteHandler->getCount($crFavorite)) {
+            $favCount = $favoriteHandler->getCount($crFavorite);
+            if ($favCount > 0) {
                 $favoriteObj = $favoriteHandler->getObjects($crFavorite);
                 $ret['favorite_id'] = $favoriteObj[0]->getVar('id');
             }
@@ -272,9 +277,10 @@ class File extends \XoopsObject
             default:
                 $status_text = \_AM_WGFILEMANAGER_STATUS_NONE;
                 break;
-            /*case Constants::STATUS_OFFLINE:
+            case Constants::STATUS_OFFLINE:
                 $status_text = \_AM_WGFILEMANAGER_STATUS_OFFLINE;
                 break;
+            /*
             case Constants::STATUS_APPROVED:
                 $status_text = \_AM_WGFILEMANAGER_STATUS_APPROVED;
                 break;*/
