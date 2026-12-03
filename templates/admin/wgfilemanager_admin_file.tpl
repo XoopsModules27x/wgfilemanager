@@ -34,14 +34,22 @@
                 <td class='center'><{$file.ctime_text|default:false}></td>
                 <td class='center'><{$file.size_text|default:false}></td>
                 <td class='center'><{$file.ip|default:false}></td>
-                <td class='center'><img src="<{$modPathIcon16}>status<{$file.status|default:false}>.png" alt="<{$file.status_text|default:false}>" title="<{$file.status_text|default:false}>" ></td>
-                <td class='center'><{$file.favorite|default:false}></td>
+                <td class='center'>
+                    <{if $file.status|default:false == $status_offline}><i class="fa fa-solid fa-eye-slash wgfilemanager-i-default" title="<{$file.status_text|default:false}>"></i><{/if}>
+                    <{if $file.status|default:false == $status_submitted}><i class="fa fa-solid fa-eye wgfilemanager-i-success" title="<{$file.status_text|default:false}>"></i><{/if}>
+                    <{if $file.status|default:false == $status_broken}><i class="fa fa-solid fa-warning wgfilemanager-i-warning" title="<{$file.status_text|default:false}>"></i><{/if}>
+                </td>
+                <td class='center'>
+                    <{if $file.favorite_count|default:0 > 0}>
+                    <span class="wgfilemanager-i-success"><{$file.favorite_count|default:0}></span>
+                    <{/if}>
+                </td>
                 <td class='center'><{$file.date_created_text|default:false}></td>
                 <td class='center'><{$file.submitter_text|default:false}></td>
-                <td class="center  width5">
-                    <a href="file.php?op=edit&id=<{$file.id|default:false}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><img src="<{xoModuleIcons16 'edit.png'}>" alt="<{$smarty.const._EDIT}> file" ></a>
-                    <a href="file.php?op=clone&id_source=<{$file.id|default:false}>" title="<{$smarty.const._CLONE}>"><img src="<{xoModuleIcons16 'editcopy.png'}>" alt="<{$smarty.const._CLONE}> file" ></a>
-                    <a href="file.php?op=delete&id=<{$file.id|default:false}>" title="<{$smarty.const._DELETE}>"><img src="<{xoModuleIcons16 'delete.png'}>" alt="<{$smarty.const._DELETE}> file" ></a>
+                <td class="center xo-buttons width5">
+                    <a href="file.php?op=edit&id=<{$file.id|default:false}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><i class="fa fa-edit"></i></a>
+                    <a href="file.php?op=clone&id_source=<{$file.id|default:false}>" title="<{$smarty.const._CLONE}>"><i class="fa fa-copy"></i></a>
+                    <a href="file.php?op=delete&id=<{$file.id|default:false}>" title="<{$smarty.const._DELETE}>"><i class="fa fa-trash"></i></a>
                 </td>
             </tr>
             <{/foreach}>

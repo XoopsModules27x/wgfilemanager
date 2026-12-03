@@ -226,14 +226,14 @@ class Directory extends \XoopsObject
         $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
         $utility = new \XoopsModules\Wgfilemanager\Utility();
         $ret = $this->getValues($keys, $format, $maxDepth);
-        $editorMaxchar = $helper->getConfig('editor_maxchar');
-        $directoryHandler = $helper->getHandler('Directory');
-        $directoryList = $directoryHandler->getDirectoryList();
-        $dirId         = $this->getVar('parent_id');
-        if (isset($directoryList[$dirId])) {
-            $ret['parent_text'] = $directoryList[$dirId]->getVar('name');
+        $editorMaxchar        = $helper->getConfig('editor_maxchar');
+        $directoryHandler     = $helper->getHandler('Directory');
+        $directoryList        = $directoryHandler->getDirectoryList();
+        $parentId             = $this->getVar('parent_id');
+        if (isset($directoryList[$parentId])) {
+            $ret['parent_text'] = $directoryList[$parentId]->getVar('name');
         } else {
-            $ret['parent_text'] = \_MD_WGFILEMANAGER_INVALID_DIRID;
+            $ret['parent_text'] = $parentId > 0 ? \_MD_WGFILEMANAGER_INVALID_DIRID : '';
         }
         //get current user
         $userUid = 0;
@@ -246,9 +246,11 @@ class Directory extends \XoopsObject
             $crFavorite = new \CriteriaCompo();
             $crFavorite->add(new \Criteria('directory_id', $this->getVar('id')));
             $crFavorite->add(new \Criteria('submitter', $userUid));
-            if ($favoriteHandler->getCount($crFavorite)) {
+            $favCount = $favoriteHandler->getCount($crFavorite);
+            $ret['favorite_count'] = $favCount;
+            if ($favCount > 0) {
                 $favoriteObj = $favoriteHandler->getObjects($crFavorite);
-                $ret['favorite_id'] = $favoriteObj[0]->getVar('id');
+                $ret['favorite'] = $favoriteObj[0]->getVar('id');
             }
             unset($favoriteObj);
             unset($crFavorite);

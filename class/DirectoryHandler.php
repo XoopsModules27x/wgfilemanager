@@ -108,7 +108,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param string $order
      * @return array
      */
-    public function getAllDirectory($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getAllDirectory($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
     {
         $crAllDirectory = new \CriteriaCompo();
         $crAllDirectory = $this->getDirectoryCriteria($crAllDirectory, $start, $limit, $sort, $order);

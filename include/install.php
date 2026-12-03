@@ -80,5 +80,29 @@ function xoops_module_install_wgfilemanager(\XoopsModule $module)
         }
     }
 
+    createBasedirectory();
+
     return true;
+}
+
+function createBasedirectory() {
+    $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
+    $directoryHandler = $helper->getHandler('Directory');
+
+    if (0 == $directoryHandler->getCountDirectory()) {
+        //create basic directory
+        $directoryObj = $directoryHandler->create();
+        $directoryObj->setVar('parent_id', 0);
+        $directoryObj->setVar('name', \_MD_WGFILEMANAGER_DIRECTORY_BASICNAME);
+        $directoryObj->setVar('description', '');
+        $directoryObj->setVar('fullpath', '/');
+        $directoryObj->setVar('weight', 1);
+        $directoryObj->setVar('date_created', time());
+        $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
+        $directoryObj->setVar('submitter', $uidCurrent);
+        // Insert Data
+        if (!$directoryHandler->insert($directoryObj)) {
+            throw new \Exception('Error saving basic directory');
+        }
+    }
 }
