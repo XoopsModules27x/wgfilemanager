@@ -69,12 +69,12 @@ $cookieStyle   = $GLOBALS['xoopsConfig']['usercookie'] . '_wgf_indexstyle';
 $cookiePreview = $GLOBALS['xoopsConfig']['usercookie'] . '_wgf_indexpreview';
 $cookieSorting = $GLOBALS['xoopsConfig']['usercookie'] . '_wgf_indexsort';
 
-$GLOBALS['xoopsTpl']->assign('securityToken', $GLOBALS['xoopsSecurity']->createToken());
-
 switch ($op) {
     case 'list':
     default:
         $GLOBALS['xoTheme']->addScript('browse.php?Frameworks/jquery/jquery.js');
+        // securityToken foe links
+        $GLOBALS['xoopsTpl']->assign('securityToken', $GLOBALS['xoopsSecurity']->createToken());
         // handle cookies
         // cookie style
         $cookieIndexstyle = Request::getString($cookieStyle, 'none', 'COOKIE');

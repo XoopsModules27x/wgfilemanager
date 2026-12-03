@@ -59,7 +59,6 @@ if ($dirId > 1) {
     }
 }
 
-$GLOBALS['xoopsTpl']->assign('securityToken', $GLOBALS['xoopsSecurity']->createToken());
 // Permissions
 $GLOBALS['xoopsTpl']->assign('showItem', $fileId > 0);
 // params for url
@@ -78,6 +77,9 @@ switch ($op) {
         } else {
             \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
+        // securityToken foe links
+        $GLOBALS['xoopsTpl']->assign('securityToken', $GLOBALS['xoopsSecurity']->createToken());
+
         $GLOBALS['xoopsTpl']->assign('fileShow', true);
         $GLOBALS['xoopsTpl']->assign('showBtnBack', true);
         $GLOBALS['xoopsTpl']->assign('useBroken', (bool)$helper->getConfig('use_broken'));

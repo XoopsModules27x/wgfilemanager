@@ -58,11 +58,12 @@ $GLOBALS['xoopsTpl']->assign('permEdit', $permEdit);
 
 $GLOBALS['xoopsTpl']->assign('showItem', $dirId > 0);
 
-$GLOBALS['xoopsTpl']->assign('securityToken', $GLOBALS['xoopsSecurity']->createToken());
 
 switch ($op) {
     case 'list':
     default:
+        // securityToken foe links
+        $GLOBALS['xoopsTpl']->assign('securityToken', $GLOBALS['xoopsSecurity']->createToken());
         // Breadcrumbs
         $xoBreadcrumbs[] = ['title' => \_MD_WGFILEMANAGER_DIRECTORY_LIST];
         $dirList = $directoryHandler->getDirList(0, $dirId);
