@@ -141,7 +141,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function getFullPath(int $parent_id): string
     {
-
         $path = '';
         if ($parent_id > 0) {
             $path = $this->getFullPathRecursive($parent_id);
@@ -186,9 +185,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function existDirectory (string $path): bool
     {
-
         return \is_dir(\WGFILEMANAGER_REPO_PATH . $path);
-
     }
 
     /**
@@ -198,9 +195,14 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function createDirectory(string $path): void
     {
+        // Check permissions
+        $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
+        $permissionsHandler   = $helper->getHandler('Permissions');
+        if (!$permissionsHandler->getPermGlobalSubmit()) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
 
         SysUtility::createFolder(\WGFILEMANAGER_REPO_PATH . $path);
-
     }
 
     /**
@@ -213,6 +215,13 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function renameDirectory(string $oldDirname, string $newDirname): bool
     {
+        // Check permissions
+        $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
+        $permissionsHandler   = $helper->getHandler('Permissions');
+        if (!$permissionsHandler->getPermGlobalSubmit()) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
+
         $oldFilePath = \WGFILEMANAGER_REPO_PATH . $oldDirname;
         $newFilePath = \WGFILEMANAGER_REPO_PATH . $newDirname;
 
@@ -235,6 +244,13 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function deleteDirectory(string $path): bool
     {
+        // Check permissions
+        $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
+        $permissionsHandler   = $helper->getHandler('Permissions');
+        if (!$permissionsHandler->getPermGlobalSubmit()) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
+
         $fullPath = \WGFILEMANAGER_REPO_PATH . $path;
 
         if (!SysUtility::deleteDirectory($fullPath)) {
@@ -242,7 +258,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         }
 
         return !$this->existDirectory($fullPath);
-
     }
 
     /**
@@ -257,7 +272,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         $crCountDirectory->add(new \Criteria('parent_id', $dirId));
 
         return $this->getCount($crCountDirectory) > 0;
-
     }
 
     /**
@@ -268,12 +282,10 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function countSubDirs(int $dirId): int
     {
-
         $crSubDir = new \CriteriaCompo();
         $crSubDir->add(new \Criteria('parent_id', $dirId));
 
         return $this->getCount($crSubDir) ;
-
     }
 
     /**
@@ -307,6 +319,12 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function deleteSubDirData(int $dirId): bool
     {
+        // Check permissions
+        $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
+        $permissionsHandler   = $helper->getHandler('Permissions');
+        if (!$permissionsHandler->getPermGlobalSubmit()) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
 
         $crSubDir = new \CriteriaCompo();
         $crSubDir->add(new \Criteria('parent_id', $dirId));
@@ -322,7 +340,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         }
 
         return true;
-
     }
 
     /**
@@ -334,6 +351,12 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function moveDirectory(string $pathSource, string $pathDest): bool
     {
+        // Check permissions
+        $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
+        $permissionsHandler   = $helper->getHandler('Permissions');
+        if (!$permissionsHandler->getPermGlobalSubmit()) {
+            \redirect_header('index.php?op=list', 3, \_NOPERM);
+        }
 
         if(!SysUtility::rcopy(\WGFILEMANAGER_REPO_PATH . $pathSource, \WGFILEMANAGER_REPO_PATH . $pathDest)){
             return false;
@@ -358,7 +381,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function getDirList(int $dirId, int $dirCurrent, int $levelCurrent = 1, string $sortBy = 'weight ASC, id', string $orderBy = 'ASC', int $lengthName = 0): array
     {
-
         $result = [];
         //create list of parents
         $parents  = [];
@@ -404,7 +426,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         }
 
         return $result;
-
     }
 
     /**
@@ -415,7 +436,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function getDirListFormSelect(int $dirId): array
     {
-
         $result = [];
         $crSubDir = new \CriteriaCompo();
         $crSubDir->add(new \Criteria('parent_id', $dirId));
@@ -448,7 +468,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function getDirListBreadcrumb(int $dirId): array
     {
-
         $result = [];
 
         $directoryList = $this->getDirectoryList();
@@ -477,7 +496,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function getSubDirList(int $dirId, string $sortBy = 'weight ASC, id', string $orderBy = 'ASC'): array
     {
-
         $result = [];
         $crSubDir = new \CriteriaCompo();
         $crSubDir->add(new \Criteria('parent_id', $dirId));
@@ -491,7 +509,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         }
 
         return $result;
-
     }
 
     /**
@@ -502,7 +519,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function getFavDirList(int $lengthName = 0): ?array
     {
-
         if (self::$favDirListCache !== null) {
             return self::$favDirListCache;
         }
@@ -556,7 +572,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function setDirWeight(int $parentId): bool
     {
-
         if (0 == $parentId) {
             return true;
         }
@@ -587,8 +602,6 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function getDirectoryList(): array
     {
-
-
         if (self::$directoryListCache !== null) {
             return self::$directoryListCache;
         }

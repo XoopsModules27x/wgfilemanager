@@ -60,7 +60,6 @@ function loadSampleData(): void
 
     $helper             = Wgfilemanager\Helper::getInstance();
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     $utility      = new Xoops\ModuleTools\Common\SysUtility();
     $configurator = new Common\Configurator($helper->path());
@@ -104,16 +103,15 @@ function saveSampleData(): void
     $configurator = new Common\Configurator($helper->path());
 
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     $tables = Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
 
     $languageFolder = __DIR__ . '/' . $xoopsConfig['language'];
     if (!\file_exists($languageFolder . '/')) {
-        Utility::createFolder($languageFolder . '/');
+        Xoops\ModuleTools\Common\SysUtility::createFolder($languageFolder . '/');
     }
     $exportFolder = $languageFolder . '/Exports-' . date('Y-m-d-H-i-s') . '/';
-    Utility::createFolder($exportFolder);
+    Xoops\ModuleTools\Common\SysUtility::createFolder($exportFolder);
 
     // save module tables
     foreach ($tables as $table) {
@@ -133,7 +131,7 @@ function saveSampleData(): void
         foreach (\array_keys($configurator->copyTestFolders) as $i) {
             $src  = $configurator->copyTestFolders[$i][1];
             $dest = $configurator->copyTestFolders[$i][0];
-            Utility::rcopy($src, $dest);
+            Xoops\ModuleTools\Common\SysUtility::rcopy($src, $dest);
         }
     }
     \redirect_header('../admin/index.php', 1, \constant('_CO_WGFILEMANAGER_SAVE_SAMPLEDATA_SUCCESS'));
@@ -142,7 +140,6 @@ function saveSampleData(): void
 function exportSchema(): void
 {
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     try {
         // TODO set exportSchema

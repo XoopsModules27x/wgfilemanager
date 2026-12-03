@@ -135,7 +135,6 @@ class FileHandler extends \XoopsPersistableObjectHandler
      */
     public function getFileList($dirId, $start = 0, $limit = 0, $sort = 'name', $order = 'ASC'): array
     {
-
         $result = [];
         $crFile = new \CriteriaCompo();
         $crFile->add(new \Criteria('directory_id', $dirId));
@@ -151,7 +150,6 @@ class FileHandler extends \XoopsPersistableObjectHandler
         }
 
         return $result;
-
     }
 
 
@@ -207,7 +205,6 @@ class FileHandler extends \XoopsPersistableObjectHandler
      */
     public function renameFile($oldFilename, $newFilename): bool
     {
-
         $oldFilePath = \WGFILEMANAGER_REPO_PATH . $oldFilename;
         $newFilePath = \WGFILEMANAGER_REPO_PATH . $newFilename;
 
@@ -220,7 +217,6 @@ class FileHandler extends \XoopsPersistableObjectHandler
         } else {
             throw new \Exception('Old file does not exist.');
         }
-
     }
 
     /**
@@ -231,7 +227,6 @@ class FileHandler extends \XoopsPersistableObjectHandler
      */
     public function getFileIconCollection($iconSet): array
     {
-
         $fileIcons = [];
         
         //get all allowed mime types
@@ -317,7 +312,6 @@ class FileHandler extends \XoopsPersistableObjectHandler
         }
 
         return $fileIcons;
-
     }
 
     /**
