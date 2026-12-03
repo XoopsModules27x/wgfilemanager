@@ -103,7 +103,7 @@ if ($op === 'global') {
 if ('approve_directory' === $op || 'submit_directory' === $op || 'view_directory' === $op || 'upload_directory' === $op || 'download_directory' === $op) {
     $directoryCount = $directoryHandler->getCountDirectory();
     if ($directoryCount > 0) {
-        $directoryAll = $directoryHandler->getAllDirectory(0, 'name');
+        $directoryAll = $directoryHandler->getAllDirectory();
         foreach (\array_keys($directoryAll) as $i) {
             $permform->addItem($directoryAll[$i]->getVar('id'), $directoryAll[$i]->getVar('name'));
         }

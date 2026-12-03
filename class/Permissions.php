@@ -39,13 +39,14 @@ class Permissions extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
     }
 
     /**
      * @static function &getInstance
      *
      */
-    public static function getInstance()
+    public static function getInstance(): void
     {
         static $instance = false;
         if (!$instance) {

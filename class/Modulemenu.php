@@ -29,7 +29,7 @@ class Modulemenu
      *
      * @return array
      */
-    public function getMenuitemsDefault()
+    public function getMenuitemsDefault(): array
     {
 
         $moduleDirName = \basename(\dirname(__DIR__));
@@ -63,7 +63,7 @@ class Modulemenu
      *
      * @return array
      */
-    public function getMenuitemsSbadmin5()
+    public function getMenuitemsSbadmin5(): array
     {
         $moduleDirName = \basename(\dirname(__DIR__));
         $pathname      = \XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . '/';

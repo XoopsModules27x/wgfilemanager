@@ -31,8 +31,9 @@ require_once \XOOPS_ROOT_PATH . '/modules/wgfilemanager/include/common.php';
  * Function show block
  * @param  $options
  * @return array
+ * @throws Exception
  */
-function b_wgfilemanager_file_show($options)
+function b_wgfilemanager_file_show($options): array
 {
     $helper           = Helper::getInstance();
     $fileHandler      = $helper->getHandler('File');
@@ -102,7 +103,7 @@ function b_wgfilemanager_file_show($options)
  * @param  $options
  * @return string
  */
-function b_wgfilemanager_file_edit($options)
+function b_wgfilemanager_file_edit($options): string
 {
     $GLOBALS['xoopsTpl']->assign('wgfilemanager_upload_url', \WGFILEMANAGER_UPLOAD_URL);
     $form = \_MB_WGFILEMANAGER_DISPLAY . ' : ';

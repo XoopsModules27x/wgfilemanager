@@ -38,12 +38,12 @@ class Mimetype extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
@@ -51,6 +51,8 @@ class Mimetype extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('extension', \XOBJ_DTYPE_TXTBOX);
         $this->initVar('mimetype', \XOBJ_DTYPE_TXTBOX);
@@ -66,7 +68,7 @@ class Mimetype extends \XoopsObject
      * @static function &getInstance
      *
      */
-    public static function getInstance()
+    public static function getInstance(): void
     {
         static $instance = false;
         if (!$instance) {
@@ -78,23 +80,21 @@ class Mimetype extends \XoopsObject
      * The new inserted $Id
      * @return integer
      */
-    public function getNewInsertedIdMimetype()
+    public function getNewInsertedIdMimetype(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
      */
-    public function getFormMimetype($action = false)
+    public function getFormMimetype(): \XoopsThemeForm
     {
         //$helper = \XoopsModules\Wgfilemanager\Helper::getInstance();
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
-        //$isAdmin = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid()) : false;
+        $action = $_SERVER['REQUEST_URI'];
+
         // Title
         $title = $this->isNew() ? \_AM_WGFILEMANAGER_MIMETYPE_ADD : \_AM_WGFILEMANAGER_MIMETYPE_EDIT;
         // Get Theme Form
@@ -141,7 +141,7 @@ class Mimetype extends \XoopsObject
      * @param null $maxDepth
      * @return array
      */
-    public function getValuesMimetype($keys = null, $format = null, $maxDepth = null)
+    public function getValuesMimetype($keys = null, $format = null, $maxDepth = null): array
     {
         $ret = $this->getValues($keys, $format, $maxDepth);
         $ret['admin_text']         = (int)$this->getVar('admin') > 0 ? _YES : _NO;
@@ -157,7 +157,7 @@ class Mimetype extends \XoopsObject
      *
      * @return string
      */
-    private function getCategoryMimetype($category)
+    private function getCategoryMimetype($category): string
     {
         return match ($category) {
             Constants::MIMETYPE_CAT_PDF => \_AM_WGFILEMANAGER_MIMETYPE_CAT_PDF,
@@ -170,7 +170,7 @@ class Mimetype extends \XoopsObject
      *
      * @return array
      */
-    public function toArrayMimetype()
+    public function toArrayMimetype(): array
     {
         $ret = [];
         $vars = $this->getVars();

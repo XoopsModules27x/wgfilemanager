@@ -40,7 +40,7 @@ class Utility
 
     use Common\ServerStats; // getServerStats Trait
 
-    use Common\FilesManagement; // Files Management Trait
+    //use Common\FilesManagement; // Files Management Trait
 
     /**
      * truncateHtml can truncate a string up to a number of characters while preserving whole words and HTML tags
@@ -48,14 +48,14 @@ class Utility
      * www.cakephp.org
      *
      * @param string $text         String to truncate.
-     * @param int    $length       Length of returned string, including ellipsis.
+     * @param int $length       Length of returned string, including ellipsis.
      * @param string $ending       Ending to be appended to the trimmed string.
-     * @param bool   $exact        If false, $text will not be cut mid-word
-     * @param bool   $considerHtml If true, HTML tags would be handled correctly
+     * @param bool $exact        If false, $text will not be cut mid-word
+     * @param bool $considerHtml If true, HTML tags would be handled correctly
      *
      * @return string Trimmed string.
      */
-    public static function truncateHtml($text, $length = 100, $ending = '...', $exact = false, $considerHtml = true)
+    public static function truncateHtml(string $text, int $length = 100, string $ending = '...', bool $exact = false, bool $considerHtml = true): string
     {
         if ($considerHtml) {
             // if the plain text is shorter than the maximum length, return the whole text
@@ -149,11 +149,11 @@ class Utility
     }
 
     /**
-     * @param \Xmf\Module\Helper $helper
-     * @param array|null         $options
+     * @param \Xmf\Module\Helper|null $helper
+     * @param array|null $options
      * @return \XoopsFormDhtmlTextArea|\XoopsFormEditor
      */
-    public static function getEditor($helper = null, $options = null)
+    public static function getEditor(?\Xmf\Module\Helper $helper = null, ?array $options = null): \XoopsFormDhtmlTextArea|\XoopsFormEditor
     {
         /** @var Wgfilemanager\Helper $helper */
         if (null === $options) {
@@ -189,10 +189,10 @@ class Utility
      * @param $about
      * @return string
      */
-    public static function makeDonationForm($about)
+    public static function makeDonationForm($about): string
     {
         $donationform = [
-            0   => '<form name="donation" id="donation" action="http://www.txmodxoops.org/modules/xdonations/" method="post" onsubmit="return xoopsFormValidate_donation();">',
+            0   => '<form name="donation" id="donation" action="https://www.txmodxoops.org/modules/xdonations/" method="post" onsubmit="return xoopsFormValidate_donation();">',
             1   => '<table class="outer" cellspacing="1" width="100%"><tbody><tr><th colspan="2">'
                    . \_AM_WGFILEMANAGER_ABOUT_MAKE_DONATION
                    . '</th></tr><tr align="left" valign="top"><td class="head"><div class="xoops-form-element-caption-required"><span class="caption-text">'
@@ -202,7 +202,7 @@ class Utility
                    . '" title="'
                    . _SUBMIT
                    . '" type="submit"></td></tr></tbody></table>',
-            2   => '<input name="op" id="op" value="createinvoice" type="hidden"><input name="plugin" id="plugin" value="donations" type="hidden"><input name="donation" id="donation" value="1" type="hidden"><input name="drawfor" id="drawfor" value="Chronolabs Co-Operative" type="hidden"><input name="drawto" id="drawto" value="%s" type="hidden"><input name="drawto_email" id="drawto_email" value="%s" type="hidden"><input name="key" id="key" value="%s" type="hidden"><input name="currency" id="currency" value="EUR" type="hidden"><input name="weight_unit" id="weight_unit" value="kgs" type="hidden"><input name="item[A][cat]" id="item[A][cat]" value="XDN%s" type="hidden"><input name="item[A][name]" id="item[A][name]" value="Donation for %s" type="hidden"><input name="item[A][quantity]" id="item[A][quantity]" value="1" type="hidden"><input name="item[A][shipping]" id="item[A][shipping]" value="0" type="hidden"><input name="item[A][handling]" id="item[A][handling]" value="0" type="hidden"><input name="item[A][weight]" id="item[A][weight]" value="0" type="hidden"><input name="item[A][tax]" id="item[A][tax]" value="0" type="hidden"><input name="return" id="return" value="http://www.txmodxoops.org/modules/xdonations/success.php" type="hidden"><input name="cancel" id="cancel" value="http://www.txmodxoops.org/modules/xdonations/success.php" type="hidden"></form>',
+            2   => '<input name="op" id="op" value="createinvoice" type="hidden"><input name="plugin" id="plugin" value="donations" type="hidden"><input name="donation" id="donation" value="1" type="hidden"><input name="drawfor" id="drawfor" value="Chronolabs Co-Operative" type="hidden"><input name="drawto" id="drawto" value="%s" type="hidden"><input name="drawto_email" id="drawto_email" value="%s" type="hidden"><input name="key" id="key" value="%s" type="hidden"><input name="currency" id="currency" value="EUR" type="hidden"><input name="weight_unit" id="weight_unit" value="kgs" type="hidden"><input name="item[A][cat]" id="item[A][cat]" value="XDN%s" type="hidden"><input name="item[A][name]" id="item[A][name]" value="Donation for %s" type="hidden"><input name="item[A][quantity]" id="item[A][quantity]" value="1" type="hidden"><input name="item[A][shipping]" id="item[A][shipping]" value="0" type="hidden"><input name="item[A][handling]" id="item[A][handling]" value="0" type="hidden"><input name="item[A][weight]" id="item[A][weight]" value="0" type="hidden"><input name="item[A][tax]" id="item[A][tax]" value="0" type="hidden"><input name="return" id="return" value="https://www.txmodxoops.org/modules/xdonations/success.php" type="hidden"><input name="cancel" id="cancel" value=https://www.txmodxoops.org/modules/xdonations/success.php" type="hidden"></form>',
             'D' => '',
             3   => '',
             4   => '<!-- Start Form Validation JavaScript //-->
@@ -249,7 +249,7 @@ var hasSelected = false; var selectBox = myform.item[A][amount];for (i = 0; i < 
      *
      * @return string
      */
-    public static function UcFirstAndToLower($str)
+    public static function UcFirstAndToLower($str): string
     {
         return \ucfirst(\mb_strtolower(\trim($str)));
     }
@@ -258,13 +258,13 @@ var hasSelected = false; var selectBox = myform.item[A][amount];for (i = 0; i < 
      * @param $val
      * @return float|int
      */
-    public static function returnBytes($val)
+    public static function returnBytes($val): float|int
     {
         return match (\mb_substr($val, -1)) {
             'K', 'k' => (int)$val * 1024,
             'M', 'm' => (int)$val * 1048576,
             'G', 'g' => (int)$val * 1073741824,
-            default => $val,
+            default => (int)$val,
         };
     }
 }

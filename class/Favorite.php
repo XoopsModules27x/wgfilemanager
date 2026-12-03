@@ -41,6 +41,8 @@ class Favorite extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('directory_id', \XOBJ_DTYPE_INT);
         $this->initVar('file_id', \XOBJ_DTYPE_INT);
@@ -52,7 +54,7 @@ class Favorite extends \XoopsObject
      * @static function &getInstance
      *
      */
-    public static function getInstance()
+    public static function getInstance(): void
     {
         static $instance = false;
         if (!$instance) {
@@ -64,7 +66,7 @@ class Favorite extends \XoopsObject
      * The new inserted $Id
      * @return integer
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
@@ -75,8 +77,9 @@ class Favorite extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesFavorite($keys = null, $format = null, $maxDepth = null)
+    public function getValuesFavorite($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
 

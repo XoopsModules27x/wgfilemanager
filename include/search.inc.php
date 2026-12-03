@@ -37,8 +37,9 @@ use XoopsModules\Wgfilemanager;
  * @param $offset
  * @param $userid
  * @return array $itemIds
+ * @throws Exception
  */
-function wgfilemanager_search($queryarray, $andor, $limit, $offset, $userid)
+function wgfilemanager_search($queryarray, $andor, $limit, $offset, $userid): array
 {
     $ret = [];
     $helper = \XoopsModules\Wgfilemanager\Helper::getInstance();

@@ -54,7 +54,7 @@ class FavoriteHandler extends \XoopsPersistableObjectHandler
      *
      * @return object
      */
-    public function create($isNew = true)
+    public function create($isNew = true): object
     {
         return parent::create($isNew);
     }
@@ -66,20 +66,20 @@ class FavoriteHandler extends \XoopsPersistableObjectHandler
      * @param null $fields fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
 
     /**
      * Get Count File in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountFavorite($start = 0, $limit = 0, $sort = 'id', $order = 'ASC')
+    public function getCountFavorite(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'ASC'): int
     {
         $crCountFavorite = new \CriteriaCompo();
         $crCountFavorite = $this->getFavoriteCriteria($crCountFavorite, $start, $limit, $sort, $order);
@@ -88,13 +88,13 @@ class FavoriteHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Favorite in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllFavorite($start = 0, $limit = 0, $sort = 'id', $order = 'ASC')
+    public function getAllFavorite(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'ASC'): array
     {
         $crAllFavorite = new \CriteriaCompo();
         $crAllFavorite = $this->getFavoriteCriteria($crAllFavorite, $start, $limit, $sort, $order);
@@ -104,13 +104,13 @@ class FavoriteHandler extends \XoopsPersistableObjectHandler
     /**
      * Get Criteria Favorite
      * @param        $crFavorite
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getFavoriteCriteria($crFavorite, $start, $limit, $sort, $order)
+    private function getFavoriteCriteria($crFavorite, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crFavorite->setStart($start);
         $crFavorite->setLimit($limit);

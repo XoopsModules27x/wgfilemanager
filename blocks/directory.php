@@ -32,8 +32,9 @@ require_once \XOOPS_ROOT_PATH . '/modules/wgfilemanager/include/common.php';
  * Function show block
  * @param  $options
  * @return array
+ * @throws Exception
  */
-function b_wgfilemanager_directory_show($options)
+function b_wgfilemanager_directory_show($options): array
 {
     $block      = [];
     $typeBlock  = $options[0];
@@ -86,7 +87,7 @@ function b_wgfilemanager_directory_show($options)
  * @param  $options
  * @return string
  */
-function b_wgfilemanager_directory_edit($options)
+function b_wgfilemanager_directory_edit($options): string
 {
     $GLOBALS['xoopsTpl']->assign('wgfilemanager_upload_url', \WGFILEMANAGER_UPLOAD_URL);
     $form = "<input type='hidden' name='options[0]' value='".$options[0]."' >";

@@ -40,6 +40,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      */
     public function __construct()
     {
+        parent::__construct();
     }
 
 
@@ -54,7 +55,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      * @param $constantPerm
      * @return bool
      */
-    private function getPermGlobal($constantPerm)
+    private function getPermGlobal($constantPerm): bool
     {
         global $xoopsUser;
 
@@ -100,7 +101,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermGlobalSubmit()
+    public function getPermGlobalSubmit(): bool
     {
         return $this->getPermGlobal(Constants::PERM_GLOBAL_SUBMIT);
     }
@@ -111,7 +112,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermGlobalView()
+    public function getPermGlobalView(): bool
     {
         return $this->getPermGlobal(Constants::PERM_GLOBAL_VIEW);
     }
@@ -122,7 +123,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
-    public function getPermGlobalDownload()
+    public function getPermGlobalDownload(): bool
     {
         return $this->getPermGlobal(Constants::PERM_GLOBAL_DOWNLOAD);
     }
@@ -140,7 +141,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      * @param $dirId
      * @return bool
      */
-    private function getPermDirectory($constantPerm, $dirId)
+    private function getPermDirectory($constantPerm, $dirId): bool
     {
         global $xoopsUser;
 
@@ -196,7 +197,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      * param int $dirId
      * @return bool
      */
-    public function getPermSubmitDirectory($dirId)
+    public function getPermSubmitDirectory($dirId): bool
     {
 
         if ($this->getPermGlobalSubmit()) {
@@ -213,7 +214,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      * param int $dirId
      * @return bool
      */
-    public function getPermViewDirectory($dirId)
+    public function getPermViewDirectory($dirId): bool
     {
 
         if ($this->getPermGlobalView()) {
@@ -234,7 +235,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      * param int $dirId
      * @return bool
      */
-    public function getPermDownloadFileFromDir($dirId)
+    public function getPermDownloadFileFromDir($dirId): bool
     {
         if ($this->getPermGlobalDownload()) {
             return true;
@@ -250,7 +251,7 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      * param int $dirId
      * @return bool
      */
-    public function getPermUploadFileToDir($dirId)
+    public function getPermUploadFileToDir($dirId): bool
     {
         if ($this->getPermGlobalSubmit()) {
             return true;

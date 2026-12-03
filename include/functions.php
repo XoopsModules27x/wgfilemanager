@@ -29,7 +29,7 @@ declare(strict_types=1);
 
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
-function wgfilemanagerMetaKeywords($content)
+function wgfilemanagerMetaKeywords($content): void
 {
     global $xoopsTpl, $xoTheme;
     $myts = MyTextSanitizer::getInstance();
@@ -47,7 +47,7 @@ function wgfilemanagerMetaKeywords($content)
  * @return void
  */
  
-function wgfilemanagerMetaDescription($content)
+function wgfilemanagerMetaDescription($content): void
 {
     global $xoopsTpl, $xoTheme;
     $myts = MyTextSanitizer::getInstance();
