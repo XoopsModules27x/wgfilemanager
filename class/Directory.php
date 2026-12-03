@@ -245,12 +245,15 @@ class Directory extends \XoopsObject
             $favoriteHandler = $helper->getHandler('Favorite');
             $crFavorite = new \CriteriaCompo();
             $crFavorite->add(new \Criteria('directory_id', $this->getVar('id')));
-            $crFavorite->add(new \Criteria('submitter', $userUid));
+            // get count in total
             $favCount = $favoriteHandler->getCount($crFavorite);
             $ret['favorite_count'] = $favCount;
+            // get count for current user
+            $crFavorite->add(new \Criteria('submitter', $userUid));
+            $favCount = $favoriteHandler->getCount($crFavorite);
             if ($favCount > 0) {
                 $favoriteObj = $favoriteHandler->getObjects($crFavorite);
-                $ret['favorite'] = $favoriteObj[0]->getVar('id');
+                $ret['favorite_id'] = $favoriteObj[0]->getVar('id');
             }
             unset($favoriteObj);
             unset($crFavorite);

@@ -89,6 +89,8 @@ function createBasedirectory() {
     $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
     $directoryHandler = $helper->getHandler('Directory');
 
+    xoops_loadLanguage('main', 'wgfilemanager');
+
     if (0 == $directoryHandler->getCountDirectory()) {
         //create basic directory
         $directoryObj = $directoryHandler->create();
