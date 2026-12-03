@@ -37,9 +37,9 @@
                 <td class='center'><{$file.date_created_text|default:false}></td>
                 <td class='center'><{$file.submitter_text|default:false}></td>
                 <td class="center  width5">
-                    <a href="file.php?op=edit&amp;id=<{$file.id|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><img src="<{xoModuleIcons16 'edit.png'}>" alt="<{$smarty.const._EDIT}> file" ></a>
-                    <a href="file.php?op=clone&amp;id_source=<{$file.id|default:false}>" title="<{$smarty.const._CLONE}>"><img src="<{xoModuleIcons16 'editcopy.png'}>" alt="<{$smarty.const._CLONE}> file" ></a>
-                    <a href="file.php?op=delete&amp;id=<{$file.id|default:false}>" title="<{$smarty.const._DELETE}>"><img src="<{xoModuleIcons16 'delete.png'}>" alt="<{$smarty.const._DELETE}> file" ></a>
+                    <a href="file.php?op=edit&id=<{$file.id|default:false}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><img src="<{xoModuleIcons16 'edit.png'}>" alt="<{$smarty.const._EDIT}> file" ></a>
+                    <a href="file.php?op=clone&id_source=<{$file.id|default:false}>" title="<{$smarty.const._CLONE}>"><img src="<{xoModuleIcons16 'editcopy.png'}>" alt="<{$smarty.const._CLONE}> file" ></a>
+                    <a href="file.php?op=delete&id=<{$file.id|default:false}>" title="<{$smarty.const._DELETE}>"><img src="<{xoModuleIcons16 'delete.png'}>" alt="<{$smarty.const._DELETE}> file" ></a>
                 </td>
             </tr>
             <{/foreach}>

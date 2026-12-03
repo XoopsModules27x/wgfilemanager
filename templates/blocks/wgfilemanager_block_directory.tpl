@@ -10,7 +10,7 @@
         <{foreach item=directory from=$block}>
         <tr class='<{cycle values="odd, even"}>'>
             <td class='center'><{$directory.name|default:false}></td>
-            <td class='center'><a href='<{$wgfilemanager_url}>/index.php?op=list&amp;dir_id=<{$directory.id|default:false}>' title='<{$smarty.const._MB_WGFILEMANAGER_DIRECTORY_GOTO}>'><{$smarty.const._MB_WGFILEMANAGER_DIRECTORY_GOTO}></a></td>
+            <td class='center'><a href='<{$wgfilemanager_url}>/index.php?op=list&dir_id=<{$directory.id|default:false}>' title='<{$smarty.const._MB_WGFILEMANAGER_DIRECTORY_GOTO}>'><{$smarty.const._MB_WGFILEMANAGER_DIRECTORY_GOTO}></a></td>
         </tr>
         <{/foreach}>
     </tbody>

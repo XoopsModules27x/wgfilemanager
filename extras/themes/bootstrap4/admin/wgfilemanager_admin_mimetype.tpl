@@ -31,9 +31,9 @@
                 <td class='center'><{$mimetype.date_created_text|default:false}></td>
                 <td class='center'><{$mimetype.submitter_text|default:false}></td>
                 <td class="center width5">
-                    <a href="mimetype.php?op=edit&amp;id=<{$mimetype.id|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><img src="<{xoModuleIcons16 'edit.png'}>" alt="<{$smarty.const._EDIT}> mimetype" ></a>
-                    <a href="mimetype.php?op=clone&amp;id_source=<{$mimetype.id|default:false}>" title="<{$smarty.const._CLONE}>"><img src="<{xoModuleIcons16 'editcopy.png'}>" alt="<{$smarty.const._CLONE}> mimetype" ></a>
-                    <a href="mimetype.php?op=delete&amp;id=<{$mimetype.id|default:false}>" title="<{$smarty.const._DELETE}>"><img src="<{xoModuleIcons16 'delete.png'}>" alt="<{$smarty.const._DELETE}> mimetype" ></a>
+                    <a href="mimetype.php?op=edit&id=<{$mimetype.id|default:false}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><img src="<{xoModuleIcons16 'edit.png'}>" alt="<{$smarty.const._EDIT}> mimetype" ></a>
+                    <a href="mimetype.php?op=clone&id_source=<{$mimetype.id|default:false}>" title="<{$smarty.const._CLONE}>"><img src="<{xoModuleIcons16 'editcopy.png'}>" alt="<{$smarty.const._CLONE}> mimetype" ></a>
+                    <a href="mimetype.php?op=delete&id=<{$mimetype.id|default:false}>" title="<{$smarty.const._DELETE}>"><img src="<{xoModuleIcons16 'delete.png'}>" alt="<{$smarty.const._DELETE}> mimetype" ></a>
                 </td>
             </tr>
             <{/foreach}>

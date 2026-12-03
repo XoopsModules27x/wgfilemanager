@@ -58,11 +58,12 @@ if ($dirId > 1) {
         $xoBreadcrumbs[] = ['title' => $value, 'link' => 'index.php?dir_id=' . $key];
     }
 }
+
 // Permissions
 $GLOBALS['xoopsTpl']->assign('showItem', $fileId > 0);
 // params for url
-$urlParams = '&amp;start=' . $start . '&amp;limit=' . $limit;
-$urlParams = '&amp;dir_id=' . $dirId . '&amp;limit=' . $limit;
+$urlParams = '&start=' . $start . '&limit=' . $limit;
+$urlParams = '&dir_id=' . $dirId . '&limit=' . $limit;
 
 switch ($op) {
     case 'show':
@@ -76,6 +77,9 @@ switch ($op) {
         } else {
             \redirect_header('file.php', 3, \_MD_WGFILEMANAGER_INVALID_PARAM);
         }
+        // securityToken foe links
+        $GLOBALS['xoopsTpl']->assign('securityToken', $GLOBALS['xoopsSecurity']->createToken());
+
         $GLOBALS['xoopsTpl']->assign('fileShow', true);
         $GLOBALS['xoopsTpl']->assign('showBtnBack', true);
         $GLOBALS['xoopsTpl']->assign('useBroken', (bool)$helper->getConfig('use_broken'));
@@ -312,9 +316,9 @@ switch ($op) {
                 }
                 //get param list
                 $params = '?op=list';
-                $params .= '&amp;dir_id=' . $fileObj->getVar('directory_id');
-                $params .= '&amp;start=' . $start;
-                $params .= '&amp;limit=' . $limit;
+                $params .= '&dir_id=' . $fileObj->getVar('directory_id');
+                $params .= '&start=' . $start;
+                $params .= '&limit=' . $limit;
                 \redirect_header('index.php' . $params, 3, \_MD_WGFILEMANAGER_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $fileObj->getHtmlErrors());
@@ -360,6 +364,10 @@ switch ($op) {
         }
         break;
     case 'favorite_pin':
+        // check security token
+        if (!$GLOBALS['xoopsSecurity']->check()) {
+            \redirect_header('index.php?op=list', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
+        }
         //check perms
         if (!$permissionsHandler->getPermSubmitDirectory($dirId)) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
@@ -382,12 +390,16 @@ switch ($op) {
         $favoriteObj->setVar('submitter', $userUid);
         if ($favoriteHandler->insert($favoriteObj)) {
             $favoriteHandler->resetFavoriteListCache();
-            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $dirId, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $dirId, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
     case 'favorite_unpin':
+        // check security token
+        if (!$GLOBALS['xoopsSecurity']->check()) {
+            \redirect_header('index.php?op=list', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
+        }
         //check perms
         if (!$permissionsHandler->getPermSubmitDirectory($dirId)) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
@@ -406,9 +418,9 @@ switch ($op) {
         }
         if ($favoriteHandler->delete($favoriteObj, true)) {
             $favoriteHandler->resetFavoriteListCache();
-           \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_AM_WGFILEMANAGER_FORM_OK);
+           \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $dirId, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
-            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
+            \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $dirId, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
         }
         break;
 }

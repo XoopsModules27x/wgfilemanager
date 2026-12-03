@@ -43,10 +43,10 @@
                 <td class='center'><{$directory.date_created_text|default:false}></td>
                 <td class='center'><{$directory.submitter_text|default:false}></td>
                 <td class="center  width5">
-                    <a href="directory.php?op=edit&amp;id=<{$directory.id|default:0}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><img src="<{xoModuleIcons16 'edit.png'}>" alt="<{$smarty.const._EDIT}> directory" ></a>
+                    <a href="directory.php?op=edit&id=<{$directory.id|default:0}>&start=<{$start|default:0}>&limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><img src="<{xoModuleIcons16 'edit.png'}>" alt="<{$smarty.const._EDIT}> directory" ></a>
                     <{if $directory.id|default:0 > 1}>
-                        <a href="directory.php?op=clone&amp;id_source=<{$directory.id|default:0}>" title="<{$smarty.const._CLONE}>"><img src="<{xoModuleIcons16 'editcopy.png'}>" alt="<{$smarty.const._CLONE}> directory" ></a>
-                        <a href="directory.php?op=delete&amp;id=<{$directory.id|default:0}>" title="<{$smarty.const._DELETE}>"><img src="<{xoModuleIcons16 'delete.png'}>" alt="<{$smarty.const._DELETE}> directory" ></a>
+                        <a href="directory.php?op=clone&id_source=<{$directory.id|default:0}>" title="<{$smarty.const._CLONE}>"><img src="<{xoModuleIcons16 'editcopy.png'}>" alt="<{$smarty.const._CLONE}> directory" ></a>
+                        <a href="directory.php?op=delete&id=<{$directory.id|default:0}>" title="<{$smarty.const._DELETE}>"><img src="<{xoModuleIcons16 'delete.png'}>" alt="<{$smarty.const._DELETE}> directory" ></a>
                     <{/if}>
                 </td>
             </tr>
