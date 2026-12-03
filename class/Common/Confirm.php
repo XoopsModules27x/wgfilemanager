@@ -38,21 +38,21 @@ namespace XoopsModules\Wgfilemanager\Common;
  */
 class Confirm
 {
-    private $hiddens = [];
-    private $action  = '';
-    private $title   = '';
-    private $label   = '';
-    private $object  = '';
+    private array $hiddens = [];
+    private string $action  = '';
+    private string $title   = '';
+    private string $label   = '';
+    private string $object  = '';
 
     /**
      * @public function constructor class
-     * @param        $hiddens
-     * @param        $action
-     * @param        $object
+     * @param array  $hiddens
+     * @param string $action
+     * @param string $object
      * @param string $title
      * @param string $label
      */
-    public function __construct($hiddens, $action, $object, $title = '', $label = '')
+    public function __construct(array $hiddens, string $action, string $object, string $title = '', string $label = '')
     {
         $this->hiddens = $hiddens;
         $this->action  = $action;
@@ -65,7 +65,7 @@ class Confirm
      * @public function getFormConfirm
      * @return \XoopsThemeForm
      */
-    public function getFormConfirm()
+    public function getFormConfirm(): \XoopsThemeForm
     {
         $moduleDirName      = \basename(__DIR__);
         $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
@@ -83,7 +83,6 @@ class Confirm
             $this->title = \constant('_CO_WGFILEMANAGER_DELETE_CONFIRM');
         }
         if ('' === $this->label) {
-
             $this->label = \constant('_CO_WGFILEMANAGER_DELETE_LABEL');
         }
 

@@ -22,7 +22,7 @@ defined('XOOPS_ROOT_PATH') || exit('Restricted access');
  * @param $val
  * @return float|int
  */
-function wgfilemanagerReturnBytes($val)
+function wgfilemanagerReturnBytes($val): float|int
 {
     return match (\mb_substr($val, -1)) {
         'K', 'k' => (int)$val * 1024,

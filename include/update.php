@@ -32,8 +32,9 @@ use Xoops\ModuleTools\Common\ {
  * @param null $prev_version
  *
  * @return bool|null
+ * @throws Exception
  */
-function xoops_module_update_wgfilemanager($module, $prev_version = null)
+function xoops_module_update_wgfilemanager($module, $prev_version = null): ?bool
 {
     $ret = null;
 
@@ -90,7 +91,7 @@ function xoops_module_update_wgfilemanager($module, $prev_version = null)
  *
  * @return bool
  */
-function wgfilemanager_check_db($module)
+function wgfilemanager_check_db($module): bool
 {
     //insert here code for database check
 

@@ -34,8 +34,9 @@ include \XOOPS_ROOT_PATH . '/modules/wgfilemanager/preloads/autoloader.php';
  * Function show block
  * @param  $options
  * @return array
+ * @throws Exception
  */
-function b_wgfilemanager_dirfavlist_show($options)
+function b_wgfilemanager_dirfavlist_show($options): array
 {
     global $xoopsModule;
 
@@ -113,7 +114,7 @@ function b_wgfilemanager_dirfavlist_show($options)
  * @param  $options
  * @return string
  */
-function b_wgfilemanager_dirfavlist_edit($options)
+function b_wgfilemanager_dirfavlist_edit($options): string
 {
     $GLOBALS['xoopsTpl']->assign('wgfilemanager_upload_url', \WGFILEMANAGER_UPLOAD_URL);
     $form = "<input type='hidden' name='options[0]' value='".$options[0]."' >";

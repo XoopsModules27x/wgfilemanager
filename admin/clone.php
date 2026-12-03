@@ -135,7 +135,7 @@ function cloneFileFolder($path): void
  *
  * @return bool
  */
-function createLogo($dirname)
+function createLogo($dirname): bool
 {
     if (!\extension_loaded('gd')) {
         return false;

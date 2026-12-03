@@ -264,14 +264,14 @@ switch ($op) {
     case 'setpreview':
         // set cookies and reload
         $previewType = Request::getInt('preview');
-        xoops_setcookie($cookiePreview, $previewType, time() + 60 * 60 * 24 * 30);
+        xoops_setcookie($cookiePreview, (string)$previewType, time() + 60 * 60 * 24 * 30);
 
         \redirect_header('index.php?op=list' . $params, 0);
         break;
     case 'setsort':
         // set cookies and reload
         $sortType = Request::getInt('sort');
-        xoops_setcookie($cookieSorting, $sortType, time() + 60 * 60 * 24 * 30);
+        xoops_setcookie($cookieSorting, (string)$sortType, time() + 60 * 60 * 24 * 30);
 
         \redirect_header('index.php?op=list' . $params, 0);
         break;

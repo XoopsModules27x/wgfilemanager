@@ -51,7 +51,7 @@ class MimetypeHandler extends \XoopsPersistableObjectHandler
      *
      * @return object
      */
-    public function create($isNew = true)
+    public function create($isNew = true): object
     {
         return parent::create($isNew);
     }
@@ -63,7 +63,7 @@ class MimetypeHandler extends \XoopsPersistableObjectHandler
      * @param null $fields fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -73,20 +73,20 @@ class MimetypeHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Mimetype in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountMimetype($start = 0, $limit = 0, $sort = 'id', $order = 'ASC')
+    public function getCountMimetype(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'ASC'): int
     {
         $crCountMimetype = new \CriteriaCompo();
         $crCountMimetype = $this->getMimetypeCriteria($crCountMimetype, $start, $limit, $sort, $order);
@@ -95,13 +95,13 @@ class MimetypeHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Mimetype in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllMimetype($start = 0, $limit = 0, $sort = 'extension', $order = 'ASC')
+    public function getAllMimetype(int $start = 0, int $limit = 0, string $sort = 'extension', string $order = 'ASC'): array
     {
         $crAllMimetype = new \CriteriaCompo();
         $crAllMimetype = $this->getMimetypeCriteria($crAllMimetype, $start, $limit, $sort, $order);
@@ -111,13 +111,13 @@ class MimetypeHandler extends \XoopsPersistableObjectHandler
     /**
      * Get Criteria Mimetype
      * @param        $crMimetype
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getMimetypeCriteria($crMimetype, $start, $limit, $sort, $order)
+    private function getMimetypeCriteria($crMimetype, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crMimetype->setStart($start);
         $crMimetype->setLimit($limit);
@@ -131,7 +131,7 @@ class MimetypeHandler extends \XoopsPersistableObjectHandler
      *
      * @return array
      */
-    public function getMimetypeArray()
+    public function getMimetypeArray(): array
     {
         $isAdmin = \is_object($GLOBALS['xoopsUser']) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
 
@@ -167,7 +167,7 @@ class MimetypeHandler extends \XoopsPersistableObjectHandler
      *
      * @return array
      */
-    public function getExtensionArray()
+    public function getExtensionArray(): array
     {
         $crMimetype = new \CriteriaCompo();
         $crMimetype->add(new \Criteria('admin', '1'));

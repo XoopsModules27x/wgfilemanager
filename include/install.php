@@ -26,7 +26,7 @@ use Xoops\ModuleTools\Common;
  * @param \XoopsModule $module
  * @return bool
  */
-function xoops_module_pre_install_wgfilemanager(\XoopsModule $module)
+function xoops_module_pre_install_wgfilemanager(\XoopsModule $module): bool
 {
     require \dirname(__DIR__) . '/preloads/autoloader.php';
 
@@ -44,13 +44,14 @@ function xoops_module_pre_install_wgfilemanager(\XoopsModule $module)
 /**
  * @param \XoopsModule $module
  * @return bool
+ * @throws Exception
  */
-function xoops_module_install_wgfilemanager(\XoopsModule $module)
+function xoops_module_install_wgfilemanager(\XoopsModule $module): bool
 {
     require \dirname(__DIR__) . '/preloads/autoloader.php';
 
     $helper       = Wgfilemanager\Helper::getInstance();
-    $utility      = new Wgfilemanager\Utility();
+    $utility      = new Xoops\ModuleTools\Common\SysUtility();
     $configurator = new Common\Configurator($helper->path());
 
     // Load language files
@@ -85,7 +86,8 @@ function xoops_module_install_wgfilemanager(\XoopsModule $module)
     return true;
 }
 
-function createBasedirectory() {
+function createBasedirectory(): void
+{
     $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
     $directoryHandler = $helper->getHandler('Directory');
 

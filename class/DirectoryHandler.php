@@ -58,7 +58,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      *
      * @return object
      */
-    public function create($isNew = true)
+    public function create($isNew = true): object
     {
         return parent::create($isNew);
     }
@@ -70,7 +70,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param null $fields fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -80,20 +80,20 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Directory in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountDirectory($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getCountDirectory(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): int
     {
         $crCountDirectory = new \CriteriaCompo();
         $crCountDirectory = $this->getDirectoryCriteria($crCountDirectory, $start, $limit, $sort, $order);
@@ -102,13 +102,13 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Directory in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllDirectory($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getAllDirectory(int $start = 0, int $limit = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): array
     {
         $crAllDirectory = new \CriteriaCompo();
         $crAllDirectory = $this->getDirectoryCriteria($crAllDirectory, $start, $limit, $sort, $order);
@@ -118,13 +118,13 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     /**
      * Get Criteria Directory
      * @param        $crDirectory
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getDirectoryCriteria($crDirectory, $start, $limit, $sort, $order)
+    private function getDirectoryCriteria($crDirectory, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crDirectory->setStart($start);
         $crDirectory->setLimit($limit);
@@ -139,7 +139,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param int $parent_id
      * @return string
      */
-    public function getFullPath($parent_id) {
+    public function getFullPath(int $parent_id): string
+    {
 
         $path = '';
         if ($parent_id > 0) {
@@ -160,7 +161,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param int $dirId
      * @return string
      */
-    public function getFullPathRecursive($dirId) {
+    public function getFullPathRecursive(int $dirId): string
+    {
         $path = '';
         if ($dirId > 1) {
             $directoryList = $this->getDirectoryList();
@@ -182,7 +184,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param string $path
      * @return boolean
      */
-    public function existDirectory ($path) {
+    public function existDirectory (string $path): bool
+    {
 
         return \is_dir(\WGFILEMANAGER_REPO_PATH . $path);
 
@@ -193,9 +196,10 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      *
      * @param string $path
      */
-    public function createDirectory($path) {
+    public function createDirectory(string $path): void
+    {
 
-        FilesManagement::createFolder(\WGFILEMANAGER_REPO_PATH . $path);
+        SysUtility::createFolder(\WGFILEMANAGER_REPO_PATH . $path);
 
     }
 
@@ -205,8 +209,9 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param string $oldDirname
      * @param string $newDirname
      * @return boolean
+     * @throws \Exception
      */
-    public function renameDirectory($oldDirname, $newDirname)
+    public function renameDirectory(string $oldDirname, string $newDirname): bool
     {
         $oldFilePath = \WGFILEMANAGER_REPO_PATH . $oldDirname;
         $newFilePath = \WGFILEMANAGER_REPO_PATH . $newDirname;
@@ -228,11 +233,11 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param string $path
      * @return boolean
      */
-    public function deleteDirectory($path)
+    public function deleteDirectory(string $path): bool
     {
         $fullPath = \WGFILEMANAGER_REPO_PATH . $path;
 
-        if (!FilesManagement::deleteDirectory($fullPath)) {
+        if (!SysUtility::deleteDirectory($fullPath)) {
             return false;
         }
 
@@ -246,7 +251,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param int $dirId
      * @return boolean
      */
-    public function dirIsParent ($dirId) {
+    public function dirIsParent (int $dirId): bool
+    {
         $crCountDirectory = new \CriteriaCompo();
         $crCountDirectory->add(new \Criteria('parent_id', $dirId));
 
@@ -260,7 +266,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param int $dirId
      * @return integer
      */
-    public function countSubDirs($dirId) {
+    public function countSubDirs(int $dirId): int
+    {
 
         $crSubDir = new \CriteriaCompo();
         $crSubDir->add(new \Criteria('parent_id', $dirId));
@@ -275,7 +282,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param string $fullpath
      * @return integer
      */
-    public function countFiles($fullpath) {
+    public function countFiles(string $fullpath): int
+    {
         $file_new = [];
         $path = \WGFILEMANAGER_REPO_PATH . $fullpath;
         if (!\file_exists($path)) {
@@ -297,7 +305,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param int $dirId
      * @return boolean
      */
-    public function deleteSubDirData($dirId) {
+    public function deleteSubDirData(int $dirId): bool
+    {
 
         $crSubDir = new \CriteriaCompo();
         $crSubDir->add(new \Criteria('parent_id', $dirId));
@@ -323,12 +332,13 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param string $pathDest
      * @return boolean
      */
-    public function moveDirectory($pathSource, $pathDest) {
+    public function moveDirectory(string $pathSource, string $pathDest): bool
+    {
 
-        if(!FilesManagement::rcopy(\WGFILEMANAGER_REPO_PATH . $pathSource, \WGFILEMANAGER_REPO_PATH . $pathDest)){
+        if(!SysUtility::rcopy(\WGFILEMANAGER_REPO_PATH . $pathSource, \WGFILEMANAGER_REPO_PATH . $pathDest)){
             return false;
         }
-        if (!FilesManagement::deleteDirectory(\WGFILEMANAGER_REPO_PATH . $pathSource)) {
+        if (!SysUtility::deleteDirectory(\WGFILEMANAGER_REPO_PATH . $pathSource)) {
             return false;
         }
 
@@ -338,15 +348,16 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     /**
      * Returns an array directories
      *
-     * @param int    $dirId
-     * @param int    $dirCurrent
-     * @param int    $levelCurrent
+     * @param int $dirId
+     * @param int $dirCurrent
+     * @param int $levelCurrent
      * @param string $sortBy
      * @param string $orderBy
-     * @param int    $lengthName
+     * @param int $lengthName
      * @return array
      */
-    public function getDirList($dirId, $dirCurrent, $levelCurrent = 1, $sortBy = 'weight ASC, id', $orderBy = 'ASC', $lengthName = 0) {
+    public function getDirList(int $dirId, int $dirCurrent, int $levelCurrent = 1, string $sortBy = 'weight ASC, id', string $orderBy = 'ASC', int $lengthName = 0): array
+    {
 
         $result = [];
         //create list of parents
@@ -402,7 +413,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param int $dirId
      * @return array
      */
-    public function getDirListFormSelect($dirId) {
+    public function getDirListFormSelect(int $dirId): array
+    {
 
         $result = [];
         $crSubDir = new \CriteriaCompo();
@@ -434,7 +446,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param int $dirId
      * @return array
      */
-    public function getDirListBreadcrumb($dirId) {
+    public function getDirListBreadcrumb(int $dirId): array
+    {
 
         $result = [];
 
@@ -457,12 +470,13 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     /**
      * Returns an array of directories
      *
-     * @param int    $dirId
+     * @param int $dirId
      * @param string $sortBy
      * @param string $orderBy
      * @return array
      */
-    public function getSubDirList($dirId, $sortBy = 'weight ASC, id', $orderBy = 'ASC') {
+    public function getSubDirList(int $dirId, string $sortBy = 'weight ASC, id', string $orderBy = 'ASC'): array
+    {
 
         $result = [];
         $crSubDir = new \CriteriaCompo();
@@ -486,7 +500,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param int $lengthName
      * @return array
      */
-    public function getFavDirList($lengthName = 0) {
+    public function getFavDirList(int $lengthName = 0): ?array
+    {
 
         if (self::$favDirListCache !== null) {
             return self::$favDirListCache;
@@ -539,7 +554,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      * @param int $parentId
      * @return boolean
      */
-    public function setDirWeight($parentId) {
+    public function setDirWeight(int $parentId): bool
+    {
 
         if (0 == $parentId) {
             return true;

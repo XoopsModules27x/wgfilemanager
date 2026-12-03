@@ -36,12 +36,12 @@ class File extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
@@ -49,6 +49,8 @@ class File extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('directory_id', \XOBJ_DTYPE_INT);
         $this->initVar('name', \XOBJ_DTYPE_TXTBOX);
@@ -67,7 +69,7 @@ class File extends \XoopsObject
      * @static function &getInstance
      *
      */
-    public static function getInstance()
+    public static function getInstance(): void
     {
         static $instance = false;
         if (!$instance) {
@@ -79,24 +81,24 @@ class File extends \XoopsObject
      * The new inserted $Id
      * @return integer
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
         $helper             = \XoopsModules\Wgfilemanager\Helper::getInstance();
         $fileHandler        = $helper->getHandler('File');
         $permissionsHandler = $helper->getHandler('Permissions');
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+
+        $action = $_SERVER['REQUEST_URI'];
         $isAdmin = \is_object($GLOBALS['xoopsUser']) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
         // Title
         $title = $this->isNew() ? \_MD_WGFILEMANAGER_FILE_ADD : \_MD_WGFILEMANAGER_FILE_EDIT;
@@ -223,8 +225,9 @@ class File extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesFile($keys = null, $format = null, $maxDepth = null)
+    public function getValuesFile($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
         $utility = new \XoopsModules\Wgfilemanager\Utility();
@@ -305,7 +308,7 @@ class File extends \XoopsObject
      *
      * @return array
      */
-    public function toArrayFile()
+    public function toArrayFile(): array
     {
         $ret = [];
         $vars = $this->getVars();

@@ -53,7 +53,7 @@ class FileHandler extends \XoopsPersistableObjectHandler
      *
      * @return object
      */
-    public function create($isNew = true)
+    public function create($isNew = true): object
     {
         return parent::create($isNew);
     }
@@ -65,7 +65,7 @@ class FileHandler extends \XoopsPersistableObjectHandler
      * @param null $fields fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -75,20 +75,20 @@ class FileHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count File in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountFile($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getCountFile(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): int
     {
         $crCountFile = new \CriteriaCompo();
         $crCountFile = $this->getFileCriteria($crCountFile, $start, $limit, $sort, $order);
@@ -97,13 +97,13 @@ class FileHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All File in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllFile($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getAllFile(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): array
     {
         $crAllFile = new \CriteriaCompo();
         $crAllFile = $this->getFileCriteria($crAllFile, $start, $limit, $sort, $order);
@@ -113,13 +113,13 @@ class FileHandler extends \XoopsPersistableObjectHandler
     /**
      * Get Criteria File
      * @param        $crFile
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getFileCriteria($crFile, $start, $limit, $sort, $order)
+    private function getFileCriteria($crFile, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crFile->setStart($start);
         $crFile->setLimit($limit);
@@ -133,7 +133,8 @@ class FileHandler extends \XoopsPersistableObjectHandler
      *
      * @return array
      */
-    public function getFileList($dirId, $start = 0, $limit = 0, $sort = 'name', $order = 'ASC') {
+    public function getFileList($dirId, $start = 0, $limit = 0, $sort = 'name', $order = 'ASC'): array
+    {
 
         $result = [];
         $crFile = new \CriteriaCompo();
@@ -157,10 +158,10 @@ class FileHandler extends \XoopsPersistableObjectHandler
     /**
      * Converts bytes into human readable file size.
      *
-     * @param string $bytes
+     * @param float|int $bytes
      * @return string human readable file size (2,87 Мб)
      */
-    public function FileSizeConvert($bytes)
+    public function FileSizeConvert(float|int $bytes): string
     {
         $bytes = (float)$bytes;
         $arBytes = [
@@ -204,7 +205,8 @@ class FileHandler extends \XoopsPersistableObjectHandler
      * @throws \Exception
      * @throws \Exception
      */
-    public function renameFile($oldFilename, $newFilename) {
+    public function renameFile($oldFilename, $newFilename): bool
+    {
 
         $oldFilePath = \WGFILEMANAGER_REPO_PATH . $oldFilename;
         $newFilePath = \WGFILEMANAGER_REPO_PATH . $newFilename;
@@ -226,9 +228,9 @@ class FileHandler extends \XoopsPersistableObjectHandler
      *
      * @return array
      * @throws \Exception
-     * @throws \Exception
      */
-    public function getFileIconCollection($iconSet) {
+    public function getFileIconCollection($iconSet): array
+    {
 
         $fileIcons = [];
         
@@ -324,7 +326,8 @@ class FileHandler extends \XoopsPersistableObjectHandler
      * @param int $lengthName
      * @return array
      */
-    public function getFavFileList($lengthName = 0) {
+    public function getFavFileList(int $lengthName = 0): array
+    {
         $result = [];
         //get current user
         $userUid = 0;

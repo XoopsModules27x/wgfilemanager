@@ -20,3 +20,30 @@
 img {
     max-width: 200px;
 }
+.wgfilemanager-i-warning {
+    font-size:125%;
+    background-color: #d9372e;
+    color:white;
+    padding:5px;
+    border-radius: 5px;
+}
+.wgfilemanager-i-success {
+    font-size:125%;
+    background-color: green;
+    color:white;
+    padding:5px;
+    border-radius: 5px;
+}
+.wgfilemanager-i-default {
+    font-size:125%;
+    background-color: gray;
+    color:white;
+    padding:5px;
+    border-radius: 5px;
+}
+.wgfilemanager-warning {
+    background-color: red;
+    border-radius:5px;
+    color:white;
+    padding:5px;
+}

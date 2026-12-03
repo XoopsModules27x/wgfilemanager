@@ -36,12 +36,12 @@ class Directory extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
@@ -49,6 +49,8 @@ class Directory extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('parent_id', \XOBJ_DTYPE_INT);
         $this->initVar('name', \XOBJ_DTYPE_TXTBOX);
@@ -63,7 +65,7 @@ class Directory extends \XoopsObject
      * @static function &getInstance
      *
      */
-    public static function getInstance()
+    public static function getInstance(): void
     {
         static $instance = false;
         if (!$instance) {
@@ -75,22 +77,22 @@ class Directory extends \XoopsObject
      * The new inserted $Id
      * @return integer
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgfilemanager\Helper::getInstance();
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
+
         $isAdmin = \is_object($GLOBALS['xoopsUser']) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
         // Title
         $title = $this->isNew() ? \_MD_WGFILEMANAGER_DIRECTORY_ADD : \_MD_WGFILEMANAGER_DIRECTORY_EDIT;
@@ -220,8 +222,9 @@ class Directory extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesDir($keys = null, $format = null, $maxDepth = null)
+    public function getValuesDir($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
         $utility = new \XoopsModules\Wgfilemanager\Utility();
