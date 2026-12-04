@@ -1,59 +1,663 @@
+<style>
+    #help-template .hero {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 45px 40px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow-lg);
+    }
+
+    #help-template .hero h2 {
+        margin: 0 0 10px;
+        font-size: 38px;
+        line-height: 1.2;
+        color: #ffffff;
+    }
+
+    #help-template .hero p {
+        margin: 8px 0;
+        font-size: 17px;
+        opacity: 0.94;
+    }
+
+    #help-template .badge {
+        display: inline-block;
+        margin-top: 15px;
+        margin-right: 6px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.18);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    #help-template .card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 28px 30px;
+        margin-bottom: 22px;
+        box-shadow: var(--shadow);
+    }
+
+    #help-template h2 {
+        margin-top: 0;
+        color: var(--text-primary);
+        font-size: 25px;
+    }
+
+    #help-template h3 {
+        color: var(--primary);
+        margin-top: 26px;
+    }
+
+    #help-template .card > h3:first-child {
+        margin-top: 0;
+    }
+
+    #help-template h4 {
+        color: var(--primary);
+    }
+
+    #help-template p:last-child {
+        margin-bottom: 0;
+    }
+
+    #help-template a {
+        color: var(--primary);
+        text-decoration: none;
+    }
+
+    #help-template a:hover {
+        text-decoration: underline;
+    }
+
+    #help-template .toc {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    #help-template .toc a {
+        display: block;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border);
+        padding: 11px 14px;
+        border-radius: var(--radius);
+        font-weight: 600;
+    }
+
+    #help-template .toc a:hover {
+        background: var(--bg-secondary);
+        text-decoration: none;
+    }
+
+    #help-template ul,
+    #help-template ol {
+        padding-left: 24px;
+    }
+
+    #help-template li {
+        margin-bottom: 7px;
+    }
+
+    #help-template .info,
+    #help-template .success,
+    #help-template .warning,
+    #help-template .danger {
+        padding: 15px 18px;
+        border-radius: var(--radius);
+        margin: 18px 0;
+        background: var(--bg-tertiary);
+        color: var(--text-secondary);
+    }
+
+    #help-template .info {
+        background: var(--bg-tertiary);
+        border-left: 4px solid var(--primary);
+    }
+
+    #help-template .success {
+        background: var(--bg-tertiary);
+        border-left: 4px solid var(--success);
+    }
+
+    #help-template .warning {
+        background: var(--bg-tertiary);
+        border-left: 4px solid var(--warning);
+    }
+
+    #help-template .danger {
+        background: var(--bg-tertiary);
+        border-left: 4px solid var(--danger);
+    }
+
+    #help-template .steps {
+        counter-reset: steps;
+        list-style: none;
+        padding-left: 0;
+    }
+
+    #help-template .steps li {
+        counter-increment: steps;
+        position: relative;
+        padding: 14px 16px 14px 55px;
+        margin-bottom: 10px;
+        background: var(--bg-tertiary);
+        border-radius: var(--radius);
+    }
+
+    #help-template .steps li::before {
+        content: counter(steps);
+        position: absolute;
+        left: 15px;
+        top: 12px;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        text-align: center;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+    #help-template code {
+        padding: 2px 6px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-tertiary);
+        font-family: Consolas, Monaco, monospace;
+        font-size: 0.92em;
+        color: var(--text-tertiary);
+    }
+
+    #help-template .table-wrapper {
+        overflow-x: auto;
+    }
+
+    #help-template table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+    }
+
+    #help-template th,
+    #help-template td {
+        padding: 11px 13px;
+        border: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+    }
+
+    #help-template th {
+        background: var(--bg-tertiary);
+        font-weight: 700;
+    }
+
+    #help-template .footer {
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 13px;
+        margin-top: 35px;
+    }
+
+    @media (max-width: 600px) {
+        #help-template .wrapper {
+            padding: 15px 12px 40px;
+        }
+
+        #help-template .hero {
+            padding: 30px 24px;
+        }
+
+        #help-template .hero h2 {
+            font-size: 30px;
+        }
+
+        #help-template .card {
+            padding: 22px 20px;
+        }
+    }
+</style>
+
 <div id="help-template" class="outer">
-    <h1 class="head">Help:
+    <h1 class="head">Hilfe:
         <a class="ui-corner-all tooltip" href="<{$xoops_url}>/modules/wgfilemanager/admin/index.php"
-           title="Back to the administration of wgFileManager"> wgFileManager <img src="<{xoAdminIcons 'home.png'}>"
-                                                                       alt="Back to the Administration of wgFileManager">
-        </a></h1>
-    <!-- -----Help Content ---------- -->
-    <h4 class="odd">Description</h4>
-    <p class="even">
-        The wgFileManager module for file management in XOOPS<br><br>
-        <img src="<{$xoops_url}>/modules/wgfilemanager/assets/images/wgfilemanager.jpg" style="max-width:400px" title="wgFileManager" alt="wgFileManager"></p>
-    <h4 class="odd">Install/uninstall</h4>
-    <p class="even">
-No special measures necessary, follow the standard installation process and extract the wgfilemanager folder into the ../modules directory. Install the module through Admin -> System Module -> Modules. <br><br>
-Detailed instructions on installing modules are available in the <a href="https://goo.gl/adT2i">XOOPS Operations Manual</a>
-    </p>
-    <h4 class="odd">Features</h4>
-    <h5>Browse files and directories</h5>
-    <ul>
-        <li>3 different styles
+           title="Zurück zur Administration von wgFileManager"> wgFileManager <i class="fa fa-home"></i></a></h1>
+
+    <div class="wrapper">
+        <header class="hero">
+            <h2>wgFileManager</h2>
+            <p>Datei- und Verzeichnisverwaltung für XOOPS</p>
+            <p>
+                Organisieren Sie Dateien und Ordner, steuern Sie Zugriffe und verwalten Sie Hochladens und Herunterladens,
+                und stellen Sie ausgewählte Inhalte den Benutzern Ihrer Website zur Verfügung.
+            </p>
+            <span class="badge">XOOPS 2.7.4+</span>
+            <span class="badge">PHP 8.4+</span>
+            <span class="badge">wgFileManager 1.0.3</span>
+        </header>
+
+        <section class="card">
+            <h3>Willkommen</h3>
+            <p>
+                Willkommen auf der Hilfeseite von <strong>wgFileManager</strong>. Das Modul bietet
+                eine Datei- und Verzeichnisverwaltung für eine XOOPS-Website. Abhängig von den Berechtigungen
+                eines Benutzers können Dateien und Verzeichnisse durchsucht, eingereicht, heruntergeladen
+                und verwaltet werden.
+            </p>
+            <p>
+                Das Modul umfasst einen öffentlichen Dateibereich sowie Administrationswerkzeuge zur
+                Verwaltung von Verzeichnissen, Dateien, MIME-Typen, Berechtigungen, Favoriten und weiteren
+                Moduldaten.
+            </p>
+            <div class="info">
+                Die wichtigsten Bereiche sind <strong>Verzeichnisse</strong>, <strong>Dateien</strong>,
+                <strong>Berechtigungen</strong> sowie die optionalen Funktionen <strong>Favoriten</strong> and
+                <strong>Meldung defekter Dateilinks</strong>.
+            </div>
+            <div class="warning">
+                <strong>Wichtig:</strong>
+                Beim Löschen eines Verzeichnisses kann auch dessen gesamter Inhalt gelöscht werden. Prüfen Sie das ausgewählte
+                Verzeichnis und die darin enthaltenen Dateien, bevor Sie das Löschen bestätigen. Erstellen Sie regelmäßig Sicherungen der
+                Moduldaten und der hochgeladenen Dateien.
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Inhalt</h3>
+            <div class="toc">
+                <a href="#getting-started">Erste Schritte</a>
+                <a href="#dashboard">Administrationsübersicht</a>
+                <a href="#frontend">Dateibereich</a>
+                <a href="#directories">Verzeichnisse</a>
+                <a href="#files">Dateien</a>
+                <a href="#views">Anzeige &amp; Navigation</a>
+                <a href="#favorites">Favoriten</a>
+                <a href="#permissions">Berechtigungen</a>
+                <a href="#mimetypes">MIME-Typen</a>
+                <a href="#broken">Defekte Einträge</a>
+                <a href="#settings">Moduleinstellungen</a>
+                <a href="#blocks">Blöcke</a>
+                <a href="#troubleshooting">Fehlerbehebung</a>
+                <a href="#installation">Installation &amp; Voraussetzungen</a>
+                <a href="#support">Support &amp; Lizenz</a>
+            </div>
+        </section>
+
+        <section class="card" id="getting-started">
+            <h3>Erste Schritte</h3>
+            <p>
+                Öffnen Sie nach der Installation von wgFileManager das Modul in der XOOPS-Administration
+                und konfigurieren Sie die Moduleinstellungen und Berechtigungen, bevor Sie den Dateibereich
+                für Benutzer freigeben.
+            </p>
+            <ol class="steps">
+                <li>Öffnen Sie <strong>Administration → Module</strong> und wählen Sie <strong>wgFileManager</strong>.</li>
+                <li>Prüfen Sie die Moduleinstellungen, insbesondere die maximale Hochladengröße, den Umgang mit Dateinamen und den Berechtigungstyp.</li>
+                <li>Konfigurieren Sie globale oder verzeichnisspezifische Berechtigungen für die entsprechenden Benutzergruppen.</li>
+                <li>Erstellen Sie die Verzeichnisstruktur im Administrationsbereich.</li>
+                <li>Konfigurieren Sie die MIME-Typen und fügen Sie Dateien hinzu oder laden Sie diese hoch.</li>
+                <li>Öffnen Sie den öffentlichen Dateibereich und überprüfen Sie das Ergebnis mit einem Testbenutzerkonto.</li>
+            </ol>
+            <div class="success">
+                <strong>Empfohlener Ablauf:</strong>
+                Erstellen Sie zuerst die Verzeichnisstruktur, konfigurieren Sie anschließend die Zugriffsrechte und laden Sie danach
+                Dateien hoch. Testen Sie das Anzeigen, Herunterladen und Einreichen mit Konten aus den
+                Benutzergruppen, die das Modul verwenden werden.
+            </div>
+        </section>
+
+        <section class="card" id="dashboard">
+            <h3>Administrationsübersicht</h3>
+            <p>
+                Das Dashboard bietet einen Überblick über die Moduldaten und den Zugriff auf die
+                Administrationsfunktionen. Es zeigt die Anzahl der Verzeichnisse, Dateien,
+                MIME-Typen und im Modul gespeicherten Meldungen zu defekten Dateien an.
+            </p>
+            <p>Über das Administrationsmenü erreichen Sie folgende Bereiche:</p>
             <ul>
-                <li>list</li>
-                <li>grouped</li>
-                <li>cards</li>
+                <li><strong>Übersicht</strong> – Übersicht und Statistiken.</li>
+                <li><strong>Verzeichnisse</strong> – Verzeichnisstruktur erstellen und verwalten.</li>
+                <li><strong>Dateien</strong> – Dateieinträge und hochgeladene Dateien verwalten.</li>
+                <li><strong>Defekte Einträge</strong> – gemeldete oder erkannte defekte Dateieinträge prüfen, sofern aktiviert.</li>
+                <li><strong>MIME-Typen</strong> – zulässige Dateierweiterungen und MIME-Typdefinitionen verwalten.</li>
+                <li><strong>Berechtigungen</strong> – festlegen, welche Gruppen Inhalte anzeigen, einreichen, hochladen oder herunterladen dürfen.</li>
+                <li><strong>Klon</strong> – einen Modulklon erstellen.</li>
+                <li><strong>Feedback</strong> und <strong>Über</strong> – Modulinformationen und Feedback-Funktionen.</li>
+                <li><strong>Favoriten</strong> – Favoriteneinträge verwalten, sofern die Funktion aktiviert ist.</li>
             </ul>
-        </li>
-        <li>display/hide preview and file icons</li>
-    </ul>
-    <h5>File management:</h5>
-    <ul>
-        <li>Upload file</li>
-        <li>Download file</li>
-        <li>Print file</li>
-        <li>Preview for image and pdf file (modal)</li>
-        <li>Edit file</li>
-        <li>Delete file</li>
-    </ul>
-    <h5>Directory management:</h5>
-    <ul>
-        <li>Create directory</li>
-        <li>rename directory</li>
-        <li>move directory by drag&drop</li>
-        <li>deleting directory with complete content</li>
-    </ul>
-    <h5>Permission management:</h5>
-    <ul>
-        <li>Global permissions</li>
-        <li>Permissions by directory</li>
-    </ul>
-    <p class="even">
-        The wgFileManager module continues to expand, to get to the conditions to create modules, more and more sophisticated.<br>
-        For this reason, I invite all developers to report and send in svn any changes or additions to this module, so that we can jointly contribute to the development <br><br>
-    </p>
-    <h4 class="odd">Tutorial</h4>
-    <p class="even">
-        Coming soon...
-    </p>
-    <!-- -----Help Content ---------- -->
+        </section>
+
+        <section class="card" id="frontend">
+            <h3>Dateibereich</h3>
+            <p>
+                Der öffentliche Bereich von wgFileManager zeigt die Verzeichnisse und Dateien an, auf die
+                der aktuelle Benutzer zugreifen darf. Die Modulnavigation umfasst die Startseite, die Verzeichnisansicht
+                und den Einstieg zum Einreichen von Dateien, abhängig von den Berechtigungen und
+                der Konfiguration.
+            </p>
+            <p>
+                Benutzer können verfügbare Verzeichnisse durchsuchen, Dateien öffnen und die für ihre Gruppe
+                freigegebenen Aktionen verwenden. Je nach Dateityp und Browserunterstützung können Dateien
+                in einer Vorschau angezeigt, heruntergeladen oder gedruckt werden.
+            </p>
+            <div class="info">
+                Eine Datei oder ein Verzeichnis ist möglicherweise nicht für jeden Benutzer sichtbar. Prüfen Sie die konfigurierten
+                Berechtigungen, wenn ein Administrator einen Eintrag sieht, ein normaler Benutzer jedoch nicht.
+            </div>
+        </section>
+
+        <section class="card" id="directories">
+            <h3>Verzeichnisse</h3>
+            <p>
+                Verzeichnisse organisieren Dateien in einer hierarchischen Struktur. Im Administrationsbereich können
+                berechtigte Administratoren diese Struktur erstellen und verwalten.
+            </p>
+            <h4>Verfügbare Aktionen</h4>
+            <ul>
+                <li><strong>Erstellen</strong> – ein neues Verzeichnis hinzufügen und optional ein übergeordnetes Verzeichnis auswählen.</li>
+                <li><strong>Bearbeiten</strong> – Verzeichnisangaben wie Name, Beschreibung, übergeordnetes Verzeichnis und Sortierung ändern.</li>
+                <li><strong>Umbenennen</strong> – den Namen eines Verzeichnisses ändern.</li>
+                <li><strong>Verschieben</strong> – das übergeordnete Verzeichnis ändern, um die Hierarchie neu zu organisieren.</li>
+                <li><strong>Löschen</strong> – ein Verzeichnis samt vollständigem Inhalt entfernen.</li>
+            </ul>
+            <div class="danger">
+                <strong>Warnung vor dem Löschen:</strong>
+                Beim Entfernen eines Verzeichnisses wird dessen gesamter Inhalt gelöscht. Dieser Vorgang kann
+                sowohl hochgeladene Dateien als auch den Verzeichniseintrag entfernen. Überprüfen Sie das ausgewählte Verzeichnis
+                vor der Bestätigung.
+            </div>
+            <p>
+                Die Verzeichnisliste kann auf der Modulstartseite an der konfigurierten Position angezeigt
+                oder ausgeblendet werden, wenn stattdessen ein Verzeichnis-/Favoritenblock verwendet wird.
+            </p>
+        </section>
+
+        <section class="card" id="files">
+            <h3>Dateien</h3>
+            <p>
+                Dateien können im Administrationsbereich hochgeladen und verwaltet werden. Eine Datei ist
+                einem Verzeichnis zugeordnet und wird im Dateispeicher des Moduls abgelegt.
+            </p>
+            <h4>Verfügbare Aktionen</h4>
+            <ul>
+                <li><strong>Hochladen</strong> – eine Datei zu einem ausgewählten Verzeichnis hinzufügen.</li>
+                <li><strong>Herunterladen</strong> – eine Datei herunterladen, sofern der aktuelle Benutzer dazu berechtigt ist.</li>
+                <li><strong>Vorschau</strong> – unterstützte Bild- und PDF-Dateien in einer modalen Vorschau anzeigen.</li>
+                <li><strong>Drucken</strong> – die Druckfunktion für eine Datei öffnen, sofern unterstützt.</li>
+                <li><strong>Bearbeiten</strong> – die gespeicherten Dateiinformationen bearbeiten.</li>
+                <li><strong>Löschen</strong> – eine Datei entfernen.</li>
+            </ul>
+            <h4>Dateinamen</h4>
+            <p>
+                Die Moduleinstellung <strong>Umgang mit Dateinamen</strong> legt fest, ob
+                der ursprüngliche Dateiname beibehalten oder ein eindeutiger, auf dem ursprünglichen Namen basierender Name
+                erzeugt wird. Bei Verwendung der Originalnamen wird ein Upload abgelehnt, wenn im Zielverzeichnis bereits eine Datei
+                mit demselben Namen vorhanden ist.
+            </p>
+            <h4>Upload-Beschränkungen</h4>
+            <p>
+                Der konfigurierte maximale Dateiumfang wird vom Modul-Uploader angewendet. Die tatsächlich mögliche
+                Uploadgröße wird zusätzlich durch die PHP-Einstellungen
+                <code>upload_max_filesize</code> und <code>post_max_size</code>.
+            </p>
+            <div class="warning">
+                <strong>Hinweis:</strong>
+                Es können nur Dateitypen hochgeladen werden, die in der MIME-Typ-Konfiguration freigegeben sind.
+                Wenn ein Upload fehlschlägt, prüfen Sie die Dateigröße, die PHP-Uploadgrenzen und die erlaubten MIME-Typen.
+            </div>
+        </section>
+
+        <section class="card" id="views">
+            <h3>Anzeige &amp; Navigation</h3>
+            <p>
+                Der Dateibereich bietet verschiedene Darstellungsformen für Verzeichnisse und Dateien. Benutzer können
+                die Darstellung wählen, die ihren Anforderungen beim Durchsuchen am besten entspricht.
+            </p>
+            <ul>
+                <li><strong>Liste</strong> – eine kompakte Listenansicht.</li>
+                <li><strong>Gruppiert</strong> – Einträge werden in Gruppen angeordnet.</li>
+                <li><strong>Karten</strong> – Dateien und Verzeichnisse werden als Karten dargestellt.</li>
+                <li><strong>Große Karten</strong> – eine größere Kartendarstellung.</li>
+            </ul>
+            <p>
+                Vorschaubilder und Dateisymbole können ein- oder ausgeblendet werden. Die Brotkrumennavigation kann
+                aktiviert werden, um das aktuelle Verzeichnis im Kontext der Verzeichnishierarchie
+                anzuzeigen. Die Verzeichnisliste auf der Startseite kann links oder oben positioniert
+                oder deaktiviert werden.
+            </p>
+        </section>
+
+        <section class="card" id="favorites">
+            <h3>Favoriten</h3>
+            <p>
+                Wenn die Favoritenfunktion aktiviert ist, können Benutzer Verzeichnisse oder Dateien als
+                Favoriten markieren, um schneller darauf zugreifen zu können. Favoriteneinträge können im
+                Verzeichnis-/Favoritenblock angezeigt und im Administrationsbereich verwaltet werden.
+            </p>
+            <p>
+                Wenn Favoriten nicht verfügbar sind, prüfen Sie die Moduleinstellung
+                <strong>Use Feature FAVORITES</strong>. Der entsprechende Menüeintrag in der Administration
+                und die Funktionen für Benutzer sind nur verfügbar, wenn diese Funktion aktiviert ist.
+            </p>
+        </section>
+
+        <section class="card" id="permissions">
+            <h3>Berechtigungen</h3>
+            <p>
+                Berechtigungen legen fest, welche XOOPS-Benutzergruppen auf den Dateibereich zugreifen und welche
+                Aktionen sie ausführen dürfen. Das Modul unterstützt globale Berechtigungen oder Berechtigungen,
+                die einzelnen Verzeichnissen separat zugewiesen werden.
+            </p>
+            <h4>Globale Berechtigungen</h4>
+            <ul>
+                <li><strong>Anzeigen</strong> – einer Gruppe erlauben, den Dateibereich anzuzeigen.</li>
+                <li><strong>Einreichen</strong> – einer Gruppe erlauben, Dateien einzureichen.</li>
+                <li><strong>Herunterladen</strong> – einer Gruppe erlauben, Dateien herunterzuladen.</li>
+            </ul>
+            <h4>Verzeichnisberechtigungen</h4>
+            <p>
+                Wenn die verzeichnisbasierte Berechtigungsverwaltung ausgewählt ist, können Berechtigungen
+                für einzelne Verzeichnisse vergeben werden:
+            </p>
+            <ul>
+                <li><strong>Verzeichnis anzeigen</strong> – einer Gruppe erlauben, ein Verzeichnis anzuzeigen.</li>
+                <li><strong>Inhalte für Verzeichnis einreichen</strong> – einer Gruppe erlauben, Inhalte für ein Verzeichnis einzureichen.</li>
+                <li><strong>Dateien in Verzeichnis hochladen</strong> – einer Gruppe erlauben, Dateien in ein Verzeichnis hochzuladen.</li>
+                <li><strong>Dateien aus Verzeichnis herunterladen</strong> – einer Gruppe erlauben, Dateien aus einem Verzeichnis herunterzuladen.</li>
+            </ul>
+            <ol class="steps">
+                <li>Öffnen Sie <strong>Berechtigungen</strong> in der Moduladministration.</li>
+                <li>Wählen Sie die Kategorie für globale oder verzeichnisbezogene Berechtigungen.</li>
+                <li>Wählen Sie die XOOPS-Gruppen aus, die die Berechtigung erhalten sollen.</li>
+                <li>Speichern Sie die Berechtigungseinstellungen.</li>
+                <li>Testen Sie den Zugriff mit einem Benutzerkonto, das der konfigurierten Gruppe angehört.</li>
+            </ol>
+            <div class="warning">
+                <strong>Sicherheitsempfehlung:</strong>
+                Vergeben Sie nur die Berechtigungen, die eine Gruppe tatsächlich benötigt. Prüfen Sie insbesondere die Upload- und
+                Download-Berechtigungen sorgfältig, wenn Dateien nur für einen eingeschränkten Personenkreis bestimmt sind.
+            </div>
+        </section>
+
+        <section class="card" id="mimetypes">
+            <h3>MIME-Typen</h3>
+            <p>
+                MIME-Typdefinitionen legen fest, welche Dateierweiterungen und MIME-Typen vom Modul-Uploader
+                erkannt werden. Im Administrationsbereich können MIME-Typ-Einträge aufgelistet, hinzugefügt
+                und bearbeitet werden. Außerdem kann ein Standard-MIME-Typensatz geladen werden.
+            </p>
+            <p>Einträge können unter anderem folgende Angaben enthalten:</p>
+            <ul>
+                <li><strong>Dateierweiterung</strong> – Dateierweiterung.</li>
+                <li><strong>MIME-Typ</strong> – der Erweiterung zugeordneter Medientyp.</li>
+                <li><strong>Beschreibung</strong> – Beschreibungstext.</li>
+                <li><strong>Administration / Benutzer</strong> – Verfügbarkeit für Uploads durch Administratoren oder Benutzer.</li>
+                <li><strong>Kategorie</strong> – zum Beispiel Bild oder PDF.</li>
+            </ul>
+            <div class="danger">
+                <strong>Achtung:</strong>
+                Das Laden des Standard-MIME-Typensatzes ersetzt den vorhandenen Satz. Prüfen Sie die
+                Bestätigungsmeldung und stellen Sie sicher, dass benutzerdefinierte MIME-Typ-Einträge gesichert sind
+                oder vor dem Fortfahren wiederhergestellt werden können.
+            </div>
+        </section>
+
+        <section class="card" id="broken">
+            <h3>Defekte Einträge</h3>
+            <p>
+                Mit der optionalen Funktion „Defekt“ können Benutzer defekte Dateilinks melden. Administratoren
+                können die Einträge im Administrationsbereich <strong>Defekte Einträge</strong> überprüfen.
+            </p>
+            <p>
+                Die Funktion kann über die Moduleinstellung
+                <strong>Use Feature BROKEN</strong> ein- oder ausgeschaltet werden. Wenn die Funktion deaktiviert ist, stehen der entsprechende Menüeintrag in der Administration
+                und die Meldefunktion für Benutzer nicht zur Verfügung.
+            </p>
+        </section>
+
+        <section class="card" id="settings">
+            <h3>Moduleinstellungen</h3>
+            <p>
+                Die Modulkonfiguration ist über die XOOPS-Moduladministration erreichbar.
+                Die wichtigsten Einstellungen sind nachfolgend zusammengefasst.
+            </p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr><th>Einstellung</th><th>Zweck</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td><strong>Editor Administration / Benutzer</strong></td><td>Legt den Editor fest, der für Textfelder im Administrations- oder Benutzerbereich verwendet wird.</td></tr>
+                    <tr><td><strong>Maximale Textlänge</strong></td><td>Maximale Anzahl der Zeichen für Textarea-/Editor-Inhalte im Administrationsbereich.</td></tr>
+                    <tr><td><strong>Maximale Dateigröße</strong></td><td>Im Modul konfigurierte maximal zulässige Uploadgröße.</td></tr>
+                    <tr><td><strong>Umgang mit Dateinamen</strong></td><td>Den ursprünglichen Dateinamen beibehalten oder daraus einen eindeutigen Namen erzeugen.</td></tr>
+                    <tr><td><strong>Symbolsatz</strong></td><td>Dateisymbolsatz auswählen oder Dateisymbole deaktivieren.</td></tr>
+                    <tr><td><strong>Berechtigungstyp</strong></td><td>Globale Berechtigungen oder Berechtigungen für jedes Verzeichnis verwenden.</td></tr>
+                    <tr><td><strong>Position der Verzeichnisliste</strong></td><td>Verzeichnisliste auf der Startseite links, oben oder gar nicht anzeigen.</td></tr>
+                    <tr><td><strong>Use Feature BROKEN</strong></td><td>Meldung defekter Dateien aktivieren oder deaktivieren.</td></tr>
+                    <tr><td><strong>Use Feature FAVORITES</strong></td><td>Favoriten aktivieren oder deaktivieren.</td></tr>
+                    <tr><td><strong>Brotkrumennavigation anzeigen</strong></td><td>Aktuellen Standort in der Verzeichnishierarchie anzeigen oder ausblenden.</td></tr>
+                    <tr><td><strong>Seitennavigation Administration / Benutzer</strong></td><td>Anzahl der Einträge pro Seite in Administrations- und Benutzerlisten.</td></tr>
+                    <tr><td><strong>Schlüsselwörter / Modulbeschreibung</strong></td><td>Metadaten-Schlüsselwörter und Beschreibung des Moduls festlegen.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="blocks">
+            <h3>Blöcke</h3>
+            <p>
+                wgFileManager stellt Blöcke bereit, die Verzeichnis- und Dateiinformationen in anderen
+                Bereichen der XOOPS-Website anzeigen können.
+            </p>
+            <ul>
+                <li><strong>Verzeichnis- und Favoritenliste</strong> – zeigt eine Liste von Verzeichnissen und Favoriten an.</li>
+                <li><strong>Einklappbare Verzeichnis- und Favoritenliste</strong> – zeigt dieselbe Art von Liste in einer einklappbaren Darstellung an.</li>
+                <li><strong>Zuletzt hinzugefügte Verzeichnisse</strong> – zeigt zuletzt hinzugefügte Verzeichnisse an.</li>
+                <li><strong>Neue Verzeichnisse</strong> – zeigt neue Verzeichnisse an.</li>
+                <li><strong>Zuletzt hinzugefügte Dateien</strong> – zeigt zuletzt hinzugefügte Dateien an.</li>
+                <li><strong>Neue Dateien</strong> – zeigt neue Dateien an.</li>
+            </ul>
+            <p>
+                Fügen Sie Blöcke über die XOOPS-Blockadministration hinzu und konfigurieren Sie diese. Die verfügbaren
+                Optionen hängen vom ausgewählten Block ab.
+            </p>
+        </section>
+
+        <section class="card" id="troubleshooting">
+            <h3>Fehlerbehebung</h3>
+            <h4>Ein Verzeichnis oder eine Datei wird nicht angezeigt</h4>
+            <ul>
+                <li>Prüfen Sie, ob der Eintrag existiert und dem erwarteten Verzeichnis zugeordnet ist.</li>
+                <li>Überprüfen Sie die globalen oder verzeichnisspezifischen Anzeigeberechtigungen.</li>
+                <li>Prüfen Sie den Status des Eintrags und ob die Benutzergruppe über die erforderlichen Zugriffsrechte verfügt.</li>
+                <li>Überprüfen Sie die konfigurierte Position der Verzeichnisliste und die Blockeinstellungen.</li>
+            </ul>
+            <h4>Ein Datei-Upload schlägt fehl</h4>
+            <ul>
+                <li>Prüfen Sie die Einstellung für die maximale Dateigröße des Moduls.</li>
+                <li>Prüfen Sie die PHP-Werte für <code>upload_max_filesize</code> und <code>post_max_size</code>.</li>
+                <li>Prüfen Sie, ob die Dateierweiterung und der MIME-Typ zugelassen sind.</li>
+                <li>Prüfen Sie die Schreibrechte für das Upload-/Speicherverzeichnis des Moduls.</li>
+                <li>Prüfen Sie, ob der ausgewählte Dateiname bereits existiert, wenn Originalnamen verwendet werden.</li>
+            </ul>
+            <h4>Ein Benutzer kann eine Datei nicht herunterladen</h4>
+            <ul>
+                <li>Prüfen Sie die globalen Download-Berechtigungen oder die Download-Berechtigung des Verzeichnisses.</li>
+                <li>Stellen Sie sicher, dass der Benutzer angemeldet ist, sofern dies für die Berechtigung erforderlich ist.</li>
+                <li>Prüfen Sie, ob die Datei im Speicher vorhanden ist und ihr Datensatz auf das richtige Verzeichnis verweist.</li>
+            </ul>
+            <h4>Favoriten oder die Meldung defekter Dateien fehlen</h4>
+            <ul>
+                <li>Prüfen Sie die entsprechende Funktionseinstellung in der Modulkonfiguration.</li>
+                <li>Vergewissern Sie sich, dass die Funktion aktiviert ist und der Benutzer über die erforderlichen Berechtigungen verfügt.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="installation">
+            <h3>Installation &amp; Voraussetzungen</h3>
+            <p>
+                wgFileManager verwendet den standardmäßigen XOOPS-Mechanismus zur Modulinstallation und -aktualisierung.
+                Entpacken Sie das Modulverzeichnis in das XOOPS-Verzeichnis <code>modules</code> und
+                installieren oder aktualisieren Sie es über die Moduladministration.
+            </p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr><th>Komponente</th><th>Mindestversion</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>XOOPS</td><td>2.7.4</td></tr>
+                    <tr><td>PHP</td><td>8.4</td></tr>
+                    <tr><td>ModuleAdmin</td><td>1.2</td></tr>
+                    <tr><td>MySQL / MySQLi</td><td>5.6</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ol class="steps">
+                <li>Laden Sie das wgFileManager-Modulpaket herunter oder klonen Sie das Repository.</li>
+                <li>Stellen Sie sicher, dass das Modulverzeichnis <code>wgfilemanager</code> heißt.</li>
+                <li>Kopieren Sie das Verzeichnis in den Ordner <code>modules</code> Ihrer XOOPS-Installation.</li>
+                <li>Öffnen Sie <strong>Administration → Module</strong> und installieren oder aktualisieren Sie <strong>wgFileManager</strong>.</li>
+                <li>Konfigurieren Sie Berechtigungen, Einstellungen und die anfängliche Verzeichnisstruktur.</li>
+            </ol>
+            <div class="warning">
+                <strong>Vor einer Aktualisierung:</strong>
+                Sichern Sie die Datenbank und die vom Modul hochgeladenen Dateien. Überprüfen Sie nach der Aktualisierung die
+                Modulkonfiguration und testen Sie den Dateizugriff sowie Datei-Uploads.
+            </div>
+        </section>
+
+        <section class="card" id="support">
+            <h3>Support &amp; Entwicklung</h3>
+            <p>
+                wgFileManager wird entwickelt und gepflegt von <strong>Goffy – Wedega</strong>
+                für die XOOPS-Umgebung.
+            </p>
+            <p>
+                Für Support, Fehlerberichte und Entwicklungsdiskussionen nutzen Sie bitte die XOOPS-
+                Community-Angebote oder die Projektwebsite.
+            </p>
+            <p><strong>Autor:</strong> Goffy – Wedega</p>
+            <p><strong>Website:</strong> <a href="https://xoops.wedega.com" target="_blank" rel="noopener">xoops.wedega.com</a></p>
+            <p><strong>XOOPS-Support:</strong> <a href="https://xoops.org/modules/newbb" target="_blank" rel="noopener">XOOPS-Supportforum</a></p>
+        </section>
+
+        <section class="card">
+            <h3>Lizenz</h3>
+            <p>
+                wgFileManager wird unter der <strong>GNU General Public License,
+                Version 2.0 oder höher</strong> veröffentlicht.
+            </p>
+            <p>Die vollständigen Lizenzbedingungen entnehmen Sie bitte dem Quellcode und den im Modul enthaltenen Lizenzinformationen.</p>
+        </section>
+
+        <footer class="footer">
+            <p>wgFileManager · Datei- und Verzeichnisverwaltung für XOOPS</p>
+        </footer>
+    </div>
 </div>
