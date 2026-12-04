@@ -183,8 +183,12 @@ switch ($op) {
                 $GLOBALS['xoopsTpl']->assign('error', $mimetypeHandler->getHtmlErrors());
             }
             $tabledata = Yaml::readWrapped(\WGFILEMANAGER_PATH . '/testdata/english/wgfilemanager_mimetype.yml');
-            TableLoad::truncateTable('wgfilemanager_mimetype');
-            TableLoad::loadTableFromArray('wgfilemanager_mimetype', $tabledata);
+            if (!TableLoad::truncateTable('wgfilemanager_mimetype')) {
+                \redirect_header('mimetype.php', 3, \_AM_WGFILEMANAGER_LOAD_MIMETYPE_ERROR);
+            }
+            if (!TableLoad::loadTableFromArray('wgfilemanager_mimetype', $tabledata)) {
+                \redirect_header('mimetype.php', 3, \_AM_WGFILEMANAGER_LOAD_MIMETYPE_ERROR);
+            }
             \redirect_header('mimetype.php', 3, \_AM_WGFILEMANAGER_LOAD_MIMETYPE_OK);
         } else {
             $customConfirm = new Common\Confirm(
