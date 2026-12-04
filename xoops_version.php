@@ -424,6 +424,24 @@ $modversion['config'][] = [
     'valuetype'   => 'int',
     'default'     => 1,
 ];
+// Make tab clone visible?
+$modversion['config'][] = [
+    'name'        => 'displayTabClone',
+    'title'       => '_MI_WGFILEMANAGER_SHOW_TAB_CLONE',
+    'description' => '',
+    'formtype'    => 'yesno',
+    'valuetype'   => 'int',
+    'default'     => 1,
+];
+// Make tab feedback visible?
+$modversion['config'][] = [
+    'name'        => 'displayTabFeedback',
+    'title'       => '_MI_WGFILEMANAGER_SHOW_TAB_FEEDBACK',
+    'description' => '',
+    'formtype'    => 'yesno',
+    'valuetype'   => 'int',
+    'default'     => 1,
+];
 // Maintained by
 $modversion['config'][] = [
     'name'        => 'maintainedby',

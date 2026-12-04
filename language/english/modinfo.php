@@ -108,3 +108,5 @@ require_once __DIR__ . '/common.php';
 \define('_MI_WGFILEMANAGER_SHOW_COPYRIGHT_DESC', 'You can remove the copyright from the wgSimpleAcc, but a backlinks to www.wedega.com is expected, anywhere on your site');
 \define('_MI_WGFILEMANAGER_MAINTAINEDBY', 'Maintained By');
 \define('_MI_WGFILEMANAGER_MAINTAINEDBY_DESC', 'Allow url of support site or community');
+\define('_MI_WGFILEMANAGER_SHOW_TAB_CLONE', 'Show tab "Clone" on dashboard page');
+\define('_MI_WGFILEMANAGER_SHOW_TAB_FEEDBACK', 'Show tab "Feedback" on dashboard page');

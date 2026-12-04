@@ -49,6 +49,7 @@ require_once __DIR__ . '/main.php';
 \define('_AM_WGFILEMANAGER_ADD_MIMETYPE', 'Add New Mimetypes');
 \define('_AM_WGFILEMANAGER_LOAD_MIMETYPE', 'Load default mimetype set');
 \define('_AM_WGFILEMANAGER_LOAD_MIMETYPE_OK', 'Default mimetype set successfully loaded');
+\define('_AM_WGFILEMANAGER_LOAD_MIMETYPE_ERROR', 'Error when loading default mimetype set');
 // Lists
 \define('_AM_WGFILEMANAGER_LIST_DIRECTORY', 'List of Directory');
 \define('_AM_WGFILEMANAGER_LIST_FILE', 'List of File');
