@@ -185,7 +185,7 @@ switch ($op) {
             $tabledata = Yaml::readWrapped(\WGFILEMANAGER_PATH . '/testdata/english/wgfilemanager_mimetype.yml');
             TableLoad::truncateTable('wgfilemanager_mimetype');
             TableLoad::loadTableFromArray('wgfilemanager_mimetype', $tabledata);
-            //\redirect_header('mimetype.php', 3, \_AM_WGFILEMANAGER_LOAD_MIMETYPE_OK);
+            \redirect_header('mimetype.php', 3, \_AM_WGFILEMANAGER_LOAD_MIMETYPE_OK);
         } else {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $mimeId, 'start' => $start, 'limit' => $limit, 'op' => 'load_default'],

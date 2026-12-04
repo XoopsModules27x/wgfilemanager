@@ -108,3 +108,5 @@ require_once __DIR__ . '/common.php';
 \define('_MI_WGFILEMANAGER_SHOW_COPYRIGHT_DESC', 'Sie können das Copyright bei der wgSimpleAcc-Ansicht entfernen, jedoch wird ersucht, an einer beliebigen Stelle einen Backlink auf www.wedega.com anzubringen');
 \define('_MI_WGFILEMANAGER_MAINTAINEDBY', 'Unterstützt durch');
 \define('_MI_WGFILEMANAGER_MAINTAINEDBY_DESC', 'Url zur Support Seite oder Community');
+\define('_MI_WGFILEMANAGER_SHOW_TAB_CLONE', 'Registerkarte „Klonen“ auf der Dashboard-Seite anzeigen');
+\define('_MI_WGFILEMANAGER_SHOW_TAB_FEEDBACK', 'Registerkarte „Feedback“ auf der Dashboard-Seite anzeigen');

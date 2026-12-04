@@ -68,16 +68,20 @@ $adminmenu[] = [
     'link' => 'admin/permissions.php',
     'icon' => 'assets/icons/32/permissions.png',
 ];
-$adminmenu[] = [
-    'title' => \_MI_WGFILEMANAGER_ADMENU7,
-    'link' => 'admin/clone.php',
-    'icon' => 'assets/icons/32/clone.png',
-];
-$adminmenu[] = [
-    'title' => \_MI_WGFILEMANAGER_ADMENU8,
-    'link' => 'admin/feedback.php',
-    'icon' => 'assets/icons/32/feedback.png',
-];
+if ($helper->getConfig('displayTabClone')) {
+    $adminmenu[] = [
+        'title' => \_MI_WGFILEMANAGER_ADMENU7,
+        'link' => 'admin/clone.php',
+        'icon' => 'assets/icons/32/clone.png',
+    ];
+}
+if ($helper->getConfig('displayTabFeedback')) {
+    $adminmenu[] = [
+        'title' => \_MI_WGFILEMANAGER_ADMENU8,
+        'link' => 'admin/feedback.php',
+        'icon' => 'assets/icons/32/feedback.png',
+    ];
+}
 $adminmenu[] = [
     'title' => \_MI_WGFILEMANAGER_ABOUT,
     'link' => 'admin/about.php',
