@@ -38,6 +38,9 @@ class FileHandler extends \XoopsPersistableObjectHandler
     /** @var array|null */
     private static ?array $fileListCache = null;
 
+    /** @var array|null */
+    private static ?int $fileDirCountCache = null;
+
     /**
      * Constructor
      *
@@ -92,6 +95,7 @@ class FileHandler extends \XoopsPersistableObjectHandler
     {
         $crCountFile = new \CriteriaCompo();
         $crCountFile = $this->getFileCriteria($crCountFile, $start, $limit, $sort, $order);
+
         return $this->getCount($crCountFile);
     }
 
@@ -330,19 +334,16 @@ class FileHandler extends \XoopsPersistableObjectHandler
         }
         if ($userUid > 0) {
             $crFile = new \CriteriaCompo();
-            $fileCount = $this->getCount($crFile);
-            if ($fileCount > 0) {
-                $crFile->setSort('name');
-                $crFile->setOrder('asc');
-                $fileAll = $this->getAll($crFile);
-                foreach (\array_keys($fileAll) as $i) {
-                    $fileValues = $fileAll[$i]->getValuesFile();
-                    if ($lengthName > 0) {
-                        $fileValues['name'] = SysUtility::truncateHtml($fileValues['name'], $lengthName, '...', true);
-                    }
-                    if ((int)$fileValues['favorite_id'] > 0) {
-                        $result[] = $fileValues;
-                    }
+            $crFile->setSort('name');
+            $crFile->setOrder('asc');
+            $fileAll = $this->getAll($crFile);
+            foreach (\array_keys($fileAll) as $i) {
+                $fileValues = $fileAll[$i]->getValuesFile();
+                if ($lengthName > 0) {
+                    $fileValues['name'] = SysUtility::truncateHtml($fileValues['name'], $lengthName, '...', true);
+                }
+                if ((int)$fileValues['favorite_id'] > 0) {
+                    $result[] = $fileValues;
                 }
             }
         }

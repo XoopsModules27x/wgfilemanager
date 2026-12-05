@@ -52,7 +52,7 @@ switch ($op) {
         if ($directoryCount > 0) {
             $directoryAll = $directoryHandler->getAllDirectory($start, $limit);
             foreach (\array_keys($directoryAll) as $i) {
-                $directory = $directoryAll[$i]->getValuesDir();
+                $directory = $directoryAll[$i]->getValuesDir(true);
                 $GLOBALS['xoopsTpl']->append('directory_list', $directory);
                 unset($directory);
             }

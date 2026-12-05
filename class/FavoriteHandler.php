@@ -37,8 +37,7 @@ use XoopsModules\Wgfilemanager;
 class FavoriteHandler extends \XoopsPersistableObjectHandler
 {
     /** @var array|null */
-    private static ?array $favoriteListCache = null;
-
+    private static ?array $favoriteListuserCache = null;
     /**
      * Constructor
      *
@@ -120,28 +119,43 @@ class FavoriteHandler extends \XoopsPersistableObjectHandler
     }
 
     /**
-     * Get list of favorites (cached)
+     * Get list of favorites
      *
      * @return array
      */
-    public function getFavoriteList(): array
+    public function getFavoriteData(): array
     {
-        if (self::$favoriteListCache !== null) {
-            return self::$favoriteListCache;
+        if (self::$favoriteListuserCache !== null) {
+            return self::$favoriteListuserCache;
         }
 
-        $favoriteList = $this->getAll();
-        self::$favoriteListCache = $favoriteList;
+        $ret = [];
 
-        return $favoriteList;
-    }
+        $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
+        $favoriteHandler  = $helper->getHandler('Favorite');
 
-    /**
-     * Reset cache
-     *
-     */
-    public function resetFavoriteListCache(): void
-    {
-        self::$favoriteListCache = null;
+        //get data for current user
+        if (isset($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsUser'])) {
+            $userUid = $GLOBALS['xoopsUser']->uid();
+            $crFavorite = new \CriteriaCompo();
+            $crFavorite->add(new \Criteria('submitter', $userUid));
+            if ($favoriteHandler->getCount($crFavorite) > 0) {
+                $favoriteAll = $favoriteHandler->getAll($crFavorite);
+                foreach (\array_keys($favoriteAll) as $i) {
+                    $dirId = $favoriteAll[$i]->getVar('directory_id');
+                    $fileId = $favoriteAll[$i]->getVar('file_id');
+                    if ($dirId > 0) {
+                        $ret['dir_favorite_id'][$dirId] = $i;
+                    }
+                    if ($fileId > 0) {
+                        $ret['file_favorite_id'][$fileId] = $i;
+                    }
+                }
+            }
+        }
+
+        self::$favoriteListuserCache = $ret;
+
+        return $ret;
     }
 }
