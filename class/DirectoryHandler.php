@@ -40,7 +40,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     private static ?array $directoryListCache = null;
 
     /** @var array|null */
-    private static ?int $dirCountSubDirsCache = null;
+    private static ?array $dirCountSubDirsCache = [];
 
     /** @var array|null */
     private static ?array $favDirListCache = null;
@@ -285,8 +285,8 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function countSubDirs(int $dirId): int
     {
-        if (self::$dirCountSubDirsCache !== null) {
-            return self::$dirCountSubDirsCache;
+        if (self::$dirCountSubDirsCache[$dirId] !== null) {
+            return self::$dirCountSubDirsCache[$dirId];
         }
 
         $crSubDir = new \CriteriaCompo();
@@ -294,7 +294,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
 
         $ret = $this->getCount($crSubDir);
 
-        self::$dirCountSubDirsCache = $ret;
+        self::$dirCountSubDirsCache[$dirId] = $ret;
         return $ret;
     }
 
@@ -620,7 +620,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function resetDirectoryListCache(): void
     {
-        self::$directoryListCache = null;
+        self::$directoryListCache = [];
     }
 
 }

@@ -334,19 +334,16 @@ class FileHandler extends \XoopsPersistableObjectHandler
         }
         if ($userUid > 0) {
             $crFile = new \CriteriaCompo();
-            $fileCount = $this->getCount($crFile);
-            if ($fileCount > 0) {
-                $crFile->setSort('name');
-                $crFile->setOrder('asc');
-                $fileAll = $this->getAll($crFile);
-                foreach (\array_keys($fileAll) as $i) {
-                    $fileValues = $fileAll[$i]->getValuesFile();
-                    if ($lengthName > 0) {
-                        $fileValues['name'] = SysUtility::truncateHtml($fileValues['name'], $lengthName, '...', true);
-                    }
-                    if ((int)$fileValues['favorite_id'] > 0) {
-                        $result[] = $fileValues;
-                    }
+            $crFile->setSort('name');
+            $crFile->setOrder('asc');
+            $fileAll = $this->getAll($crFile);
+            foreach (\array_keys($fileAll) as $i) {
+                $fileValues = $fileAll[$i]->getValuesFile();
+                if ($lengthName > 0) {
+                    $fileValues['name'] = SysUtility::truncateHtml($fileValues['name'], $lengthName, '...', true);
+                }
+                if ((int)$fileValues['favorite_id'] > 0) {
+                    $result[] = $fileValues;
                 }
             }
         }
