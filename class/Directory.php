@@ -218,17 +218,15 @@ class Directory extends \XoopsObject
 
     /**
      * Get Values
-     * @param null $keys
-     * @param null $format
-     * @param null $maxDepth
+     * @param bool $withFavoriteCount
      * @return array
      * @throws \Exception
      */
-    public function getValuesDir($keys = null, $format = null, $maxDepth = null): array
+    public function getValuesDir(bool $withFavoriteCount = false): array
     {
         $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
         $utility = new \XoopsModules\Wgfilemanager\Utility();
-        $ret = $this->getValues($keys, $format, $maxDepth);
+        $ret = $this->getValues();
         $editorMaxchar        = $helper->getConfig('editor_maxchar');
         $directoryHandler     = $helper->getHandler('Directory');
         $directoryList        = $directoryHandler->getDirectoryList();
@@ -238,28 +236,21 @@ class Directory extends \XoopsObject
         } else {
             $ret['parent_text'] = $parentId > 0 ? \_MD_WGFILEMANAGER_INVALID_DIRID : '';
         }
-        //get current user
-        $userUid = 0;
-        if (isset($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsUser'])) {
-            $userUid = $GLOBALS['xoopsUser']->uid();
-        }
-        $ret['favorite_id'] = 0;
-        if ($userUid > 0) {
-            $favoriteHandler = $helper->getHandler('Favorite');
-            $crFavorite = new \CriteriaCompo();
-            $crFavorite->add(new \Criteria('directory_id', $this->getVar('id')));
+        $dirId = $this->getVar('id');
+        // get summery for admin area
+        $favoriteHandler = $helper->getHandler('Favorite');
+        if ($withFavoriteCount) {
             // get count in total
+            $crFavorite = new \CriteriaCompo();
+            $crFavorite->add(new \Criteria('directory_id', $dirId));
             $favCount = $favoriteHandler->getCount($crFavorite);
             $ret['favorite_count'] = $favCount;
-            // get count for current user
-            $crFavorite->add(new \Criteria('submitter', $userUid));
-            $favCount = $favoriteHandler->getCount($crFavorite);
-            if ($favCount > 0) {
-                $favoriteObj = $favoriteHandler->getObjects($crFavorite);
-                $ret['favorite_id'] = $favoriteObj[0]->getVar('id');
-            }
-            unset($favoriteObj);
-            unset($crFavorite);
+        }
+        // get favorite_id for user area
+        $ret['favorite_id'] = 0;
+        $favoriteDataUser = $favoriteHandler->getFavoriteData();
+        if (isset($favoriteDataUser['dir_favorite_id'][$dirId])) {
+            $ret['favorite_id'] = $favoriteDataUser['dir_favorite_id'][$dirId];
         }
         $ret['count_subdirs']     = $directoryHandler->countSubDirs($this->getVar('id'));
         $ret['count_files']       = $directoryHandler->countFiles($this->getVar('fullpath'));

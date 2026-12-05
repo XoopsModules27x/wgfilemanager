@@ -40,6 +40,9 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     private static ?array $directoryListCache = null;
 
     /** @var array|null */
+    private static ?int $dirCountSubDirsCache = null;
+
+    /** @var array|null */
     private static ?array $favDirListCache = null;
 
 
@@ -282,10 +285,17 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function countSubDirs(int $dirId): int
     {
+        if (self::$dirCountSubDirsCache !== null) {
+            return self::$dirCountSubDirsCache;
+        }
+
         $crSubDir = new \CriteriaCompo();
         $crSubDir->add(new \Criteria('parent_id', $dirId));
 
-        return $this->getCount($crSubDir) ;
+        $ret = $this->getCount($crSubDir);
+
+        self::$dirCountSubDirsCache = $ret;
+        return $ret;
     }
 
     /**
@@ -328,11 +338,9 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
 
         $crSubDir = new \CriteriaCompo();
         $crSubDir->add(new \Criteria('parent_id', $dirId));
-        if ($this->getCount($crSubDir) > 0) {
-            $directoryAll = $this->getAll($crSubDir);
-            if (array_any(\array_keys($directoryAll), fn($i) => !$this->deleteSubDirData($i))) {
-                return false;
-            }
+        $directoryAll = $this->getAll($crSubDir);
+        if (array_any(\array_keys($directoryAll), fn($i) => !$this->deleteSubDirData($i))) {
+            return false;
         }
         $directoryObj = $this->get($dirId);
         if (\is_object($directoryObj) && !$this->delete($directoryObj)) {
@@ -369,7 +377,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     }
 
     /**
-     * Returns an array directories
+     * Returns an array of sub directories in given dirId
      *
      * @param int $dirId
      * @param int $dirCurrent
@@ -382,6 +390,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
     public function getDirList(int $dirId, int $dirCurrent, int $levelCurrent = 1, string $sortBy = 'weight ASC, id', string $orderBy = 'ASC', int $lengthName = 0): array
     {
         $result = [];
+
         //create list of parents
         $parents  = [];
         $parentId = 0;
@@ -400,28 +409,26 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         $crSubDir->add(new \Criteria('parent_id', $dirId));
         $crSubDir->setSort($sortBy);
         $crSubDir->setOrder($orderBy);
-        if ($this->getCount($crSubDir) > 0) {
-            $directoryAll = $this->getAll($crSubDir);
-            foreach (\array_keys($directoryAll) as $i) {
-                $directory = $directoryAll[$i]->getValuesDir();
-                $result[$i]['id'] = $directory['id'];
-                $result[$i]['parent_id'] = $directory['parent_id'];
-                if ($lengthName > 0) {
-                    $result[$i]['name'] = SysUtility::truncateHtml($directory['name'], $lengthName, '...', true);
-                } else {
-                    $result[$i]['name'] = $directory['name'];
-                }
-                $result[$i]['state'] = $i === $dirCurrent ? 'open' : 'closed';
-                $result[$i]['highlight'] = $i === $dirCurrent;
-                $result[$i]['show'] = in_array($i, $parents);
-                $result[$i]['count_subdirs'] = $directory['count_subdirs'];
-                $result[$i]['count_files'] = $directory['count_files'];
-                $result[$i]['level'] = $levelCurrent;
-                $result[$i]['weight'] = $directory['weight'];
-                $result[$i]['favorite_id'] = $directory['favorite_id'];
-                if ($directory['count_subdirs'] > 0) {
-                    $result[$i]['subdirs'] = $this->getDirList($i, $dirCurrent, $levelCurrent, $sortBy, $orderBy, $lengthName);
-                }
+        $directoryAll = $this->getAll($crSubDir);
+        foreach (\array_keys($directoryAll) as $i) {
+            $directory = $directoryAll[$i]->getValuesDir();
+            $result[$i]['id'] = $directory['id'];
+            $result[$i]['parent_id'] = $directory['parent_id'];
+            if ($lengthName > 0) {
+                $result[$i]['name'] = SysUtility::truncateHtml($directory['name'], $lengthName, '...', true);
+            } else {
+                $result[$i]['name'] = $directory['name'];
+            }
+            $result[$i]['state']         = $i === $dirCurrent ? 'open' : 'closed';
+            $result[$i]['highlight']     = $i === $dirCurrent;
+            $result[$i]['show']          = in_array($i, $parents);
+            $result[$i]['count_subdirs'] = $directory['count_subdirs'];
+            $result[$i]['count_files']   = $directory['count_files'];
+            $result[$i]['level']         = $levelCurrent;
+            $result[$i]['weight']        = $directory['weight'];
+            $result[$i]['favorite_id']   = $directory['favorite_id'];
+            if ($directory['count_subdirs'] > 0) {
+                $result[$i]['subdirs'] = $this->getDirList($i, $dirCurrent, $levelCurrent, $sortBy, $orderBy, $lengthName);
             }
         }
 
@@ -441,19 +448,17 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         $crSubDir->add(new \Criteria('parent_id', $dirId));
         $crSubDir->setSort('weight ASC, id');
         $crSubDir->setOrder('ASC');
-        if ($this->getCount($crSubDir) > 0) {
-            $directoryAll = $this->getAll($crSubDir);
-            foreach (\array_keys($directoryAll) as $i) {
-                $directory = $directoryAll[$i]->getValuesDir();
-                $name = $directory['name'];
-                if ($dirId > 0) {
-                    $level = \mb_substr_count($directory['fullpath'], '/');
-                    $name = \str_repeat('- ', $level) . $name;
-                }
-                $result[$i] = [$directory['id'] => $name];
-                if ($directory['count_subdirs'] > 0) {
-                    $result[$i][]= $this->getDirListFormSelect($i);
-                }
+        $directoryAll = $this->getAll($crSubDir);
+        foreach (\array_keys($directoryAll) as $i) {
+            $directory = $directoryAll[$i]->getValuesDir();
+            $name = $directory['name'];
+            if ($dirId > 0) {
+                $level = \mb_substr_count($directory['fullpath'], '/');
+                $name = \str_repeat('- ', $level) . $name;
+            }
+            $result[$i] = [$directory['id'] => $name];
+            if ($directory['count_subdirs'] > 0) {
+                $result[$i][]= $this->getDirListFormSelect($i);
             }
         }
 
@@ -501,11 +506,9 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         $crSubDir->add(new \Criteria('parent_id', $dirId));
         $crSubDir->setSort($sortBy);
         $crSubDir->setOrder($orderBy);
-        if ($this->getCount($crSubDir) > 0) {
-            $directoryAll = $this->getAll($crSubDir);
-            foreach (\array_keys($directoryAll) as $i) {
-                $result[$i] = $directoryAll[$i]->getValuesDir();
-            }
+        $directoryAll = $this->getAll($crSubDir);
+        foreach (\array_keys($directoryAll) as $i) {
+            $result[$i] = $directoryAll[$i]->getValuesDir();
         }
 
         return $result;
@@ -579,17 +582,16 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
         $crSubDir->add(new \Criteria('parent_id', $parentId));
         $crSubDir->setSort('weight ASC, id');
         $crSubDir->setOrder('ASC');
-        if ($this->getCount($crSubDir) > 0) {
-            $directoryAll = $this->getAll($crSubDir);
-            $counter = 0;
-            foreach (\array_keys($directoryAll) as $i) {
-                $counter++;
-                $directoryObj = $this->get($i);
-                $directoryObj->setVar('weight', $counter);
-                $this->insert($directoryObj);
-                $this->setDirWeight($i);
-            }
+        $directoryAll = $this->getAll($crSubDir);
+        $counter = 0;
+        foreach (\array_keys($directoryAll) as $i) {
+            $counter++;
+            $directoryObj = $this->get($i);
+            $directoryObj->setVar('weight', $counter);
+            $this->insert($directoryObj);
+            $this->setDirWeight($i);
         }
+
 
         return true;
 

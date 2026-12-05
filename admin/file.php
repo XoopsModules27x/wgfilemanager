@@ -55,7 +55,7 @@ switch ($op) {
         // Table view file
         if ($fileCount > 0) {
             foreach (\array_keys($fileAll) as $i) {
-                $file = $fileAll[$i]->getValuesFile();
+                $file = $fileAll[$i]->getValuesFile(true);
                 $GLOBALS['xoopsTpl']->append('file_list', $file);
                 unset($file);
             }

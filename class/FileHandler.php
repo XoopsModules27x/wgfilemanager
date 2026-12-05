@@ -38,6 +38,9 @@ class FileHandler extends \XoopsPersistableObjectHandler
     /** @var array|null */
     private static ?array $fileListCache = null;
 
+    /** @var array|null */
+    private static ?int $fileDirCountCache = null;
+
     /**
      * Constructor
      *
@@ -92,6 +95,7 @@ class FileHandler extends \XoopsPersistableObjectHandler
     {
         $crCountFile = new \CriteriaCompo();
         $crCountFile = $this->getFileCriteria($crCountFile, $start, $limit, $sort, $order);
+
         return $this->getCount($crCountFile);
     }
 

@@ -221,13 +221,11 @@ class File extends \XoopsObject
 
     /**
      * Get Values
-     * @param null $keys
-     * @param null $format
-     * @param null $maxDepth
+     * @param bool $withFavoriteCount
      * @return array
      * @throws \Exception
      */
-    public function getValuesFile($keys = null, $format = null, $maxDepth = null): array
+    public function getValuesFile(bool $withFavoriteCount = false): array
     {
         $helper  = \XoopsModules\Wgfilemanager\Helper::getInstance();
         $utility = new \XoopsModules\Wgfilemanager\Utility();
@@ -235,7 +233,7 @@ class File extends \XoopsObject
         $directoryHandler = $helper->getHandler('Directory');
         $fileHandler      = $helper->getHandler('File');
         $editorMaxchar    = $helper->getConfig('editor_maxchar');
-        $ret              = $this->getValues($keys, $format, $maxDepth);
+        $ret              = $this->getValues(null, null, null);
         $fileName         = $this->getVar('name');
         $ret['real_url']  = \WGFILEMANAGER_REPO_URL . '/' . $fileName;
         $directoryList    = $directoryHandler->getDirectoryList();
@@ -243,33 +241,27 @@ class File extends \XoopsObject
         if (isset($directoryList[$dirId])) {
             $ret['dir_name']     = $directoryList[$dirId]->getVar('name');
             $ret['dir_fullpath'] = $directoryList[$dirId]->getVar('fullpath');
-            $ret['real_url']     = \WGFILEMANAGER_REPO_URL . $directoryList[$dirId]->getVar('fullpath') . '/' . $fileName;
-            $ret['real_path']    = \WGFILEMANAGER_REPO_PATH . $directoryList[$dirId]->getVar('fullpath') . '/' . $fileName;
+            $ret['real_url']     = \WGFILEMANAGER_REPO_URL . str_replace('//', '/',$directoryList[$dirId]->getVar('fullpath') . '/' . $fileName);
+            $ret['real_path']    = \WGFILEMANAGER_REPO_PATH . str_replace('//', '/',$directoryList[$dirId]->getVar('fullpath') . '/' . $fileName);
         } else {
             $ret['dir_name']     = \_MD_WGFILEMANAGER_INVALID_DIRID;
         }
-        //get current user
-        $userUid = 0;
-        if (isset($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsUser'])) {
-            $userUid = $GLOBALS['xoopsUser']->uid();
-        }
-        $ret['favorite_id'] = 0;
-        if ($userUid > 0) {
-            $favoriteHandler = $helper->getHandler('Favorite');
-            $crFavorite = new \CriteriaCompo();
-            $crFavorite->add(new \Criteria('file_id', $this->getVar('id')));
+
+        $fileId = $this->getVar('id');
+        $favoriteHandler = $helper->getHandler('Favorite');
+        // get summery for admin area
+        if ($withFavoriteCount) {
             // get count in total
-            $favCount = $favoriteHandler->getCount($crFavorite);
-            $ret['favorite_count'] = $favCount;
-            // get count for current user
-            $crFavorite->add(new \Criteria('submitter', $userUid));
-            $favCount = $favoriteHandler->getCount($crFavorite);
-            if ($favCount > 0) {
-                $favoriteObj = $favoriteHandler->getObjects($crFavorite);
-                $ret['favorite_id'] = $favoriteObj[0]->getVar('id');
-            }
-            unset($favoriteObj);
+            $crFavorite = new \CriteriaCompo();
+            $crFavorite->add(new \Criteria('file_id', $fileId));
+            $ret['favorite_count'] = $favoriteHandler->getCount($crFavorite);
             unset($crFavorite);
+        }
+        // get favorite_id for user area
+        $ret['favorite_id'] = 0;
+        $favoriteDataUser = $favoriteHandler->getFavoriteData();
+        if (isset($favoriteDataUser['file_favorite_id'][$fileId])) {
+            $ret['favorite_id'] = $favoriteDataUser['file_favorite_id'][$fileId];
         }
         $ret['print_url']         = $ret['real_url'];
         $ret['description_text']  = $this->getVar('description', 'e');
