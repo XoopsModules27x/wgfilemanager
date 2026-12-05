@@ -285,7 +285,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function countSubDirs(int $dirId): int
     {
-        if (self::$dirCountSubDirsCache[$dirId] !== null) {
+        if (isset(self::$dirCountSubDirsCache[$dirId])) {
             return self::$dirCountSubDirsCache[$dirId];
         }
 
@@ -620,7 +620,7 @@ class DirectoryHandler extends \XoopsPersistableObjectHandler
      */
     public function resetDirectoryListCache(): void
     {
-        self::$directoryListCache = [];
+        self::$directoryListCache = null;
     }
 
 }

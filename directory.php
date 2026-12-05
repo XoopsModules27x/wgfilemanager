@@ -334,10 +334,7 @@ switch ($op) {
         $favoriteObj->setVar('date_created', \time());
         $favoriteObj->setVar('submitter', $userUid);
         if ($favoriteHandler->insert($favoriteObj)) {
-            //reset cached favorite list
-            $favoriteHandler->resetFavoriteListCache();
             $directoryHandler->resetFavDirListCache();
-            
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $parentId, 2, \_AM_WGFILEMANAGER_FORM_OK);
         } else {
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $parentId, 2, \_MD_WGFILEMANAGER_FAVORITE_ERROR_SET);
@@ -366,7 +363,6 @@ switch ($op) {
         }
         if ($favoriteHandler->delete($favoriteObj, true)) {
             //reset cached favorite list
-            $favoriteHandler->resetFavoriteListCache();
             $directoryHandler->resetFavDirListCache();
             
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit . '&dir_id=' . $parentId, 2, \_AM_WGFILEMANAGER_FORM_OK);
