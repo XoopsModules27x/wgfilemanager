@@ -22,10 +22,7 @@
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 use XoopsModules\Wgfilemanager\Common\MigrateHelper;
-use Xoops\ModuleTools\Common\ {
-    Configurator,
-    Migrate
-};
+use Xmf\Database\Migrate;
 
 /**
  * @param      $module
@@ -38,7 +35,6 @@ function xoops_module_update_wgfilemanager($module, $prev_version = null): ?bool
 {
     $ret = null;
 
-    $helper        = XoopsModules\Wgfilemanager\Helper::getInstance();
     $moduleDirName = $module->dirname();
 
     $ret = wgfilemanager_check_db($module);
@@ -47,8 +43,8 @@ function xoops_module_update_wgfilemanager($module, $prev_version = null): ?bool
     require_once __DIR__ . '/install.php';
     $ret = xoops_module_install_wgfilemanager($module);
     // update DB corresponding to sql/mysql.sql
-    $configurator = new Configurator($helper->path());
-    $migrate = new Migrate($configurator);
+
+    $migrate = new Migrate($moduleDirName);
 
     $fileSql = \XOOPS_ROOT_PATH . '/modules/' . $moduleDirName . '/sql/mysql.sql';
     // ToDo: add function setDefinitionFile to .\class\libraries\vendor\xoops\xmf\src\Database\Migrate.php
