@@ -16,10 +16,8 @@
 
 use Xmf\Database\TableLoad;
 use Xmf\Module\Helper;
-use Xmf\Request;
 use Xmf\Yaml;
 use XoopsModules\Wgfilemanager;
-use XoopsModules\Wgfilemanager\Utility;
 use Xoops\ModuleTools\Common;
 
 require_once dirname(__DIR__, 3) . '/include/cp_header.php';

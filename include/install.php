@@ -51,7 +51,7 @@ function xoops_module_install_wgfilemanager(\XoopsModule $module): bool
     require \dirname(__DIR__) . '/preloads/autoloader.php';
 
     $helper       = Wgfilemanager\Helper::getInstance();
-    $utility      = new Xoops\ModuleTools\Common\SysUtility();
+    $utility      = new Common\SysUtility();
     $configurator = new Common\Configurator($helper->path());
 
     // Load language files
