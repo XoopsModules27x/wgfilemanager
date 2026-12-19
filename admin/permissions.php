@@ -69,25 +69,25 @@ switch ($op) {
         $formTitle = \_MD_WGFILEMANAGER_PERM_DIR_SUBMIT;
         $permName = 'wgfilemanager_submit_directory';
         $permDesc = \_MD_WGFILEMANAGER_PERM_DIR_SUBMIT_DESC;
-        $handler = $helper->getHandler('directory');
+        $handler = $helper->getHandler('Directory');
         break;
     case 'view_directory':
         $formTitle = \_MD_WGFILEMANAGER_PERM_DIR_VIEW;
         $permName = 'wgfilemanager_view_directory';
         $permDesc = \_MD_WGFILEMANAGER_PERM_DIR_VIEW_DESC;
-        $handler = $helper->getHandler('directory');
+        $handler = $helper->getHandler('Directory');
         break;
     case 'upload_directory':
         $formTitle = \_MD_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR;
         $permName = 'wgfilemanager_upload_directory';
         $permDesc = \_MD_WGFILEMANAGER_PERM_FILE_UPLOAD_TO_DIR_DESC;
-        $handler = $helper->getHandler('directory');
+        $handler = $helper->getHandler('Directory');
         break;
     case 'download_directory':
         $formTitle = \_MD_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR;
         $permName = 'wgfilemanager_download_directory';
         $permDesc = \_MD_WGFILEMANAGER_PERM_FILE_DOWNLOAD_FROM_DIR_DESC;
-        $handler = $helper->getHandler('directory');
+        $handler = $helper->getHandler('Directory');
         break;
 }
 $moduleId = $xoopsModule->getVar('mid');
